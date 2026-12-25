@@ -2698,11 +2698,15 @@
                     <p class="shortcut-lead">Записывает всё, что было оплачено телефоном через Apple Pay.</p>
                   </div>
                   <div class="shortcut-download-col">
-                    <a class="btn ${apActive ? "btn-primary" : "btn-secondary"} btn-sm" href="./shortcuts/Tally-Apple-Pay.shortcut">
-                      ${ICONS.download}
-                      <span>Скачать команду</span>
+                    <a class="btn ${apActive ? "btn-primary" : "btn-secondary"} btn-sm" href="shortcuts://create-automation">
+                      ${ICONS.spark}
+                      <span>Создать автоматизацию</span>
                     </a>
-                    <span class="download-meta">Подписана Apple · Tally-Apple-Pay.shortcut</span>
+                    <a class="btn btn-secondary btn-sm" href="./shortcuts/Tally-Apple-Pay.shortcut">
+                      ${ICONS.download}
+                      <span>Скачать шаблон</span>
+                    </a>
+                    <span class="download-meta">Подписан Apple · Tally-Apple-Pay.shortcut</span>
                   </div>
                 </div>
 
@@ -2710,12 +2714,12 @@
                   <div>
                     <p class="guide-label">3 шага настройки</p>
                     <ol class="step-list">
-                      <li>Нажмите <strong>«Скачать команду»</strong> выше → выберите <strong>«Команды»</strong> → <strong>«Добавить команду»</strong>.</li>
-                      <li>Откройте <strong>«Команды»</strong> → <strong>«Автоматизация»</strong> → <strong>«+»</strong> → <strong>«Транзакция»</strong> → выберите карты → <strong>«Немедленный запуск»</strong> → <strong>«Далее»</strong>.</li>
-                      <li>Нажмите <strong>«Новая пустая автоматизация»</strong> → <strong>«Запустить команду»</strong> → <strong>«Tally: Apple Pay»</strong> → раскройте стрелку <strong>«&gt;»</strong> → <strong>«Ввод»</strong> → <strong>«Вход быстрой команды»</strong> → <strong>«Готово»</strong>.</li>
+                      <li>Нажмите <strong>«Создать автоматизацию»</strong> выше → выберите <strong>«Транзакция»</strong>.</li>
+                      <li>Отметьте нужные карты → <strong>«Немедленный запуск»</strong> → <strong>«Далее»</strong>.</li>
+                      <li>Добавьте действие Tally <strong>«Записать оплату Apple Pay»</strong> (сумма подставится сама; в <strong>«&gt;»</strong> укажите Магазин и Карту) → <strong>«Готово»</strong>.</li>
                     </ol>
                     <p class="tip-note">
-                      <strong>Подсказка:</strong> если строка «Ввод» кажется пустой, нажмите на её правый край. При первой оплате нажмите <strong>«Всегда разрешать»</strong>.
+                      <strong>Подсказка:</strong> при первой оплате нажмите <strong>«Всегда разрешать»</strong>.
                     </p>
                   </div>
                   <div class="guide-aside">
@@ -2742,11 +2746,15 @@
                     <p class="shortcut-lead">Уведомления от приложения вашего банка на телефоне.</p>
                   </div>
                   <div class="shortcut-download-col">
-                    <a class="btn ${pushActive ? "btn-primary" : "btn-secondary"} btn-sm" href="./shortcuts/Tally-Bank-Push-iOS27.shortcut">
-                      ${ICONS.download}
-                      <span>Скачать команду</span>
+                    <a class="btn ${pushActive ? "btn-primary" : "btn-secondary"} btn-sm" href="shortcuts://create-automation">
+                      ${ICONS.spark}
+                      <span>Создать автоматизацию</span>
                     </a>
-                    <span class="download-meta">Подписана Apple · Tally-Bank-Push-iOS27.shortcut</span>
+                    <a class="btn btn-secondary btn-sm" href="./shortcuts/Tally-Bank-Push.shortcut">
+                      ${ICONS.download}
+                      <span>Скачать шаблон</span>
+                    </a>
+                    <span class="download-meta">Подписан Apple · Tally-Bank-Push.shortcut</span>
                   </div>
                 </div>
 
@@ -2754,12 +2762,12 @@
                   <div>
                     <p class="guide-label">3 шага настройки</p>
                     <ol class="step-list">
-                      <li>Нажмите <strong>«Скачать команду»</strong> выше → выберите <strong>«Команды»</strong> → <strong>«Добавить команду»</strong>.</li>
-                      <li>Откройте <strong>«Команды»</strong> → <strong>«Автоматизация»</strong> → <strong>«+»</strong> → <strong>«Уведомление»</strong> → выберите приложение банка → <strong>«Немедленный запуск»</strong> → <strong>«Далее»</strong>.</li>
-                      <li>Нажмите <strong>«Новая пустая автоматизация»</strong> → <strong>«Запустить команду»</strong> → <strong>«Tally: Push банка»</strong> → раскройте стрелку <strong>«&gt;»</strong> → <strong>«Ввод»</strong> → <strong>«Вход быстрой команды»</strong> → <strong>«Готово»</strong>.</li>
+                      <li>Нажмите <strong>«Создать автоматизацию»</strong> выше → выберите <strong>«Уведомление»</strong>.</li>
+                      <li>Выберите приложение банка → <strong>«Немедленный запуск»</strong> → <strong>«Далее»</strong>.</li>
+                      <li>Добавьте действие Tally <strong>«Записать пуш банка»</strong> (текст подставится сам) → <strong>«Готово»</strong>.</li>
                     </ol>
                     <p class="tip-note">
-                      <strong>Важно:</strong> в <strong>Настройках iOS → Уведомления → приложение банка</strong> включите <strong>«Показ миниатюр: Всегда»</strong>. Если строка «Ввод» кажется пустой, нажмите на её правый край.
+                      <strong>Важно:</strong> в <strong>Настройках iOS → Уведомления → приложение банка</strong> включите <strong>«Показ миниатюр: Всегда»</strong>.
                     </p>
                   </div>
                   <div class="guide-aside">
@@ -2787,11 +2795,15 @@
                     <p class="shortcut-lead">SMS-сообщения от вашего банка по операциям и остатку.</p>
                   </div>
                   <div class="shortcut-download-col">
-                    <a class="btn ${smsActive ? "btn-primary" : "btn-secondary"} btn-sm" href="./shortcuts/Tally-Bank-SMS.shortcut">
-                      ${ICONS.download}
-                      <span>Скачать команду</span>
+                    <a class="btn ${smsActive ? "btn-primary" : "btn-secondary"} btn-sm" href="shortcuts://create-automation" data-copy-byn="1">
+                      ${ICONS.spark}
+                      <span>Создать автоматизацию</span>
                     </a>
-                    <span class="download-meta">Подписана Apple · Tally-Bank-SMS.shortcut</span>
+                    <a class="btn btn-secondary btn-sm" href="./shortcuts/Tally-Bank-SMS.shortcut">
+                      ${ICONS.download}
+                      <span>Скачать шаблон</span>
+                    </a>
+                    <span class="download-meta">Подписан Apple · Tally-Bank-SMS.shortcut</span>
                   </div>
                 </div>
 
@@ -2799,12 +2811,12 @@
                   <div>
                     <p class="guide-label">3 шага настройки</p>
                     <ol class="step-list">
-                      <li>Нажмите <strong>«Скачать команду»</strong> выше → выберите <strong>«Команды»</strong> → <strong>«Добавить команду»</strong>.</li>
-                      <li>Откройте <strong>«Команды»</strong> → <strong>«Автоматизация»</strong> → <strong>«+»</strong> → <strong>«Сообщение»</strong> → в <strong>«Сообщение содержит»</strong> введите <strong>BYN</strong> («Отправитель» оставьте пустым) → <strong>«Немедленный запуск»</strong> → <strong>«Далее»</strong>.</li>
-                      <li>Нажмите <strong>«Новая пустая автоматизация»</strong> → <strong>«Запустить команду»</strong> → <strong>«Tally: SMS банка»</strong> → раскройте стрелку <strong>«&gt;»</strong> → <strong>«Ввод»</strong> → <strong>«Вход быстрой команды»</strong> → <strong>«Готово»</strong>.</li>
+                      <li>Нажмите <strong>«Создать автоматизацию»</strong> (<strong>BYN</strong> скопируется сам) → выберите <strong>«Сообщение»</strong>.</li>
+                      <li>В <strong>«Сообщение содержит»</strong> вставьте <strong>BYN</strong> → <strong>«Немедленный запуск»</strong> → <strong>«Далее»</strong>.</li>
+                      <li>Добавьте действие Tally <strong>«Записать банковское SMS»</strong> (текст подставится сам) → <strong>«Готово»</strong>.</li>
                     </ol>
                     <p class="tip-note">
-                      <strong>Подсказка:</strong> если строка «Ввод» кажется пустой, нажмите на её правый край. При первом SMS нажмите <strong>«Всегда разрешать»</strong>.
+                      <strong>Подсказка:</strong> при первом SMS нажмите <strong>«Всегда разрешать»</strong>.
                     </p>
                   </div>
                   <div class="guide-aside">
@@ -2905,6 +2917,12 @@
             btn.addEventListener("click", () => copyText(item.value, "Фильтр скопирован: " + item.value));
             smsTokenWrap.appendChild(btn);
           });
+        }
+
+        // Wire auto-copy BYN for SMS create-automation link
+        const copyBynBtn = container.querySelector('[data-copy-byn="1"]');
+        if (copyBynBtn) {
+          copyBynBtn.addEventListener("click", () => copyText("BYN", "BYN скопирован — вставьте в фильтр"));
         }
 
         // Wire sample SMS copy
