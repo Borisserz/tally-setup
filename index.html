@@ -745,7 +745,7 @@
     }
 
     .bank-tile.selected .check-circle,
-    .channel-card.selected .check-circle {
+    .mode-card.selected .check-circle {
       background: var(--brand);
       border-color: var(--brand);
       color: var(--on-brand);
@@ -813,14 +813,14 @@
       margin: 22px 0;
     }
 
-    /* Configurator Step 2: iOS & Channels */
+    /* Configurator Step 2: 1-Tap Mode Selector */
     .ios-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .ios-label {
@@ -869,75 +869,58 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
 
-    .rec-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 11px 14px;
-      border-radius: var(--radius-md);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-    }
-
-    .rec-strip strong {
-      color: var(--ink-primary);
-    }
-
-    .channel-grid {
+    .mode-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
 
-    @media (max-width: 720px) {
-      .channel-grid { grid-template-columns: 1fr; }
+    @media (max-width: 660px) {
+      .mode-grid { grid-template-columns: 1fr; }
     }
 
-    .channel-card {
+    .mode-card {
       width: 100%;
       text-align: left;
       appearance: none;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 14px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       cursor: pointer;
       color: var(--ink-primary);
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
     }
 
-    .channel-card:hover:not(.disabled) {
+    .mode-card:hover {
       border-color: var(--brand-border);
     }
 
-    .channel-card.selected {
+    .mode-card:active {
+      transform: scale(0.992);
+    }
+
+    .mode-card.selected {
       background: var(--brand-soft);
       border-color: var(--brand);
     }
 
-    .channel-card.disabled {
-      cursor: not-allowed;
-      opacity: 0.64;
+    .mode-card.muted-option:not(.selected) {
       background: var(--surface-subtle);
     }
 
-    .channel-top {
+    .mode-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .channel-icon {
+    .mode-icon {
       width: 34px;
       height: 34px;
       border-radius: 10px;
@@ -949,22 +932,143 @@
       flex-shrink: 0;
     }
 
-    .channel-card.selected .channel-icon {
+    .mode-card.selected .mode-icon {
       background: var(--surface);
     }
 
-    .channel-title {
-      display: block;
-      font-size: 15px;
-      font-weight: 680;
-      margin: 6px 0 4px;
+    .mode-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 8px 0 6px;
     }
 
-    .channel-desc {
-      font-size: 13px;
+    .mode-title {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .mode-desc {
+      font-size: 13.2px;
       color: var(--ink-secondary);
       margin: 0;
-      line-height: 1.44;
+      line-height: 1.46;
+    }
+
+    /* Manual Mode 3-Ways Grid */
+    .manual-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .manual-grid { grid-template-columns: 1fr; }
+    }
+
+    .manual-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .manual-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--brand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .manual-title {
+      margin: 0;
+      font-size: 14.8px;
+      font-weight: 680;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .manual-desc {
+      margin: 0;
+      font-size: 13.2px;
+      color: var(--ink-secondary);
+      line-height: 1.48;
+    }
+
+    .tip-note {
+      margin: 10px 0 0;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 12.6px;
+      color: var(--ink-secondary);
+      line-height: 1.48;
+    }
+
+    .shortcut-card.secondary-plan .tip-note {
+      background: var(--surface);
+    }
+
+    .tip-note strong {
+      color: var(--ink-primary);
+      font-weight: 650;
+    }
+
+    .more-shortcuts {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+
+    .more-shortcuts summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 16px;
+      font-size: 13.6px;
+      font-weight: 640;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+    }
+
+    .more-shortcuts summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .more-shortcuts summary:hover {
+      color: var(--ink-primary);
+    }
+
+    .more-shortcuts[open] .faq-chevron {
+      transform: rotate(180deg);
+      color: var(--brand);
+    }
+
+    .more-shortcuts-body {
+      padding: 0 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     /* Step 0: Bank Alerts Checklist */
@@ -1568,9 +1672,9 @@
       <div class="topbar-right">
         <nav class="nav-links" aria-label="Разделы">
           <a class="nav-link" href="#coverage">Покрытие</a>
-          <a class="nav-link" href="#configure">Выбор банков</a>
-          <a class="nav-link" href="#bank-alerts">Шаг 0</a>
-          <a class="nav-link" href="#shortcuts">Команды</a>
+          <a class="nav-link" href="#configure">Настройка</a>
+          <a class="nav-link" href="#bank-alerts" id="navBankAlerts">Шаг 0</a>
+          <a class="nav-link" href="#shortcuts" id="navShortcuts">Команды</a>
           <a class="nav-link" href="#faq">FAQ</a>
         </nav>
         <button type="button" class="theme-btn" id="themeToggle" aria-label="Переключить тему">
@@ -1605,7 +1709,7 @@
       </div>
       <h1>Автоучёт на автомате, без ручного ввода</h1>
       <p class="hero-lead">
-        Отметьте ваши банки и версию iOS — мы покажем, как включить уведомления в банке, дадим пошаговые рецепты для Команд iOS и соберём ссылку для мгновенного старта в Tally.
+        Отметьте ваши банки и выберите режим учёта в 1 нажатие — мы подготовим готовые подписанные команды iOS, пошаговую инструкцию на 3 шага и ссылку для мгновенного старта в Tally.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#configure">
@@ -1726,13 +1830,13 @@
 
       <div>
         <div class="step-kicker">Конфигуратор · Шаг 2 из 2</div>
-        <h2 class="section-title">Ваша версия iOS и каналы</h2>
-        <p class="section-sub" style="margin-bottom: 16px;">Подбираем оптимальную связку под ваши банки. Автоматизация от пушей появилась только в iOS 27+.</p>
+        <h2 class="section-title">Как Tally будет записывать операции</h2>
+        <p class="section-sub" style="margin-bottom: 16px;">Выберите подходящий режим в 1 нажатие — так же, как при старте в приложении Tally. Автоматизация от пушей появилась в iOS 27+.</p>
 
         <div class="ios-row">
           <div>
             <div class="ios-label">Версия iOS на вашем iPhone</div>
-            <div class="ios-sub">Влияет на доступность автоматизации «Уведомление» для банковских Push</div>
+            <div class="ios-sub">На iOS 27+ банковские Push работают бесплатно вместо SMS</div>
           </div>
           <div class="segmented" role="group" aria-label="Версия iOS">
             <button type="button" class="seg-btn active" data-ios="18-26">iOS 18–26</button>
@@ -1740,12 +1844,7 @@
           </div>
         </div>
 
-        <div class="rec-strip" id="recStrip">
-          <div id="recText"></div>
-          <button type="button" class="copy-mini hidden" id="applyRecBtn">Применить рекомендацию</button>
-        </div>
-
-        <div class="channel-grid" id="channelGrid"></div>
+        <div class="mode-grid" id="modeGrid" role="radiogroup" aria-label="Режим автозаписи Tally"></div>
       </div>
     </section>
 
@@ -1754,32 +1853,42 @@
       <div class="section-head">
         <div>
           <div class="step-kicker">Шаг 0 · Главное условие</div>
-          <h2 class="section-title">Включите уведомления в приложении банка</h2>
-          <p class="section-sub">Tally не запрашивает пароль от банка — автоматизация читает только SMS или Push, которые банк присылает на ваш iPhone. Отметьте готовые банки.</p>
+          <h2 class="section-title" id="alertsSectionTitle">Включите уведомления в приложении банка</h2>
+          <p class="section-sub" id="alertsSectionSub">Tally не запрашивает пароль от банка — автоматизация читает только SMS или Push, которые банк присылает на ваш iPhone. Отметьте готовые банки.</p>
         </div>
         <div class="progress-badge" id="alertsProgress">Готово: 0 из 2</div>
       </div>
 
       <div class="checklist" id="alertsChecklist"></div>
+
+      <div class="callout callout-neutral" id="alertsPaidSmsTip">
+        <svg class="callout-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 8v4m0 4h.01"/>
+        </svg>
+        <div>
+          Если SMS-оповещения в вашем банке платные и вы не хотите их подключать — выберите режим <strong>«Только Apple Pay»</strong> или <strong>«Без автозаписи (вручную)»</strong> выше.
+        </div>
+      </div>
     </section>
 
-    <!-- Dynamic Downloadable Signed Shortcuts & 2-Step Trigger Guide -->
+    <!-- Dynamic Downloadable Signed Shortcuts & 3-Step Trigger Guide -->
     <section class="section-card" id="shortcuts">
       <div class="section-head">
         <div>
-          <div class="step-kicker">Настройка в Командах iOS</div>
-          <h2 class="section-title">4 шага в Командах iOS за 20 секунд</h2>
-          <p class="section-sub">Добавьте действие Tally напрямую в «Команды → Автоматизация» — это самый быстрый способ без лишних окон. Для SMS и Push также доступны готовые команды.</p>
+          <div class="step-kicker" id="shortcutsKicker">Настройка в Командах iOS</div>
+          <h2 class="section-title" id="shortcutsTitle">Готовые команды и 3 шага настройки</h2>
+          <p class="section-sub" id="shortcutsSub">Скачайте готовую подписанную команду и один раз подключите её в «Команды → Автоматизация». Дальше всё работает на автомате.</p>
         </div>
       </div>
 
-      <div class="callout callout-warn">
+      <div class="callout callout-warn" id="shortcutsWhyCallout">
         <svg class="callout-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z"/>
           <path d="M12 9v4m0 3.5h.01"/>
         </svg>
         <div>
-          <strong>Почему автоматизацию нужно создать в Командах:</strong> iOS из соображений безопасности не позволяет импортировать личную автоматизацию файлом. Вы настраиваете её один раз за 20 секунд с режимом <strong>«Немедленный запуск»</strong>, и дальше всё записывается само.
+          <strong>Почему автоматизацию нужно создать в Командах:</strong> iOS из соображений безопасности не позволяет импортировать личную автоматизацию файлом. Вы скачиваете готовую команду, один раз привязываете её с режимом <strong>«Немедленный запуск»</strong>, и дальше всё записывается само.
         </div>
       </div>
 
@@ -2188,15 +2297,20 @@
         bell: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8.5-3 8.5h18s-3-1.5-3-8.5"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>',
         phone: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>',
         sun: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',
-        moon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+        moon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+        spark: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+        hand: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+        receipt: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.5-1.8L14 21l-2-1.8L10 21l-2.5-1.8L5 21V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
+        file: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>',
+        chevron: '<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
       };
 
       const state = {
         selectedBanks: new Set(["priorbank", "alfabank"]),
         checkedBanks: new Set(),
         iosVersion: "18-26",
-        channels: new Set(["applePay", "sms"]),
-        channelsCustomized: false,
+        mode: "fullAutopilot", // "fullAutopilot" | "applePayOnly" | "bankOnly" | "manual"
+        modeCustomized: false,
         showAllBanks: false,
         search: "",
         prefilledFromURL: false
@@ -2242,31 +2356,44 @@
         return BANKS.filter((b) => state.selectedBanks.has(b.id));
       }
 
-      function recommendedChannels() {
+      function recommendedMode() {
         const picked = selectedBankObjects();
-        const rec = new Set();
+        if (picked.length === 0) return "fullAutopilot";
         const hasAP = picked.some((b) => b.ap);
-        if (hasAP) rec.add("applePay");
-        if (state.iosVersion === "27+") {
-          rec.add("push");
-          rec.add("sms");
-        } else {
-          rec.add("sms");
-        }
-        return rec;
+        return hasAP ? "fullAutopilot" : "bankOnly";
       }
 
-      function setsEqual(a, b) {
-        if (a.size !== b.size) return false;
-        for (const item of a) {
-          if (!b.has(item)) return false;
+      function activeChannelsForState() {
+        const isIOS27 = state.iosVersion === "27+";
+        if (state.mode === "fullAutopilot") {
+          return isIOS27 ? ["applePay", "push"] : ["applePay", "sms"];
         }
-        return true;
+        if (state.mode === "applePayOnly") {
+          return ["applePay"];
+        }
+        if (state.mode === "bankOnly") {
+          return isIOS27 ? ["push"] : ["sms"];
+        }
+        return ["manual"];
+      }
+
+      function modeDisplayLabel() {
+        const isIOS27 = state.iosVersion === "27+";
+        if (state.mode === "fullAutopilot") {
+          return isIOS27 ? "Полный автопилот (Apple Pay + Push)" : "Полный автопилот (Apple Pay + SMS)";
+        }
+        if (state.mode === "applePayOnly") {
+          return "Только Apple Pay";
+        }
+        if (state.mode === "bankOnly") {
+          return isIOS27 ? "Только Push (iOS 27+)" : "Только SMS банка";
+        }
+        return "Без автозаписи (вручную)";
       }
 
       function syncRecommendedIfNotCustomized() {
-        if (state.channelsCustomized) return;
-        state.channels = recommendedChannels();
+        if (state.modeCustomized) return;
+        state.mode = recommendedMode();
       }
 
       function applyURLPrefill() {
@@ -2298,6 +2425,7 @@
 
         if (rawChannels) {
           const parsedChannels = new Set();
+          let isManual = false;
           rawChannels.split(",").forEach((raw) => {
             const token = raw.trim().toLowerCase();
             if (token === "applepay" || token === "apple_pay" || token === "wallet") {
@@ -2307,11 +2435,26 @@
             } else if (token === "push" || token === "notification" || token === "notifications") {
               parsedChannels.add("push");
               state.iosVersion = "27+";
+            } else if (token === "manual" || token === "none") {
+              isManual = true;
             }
           });
-          if (parsedChannels.size > 0) {
-            state.channels = parsedChannels;
-            state.channelsCustomized = true;
+
+          if (parsedChannels.has("applePay") && (parsedChannels.has("sms") || parsedChannels.has("push"))) {
+            state.mode = "fullAutopilot";
+            state.modeCustomized = true;
+            appliedChannels = true;
+          } else if (parsedChannels.has("applePay")) {
+            state.mode = "applePayOnly";
+            state.modeCustomized = true;
+            appliedChannels = true;
+          } else if (parsedChannels.has("sms") || parsedChannels.has("push")) {
+            state.mode = "bankOnly";
+            state.modeCustomized = true;
+            appliedChannels = true;
+          } else if (isManual) {
+            state.mode = "manual";
+            state.modeCustomized = true;
             appliedChannels = true;
           }
         }
@@ -2323,13 +2466,9 @@
         if (appliedBanks || appliedChannels) {
           state.prefilledFromURL = true;
           const bankNames = selectedBankObjects().map((b) => b.name);
-          const channelLabels = [];
-          if (state.channels.has("applePay")) channelLabels.push("Apple Pay");
-          if (state.channels.has("sms")) channelLabels.push("SMS");
-          if (state.channels.has("push")) channelLabels.push("Push (iOS 27+)");
           const parts = [];
           if (bankNames.length) parts.push("банки: " + bankNames.slice(0, 3).join(", ") + (bankNames.length > 3 ? " +" + (bankNames.length - 3) : ""));
-          if (channelLabels.length) parts.push("каналы: " + channelLabels.join(" + "));
+          if (appliedChannels) parts.push("режим: " + modeDisplayLabel());
           $("prefillText").textContent = "Предзаполнено из Tally (" + parts.join(" · ") + "). Можно скорректировать ниже.";
           $("prefillBar").classList.remove("hidden");
         }
@@ -2386,8 +2525,9 @@
               <span class="bank-info">
                 <span class="bank-name">${escapeHTML(bank.name)}</span>
                 <span class="bank-badges">
-                  ${bank.ap ? '<span class="badge badge-ap">Apple Pay</span>' : ''}
-                  <span class="badge badge-sms">SMS</span>
+                  ${bank.ap
+                    ? '<span class="badge badge-ap">Apple Pay</span>'
+                    : '<span class="badge badge-sms">Только SMS / Push</span>'}
                 </span>
               </span>
               <span class="check-circle">${ICONS.check}</span>
@@ -2428,106 +2568,109 @@
         const hintBox = $("bankHintBox");
         const hintText = $("bankHintText");
 
+        const bankChannelLabel = state.iosVersion === "27+" ? "Push (iOS 27+)" : "SMS";
         if (picked.length === 0) {
           hintBox.className = "callout callout-neutral";
-          hintText.innerHTML = "Выберите хотя бы один банк выше — мы автоматически подберём каналы, покажем путь включения уведомлений и обновим ссылку для Tally.";
+          hintText.innerHTML = "Выберите хотя бы один банк выше — мы автоматически подберём оптимальный режим, покажем путь включения уведомлений и обновим ссылку для Tally.";
         } else if (apList.length && smsOnly.length) {
           hintBox.className = "callout";
-          hintText.innerHTML = `<strong>Смешанный набор:</strong> Apple Pay работает для ${escapeHTML(apList.map((b) => b.name).join(", "))}, а для ${escapeHTML(smsOnly.map((b) => b.name).join(", "))} нужен SMS/Push. Связка <strong>Apple Pay + SMS</strong> закроет все карты без дублей.`;
+          hintText.innerHTML = `<strong>Смешанный набор:</strong> Apple Pay работает для ${escapeHTML(apList.map((b) => b.name).join(", "))}, а для ${escapeHTML(smsOnly.map((b) => b.name).join(", "))} нужен ${bankChannelLabel}. Режим <strong>«Полный автопилот»</strong> (Apple Pay + ${bankChannelLabel}) закроет все карты без дублей.`;
         } else if (apList.length) {
           hintBox.className = "callout";
-          hintText.innerHTML = `<strong>Отличная совместимость:</strong> все выбранные банки (${apList.length}) поддерживают Apple Pay. Рекомендуем связку <strong>Apple Pay + SMS</strong>, чтобы ловить терминалы, онлайн-покупки, Apple Watch и точный остаток.`;
+          hintText.innerHTML = `<strong>Отличная совместимость:</strong> все выбранные банки (${apList.length}) поддерживают Apple Pay. Рекомендуем <strong>«Полный автопилот»</strong> (Apple Pay + ${bankChannelLabel}), либо <strong>«Только Apple Pay»</strong>, если не хотите подключать банковские уведомления.`;
         } else {
           hintBox.className = "callout callout-neutral";
-          hintText.innerHTML = `<strong>Для выбранных банков Apple Pay недоступен</strong> — универсальная SMS-автоматизация по фильтру <strong>BYN</strong> (или Push на iOS 27+) обеспечит полный автопилот по всем операциям.`;
+          hintText.innerHTML = state.iosVersion === "27+"
+            ? `<strong>Для выбранных банков Apple Pay недоступен</strong> — режим <strong>«Только Push · iOS 27+»</strong> обеспечит бесплатный полный автопилот по всем операциям.`
+            : `<strong>Для выбранных банков Apple Pay недоступен</strong> — режим <strong>«Только SMS банка»</strong> с одним фильтром <strong>BYN</strong> (или Push на iOS 27+) обеспечит полный автопилот по всем операциям.`;
         }
       }
 
-      function renderIOSAndChannels() {
+      function renderIOSAndModes() {
         document.querySelectorAll(".seg-btn").forEach((btn) => {
           btn.classList.toggle("active", btn.dataset.ios === state.iosVersion);
         });
 
         const isIOS27 = state.iosVersion === "27+";
-        if (!isIOS27) {
-          state.channels.delete("push");
-        }
-
         const picked = selectedBankObjects();
-        const hasAP = picked.some((b) => b.ap);
-        const rec = recommendedChannels();
+        const hasAP = picked.length === 0 || picked.some((b) => b.ap);
+        const recMode = recommendedMode();
 
-        // Recommendation strip
-        const recNames = [];
-        if (rec.has("applePay")) recNames.push("Apple Pay");
-        if (rec.has("sms")) recNames.push("Уведомления и SMS от банка");
-        if (rec.has("push")) recNames.push("Push от приложения (iOS 27+)");
-        $("recText").innerHTML = `Рекомендуем под ваш набор: <strong>${recNames.join(" + ")}</strong>`;
-        $("applyRecBtn").classList.toggle("hidden", setsEqual(state.channels, rec));
-
-        const defs = [
+        const presets = [
           {
-            id: "applePay",
-            icon: ICONS.wallet,
-            title: "Apple Pay",
-            badge: hasAP
-              ? '<span class="badge badge-ap">Рекомендуем</span>'
-              : '<span class="badge badge-sms">Нет в выбранных банках</span>',
-            desc: hasAP
-              ? "30 секунд на настройку. Мгновенная запись оплат телефоном на кассе с чистым названием магазина."
-              : "Выбранные банки не поддерживают Apple Pay. Включайте, если используете зарубежные карты в Wallet.",
-            disabled: false
-          },
-          {
-            id: "sms",
-            icon: ICONS.sms,
-            title: "Уведомления и SMS от банка",
-            badge: '<span class="badge badge-brand">Полный учёт</span>',
-            desc: "Ловит всё, что сам банк присылает в SMS: онлайн-оплаты, доставки, Apple Watch, зарплату, переводы, ЕРИП и точный остаток.",
-            disabled: false
-          },
-          {
-            id: "push",
-            icon: ICONS.bell,
-            title: "Push-уведомления от приложения банка",
-            badge: isIOS27
-              ? '<span class="badge badge-brand">Полный учёт · бесплатно</span>'
-              : '<span class="badge badge-warn">iOS 27+ · бесплатно</span>',
+            id: "fullAutopilot",
+            icon: ICONS.spark,
+            title: "Полный автопилот",
+            channelPill: isIOS27 ? "Apple Pay + Push · iOS 27+" : "Apple Pay + SMS",
+            badge: recMode === "fullAutopilot"
+              ? '<span class="badge badge-brand">Рекомендуем</span>'
+              : '<span class="badge badge-sms">Нет Apple Pay в выбранных банках</span>',
             desc: isIOS27
-              ? "Ловит всё, что присылает приложение банка в пушах (Prior Online, М-банкинг, INSNC, Moby) — без платы за SMS."
-              : "Ловит всё, что присылает приложение банка в пушах — покупки, онлайн, переводы и остаток без платы за SMS. В iOS 18–26 Команды не умеют запускаться от пушей; выберите iOS 27+ после обновления.",
-            disabled: !isIOS27
+              ? "Кассы iPhone, онлайн (Domino's, WB, Ozon), Apple Watch, доходы и точный остаток — бесплатно через Push без дублей."
+              : "Кассы iPhone, онлайн (Domino's, WB, Ozon), Apple Watch, доходы и точный остаток — автосклейка без дублей.",
+            muted: !hasAP
+          },
+          {
+            id: "applePayOnly",
+            icon: ICONS.wallet,
+            title: "Только Apple Pay",
+            channelPill: "30 сек · бесплатно",
+            badge: hasAP
+              ? '<span class="badge badge-ap">Без SMS банка</span>'
+              : '<span class="badge badge-sms">Для карт Wallet</span>',
+            desc: "Мгновенная автозапись оплат телефоном на кассе. Онлайн-покупки, переводы и наличные добавляются вручную за 2 нажатия.",
+            muted: !hasAP
+          },
+          {
+            id: "bankOnly",
+            icon: isIOS27 ? ICONS.bell : ICONS.sms,
+            title: isIOS27 ? "Только Push · iOS 27+" : "Только SMS банка",
+            channelPill: isIOS27 ? "Бесплатно · все 19 банков" : "1 фильтр BYN · все 19 банков",
+            badge: recMode === "bankOnly"
+              ? '<span class="badge badge-brand">Рекомендуем</span>'
+              : '<span class="badge badge-sms">Без Apple Pay</span>',
+            desc: isIOS27
+              ? "Для карт Белкарт и банков без Apple Pay (или если не пользуетесь Apple Pay). Все операции из пушей банка без платы за SMS."
+              : "Для карт Белкарт и банков без Apple Pay (или если не пользуетесь Apple Pay). Ловит кассы, онлайн, Apple Watch, доходы и остаток.",
+            muted: false
+          },
+          {
+            id: "manual",
+            icon: ICONS.hand,
+            title: "Без автозаписи (вручную)",
+            channelPill: "Без Команд iOS",
+            badge: '<span class="badge badge-sms">Свободный режим</span>',
+            desc: "Быстрые кнопки на Обзоре, бесплатный офлайн/ИИ-сканер чеков и импорт банковских выписок — без автоматизаций.",
+            muted: false
           }
         ];
 
-        const grid = $("channelGrid");
+        const grid = $("modeGrid");
         grid.innerHTML = "";
-        defs.forEach((ch) => {
-          const isSelected = state.channels.has(ch.id) && !ch.disabled;
+        presets.forEach((preset) => {
+          const isSelected = state.mode === preset.id;
           const card = document.createElement("button");
           card.type = "button";
-          card.disabled = ch.disabled;
-          card.className = "channel-card" + (isSelected ? " selected" : "") + (ch.disabled ? " disabled" : "");
-          card.setAttribute("aria-pressed", String(isSelected));
+          card.setAttribute("role", "radio");
+          card.setAttribute("aria-checked", String(isSelected));
+          card.className = "mode-card" + (isSelected ? " selected" : "") + (preset.muted ? " muted-option" : "");
           card.innerHTML = `
             <div>
-              <div class="channel-top">
-                <span class="channel-icon">${ch.icon}</span>
+              <div class="mode-top">
+                <span class="mode-icon">${preset.icon}</span>
                 <span class="check-circle">${ICONS.check}</span>
               </div>
-              <span class="channel-title">${escapeHTML(ch.title)}</span>
-              <div style="margin-bottom:7px;">${ch.badge}</div>
-              <p class="channel-desc">${escapeHTML(ch.desc)}</p>
+              <div class="mode-badges">
+                ${preset.badge}
+                <span class="badge badge-sms">${escapeHTML(preset.channelPill)}</span>
+              </div>
+              <span class="mode-title">${escapeHTML(preset.title)}</span>
+              <p class="mode-desc" style="margin-top:5px;">${escapeHTML(preset.desc)}</p>
             </div>
           `;
           card.addEventListener("click", () => {
-            if (ch.disabled) return;
-            state.channelsCustomized = true;
-            if (state.channels.has(ch.id)) {
-              state.channels.delete(ch.id);
-            } else {
-              state.channels.add(ch.id);
-            }
+            state.mode = preset.id;
+            state.modeCustomized = true;
             renderAllDynamic();
           });
           grid.appendChild(card);
@@ -2535,6 +2678,22 @@
       }
 
       function renderAlertsChecklist() {
+        const needsBankAlerts = state.mode === "fullAutopilot" || state.mode === "bankOnly";
+        const section = $("bank-alerts");
+        const navLink = $("navBankAlerts");
+        section.classList.toggle("hidden", !needsBankAlerts);
+        if (navLink) navLink.classList.toggle("hidden", !needsBankAlerts);
+        if (!needsBankAlerts) return;
+
+        const isIOS27 = state.iosVersion === "27+";
+        $("alertsSectionTitle").textContent = isIOS27
+          ? "Включите Push-уведомления в приложении банка"
+          : "Включите SMS-уведомления в приложении банка";
+        $("alertsSectionSub").textContent = isIOS27
+          ? "Tally не запрашивает пароль от банка — автоматизация читает только Push, которые присылает приложение банка. Отметьте готовые банки."
+          : "Tally не запрашивает пароль от банка — автоматизация читает только SMS, которые банк присылает на ваш iPhone. Отметьте готовые банки.";
+        $("alertsPaidSmsTip").classList.toggle("hidden", isIOS27);
+
         const picked = selectedBankObjects();
         const list = $("alertsChecklist");
         const progress = $("alertsProgress");
@@ -2587,50 +2746,114 @@
       function renderShortcuts() {
         const picked = selectedBankObjects();
         const isIOS27 = state.iosVersion === "27+";
-        const smsActive = state.channels.has("sms");
-        const apActive = state.channels.has("applePay");
-        const pushActive = state.channels.has("push") && isIOS27;
+        const activeList = activeChannelsForState();
+        const activeSet = new Set(activeList);
+        const isManual = state.mode === "manual";
+        const apActive = activeSet.has("applePay");
+        const smsActive = activeSet.has("sms");
+        const pushActive = activeSet.has("push");
         const hasPrior = state.selectedBanks.has("priorbank");
         const sampleBank = picked[0] || BANKS[0];
         const pushApps = Array.from(new Set((picked.length ? picked : BANKS.slice(0, 4)).map((b) => b.appName)));
+        const apBanks = picked.filter((b) => b.ap);
+        const nonApBanks = picked.filter((b) => !b.ap);
 
-        const cards = [
+        // Update section header for manual vs automation mode
+        $("shortcutsKicker").textContent = isManual ? "Быстрый старт без автоматизаций" : "Настройка в Командах iOS";
+        $("shortcutsTitle").textContent = isManual ? "3 быстрых способа учёта в Tally" : "Готовые команды и 3 шага настройки";
+        $("shortcutsSub").textContent = isManual
+          ? "Автоматизации в Командах iOS не обязательны — в Tally удобно вести бюджет вручную, по чекам и из выписок."
+          : "Скачайте готовую подписанную команду и один раз подключите её в «Команды → Автоматизация». Дальше всё работает на автомате.";
+        $("shortcutsWhyCallout").classList.toggle("hidden", isManual);
+        if ($("navShortcuts")) {
+          $("navShortcuts").textContent = isManual ? "Ручной учёт" : "Команды";
+        }
+
+        const mixedApNote = apBanks.length && nonApBanks.length
+          ? `Работает для ${escapeHTML(apBanks.map((b) => b.name).join(", "))}; для ${escapeHTML(nonApBanks.map((b) => b.name).join(", "))} операции запишет ${isIOS27 ? "Push" : "SMS"}.`
+          : "Одна автоматизация покрывает все карты в Apple Wallet — и белорусские, и зарубежные.";
+
+        const cardDefs = [
           {
-            key: "sms",
-            active: smsActive,
-            order: smsActive ? 1 : 10,
+            key: "applePay",
+            active: apActive,
+            order: apActive ? 1 : 10,
             html: `
-              <article class="shortcut-card ${smsActive ? "active-plan" : "secondary-plan"}">
+              <article class="shortcut-card ${apActive ? "active-plan" : "secondary-plan"}">
                 <div class="shortcut-top">
                   <div class="shortcut-title-wrap">
                     <div class="shortcut-badges">
-                      ${smsActive ? '<span class="badge badge-brand">В вашем плане</span>' : '<span class="badge badge-sms">Опционально</span>'}
-                      <span class="badge badge-sms">Все 19 банков РБ</span>
-                      <span class="badge badge-ap">Полный учёт</span>
+                      ${apActive ? '<span class="badge badge-brand">В вашем режиме</span>' : '<span class="badge badge-sms">Опционально</span>'}
+                      <span class="badge badge-ap">30 сек · бесплатно · кассы</span>
                     </div>
-                    <h3 class="shortcut-title">Уведомления и SMS от банка</h3>
-                    <p class="shortcut-lead">Автозапись всего, что сам банк присылает в SMS: онлайн-оплаты, Apple Watch, ЕРИП, доходы и точный остаток.</p>
+                    <h3 class="shortcut-title">«Tally: Apple Pay»</h3>
+                    <p class="shortcut-lead">Мгновенно сохраняет оплату телефоном на кассе — команда сама забирает сумму, магазин и карту без лишних вопросов.</p>
                   </div>
                   <div class="shortcut-download-col">
-                    <a class="btn btn-secondary btn-sm" href="./shortcuts/Tally-Bank-SMS.shortcut">
+                    <a class="btn ${apActive ? "btn-primary" : "btn-secondary"} btn-sm" href="./shortcuts/Tally-Apple-Pay.shortcut">
                       ${ICONS.download}
-                      <span>Установить готовую команду</span>
+                      <span>Скачать команду</span>
                     </a>
-                    <span class="download-meta">Опционально · Tally-Bank-SMS.shortcut</span>
+                    <span class="download-meta">Подписана Apple · Tally-Apple-Pay.shortcut</span>
                   </div>
                 </div>
 
                 <div class="two-col-guide">
                   <div>
-                    <p class="guide-label">Настройка за 20 секунд (прямое действие Tally)</p>
+                    <p class="guide-label">3 шага настройки</p>
                     <ol class="step-list">
-                      <li>Откройте <strong>«Команды»</strong> → вкладка <strong>«Автоматизация»</strong> внизу → <strong>«+»</strong> → <strong>«Сообщение»</strong>.</li>
-                      <li>Поле <strong>«Отправитель»</strong> оставьте пустым. В <strong>«Сообщение содержит»</strong> введите <strong>BYN</strong> → выберите <strong>«Немедленный запуск»</strong> → <strong>«Далее»</strong>.</li>
-                      <li>Нажмите <strong>«Новая пустая автоматизация»</strong> → найдите <strong>Tally</strong> → <strong>«Записать банковское SMS»</strong>.</li>
-                      <li>Нажмите <strong>«Текст SMS»</strong> → в панели над клавиатурой выберите <strong>«Вход быстрой команды»</strong> → <strong>«Готово»</strong>.</li>
+                      <li>Нажмите <strong>«Скачать команду»</strong> выше → выберите <strong>«Команды»</strong> → <strong>«Добавить команду»</strong>.</li>
+                      <li>Откройте <strong>«Команды»</strong> → <strong>«Автоматизация»</strong> → <strong>«+»</strong> → <strong>«Транзакция»</strong> → выберите карты → <strong>«Немедленный запуск»</strong> → <strong>«Далее»</strong>.</li>
+                      <li>Нажмите <strong>«Новая пустая автоматизация»</strong> → <strong>«Запустить команду»</strong> → <strong>«Tally: Apple Pay»</strong> → раскройте стрелку <strong>«&gt;»</strong> → <strong>«Ввод»</strong> → <strong>«Вход быстрой команды»</strong> → <strong>«Готово»</strong>.</li>
                     </ol>
-                    <p class="aside-text" style="margin-top:8px;">
-                      <strong>Если установили готовую команду:</strong> в открывшемся меню нажмите «Команды» → «Добавить команду». Затем в действии «Запустить команду» выберите «Tally: SMS банка» и нажмите стрелку <strong>«&gt;» → «Ввод» → «Вход быстрой команды»</strong>.
+                    <p class="tip-note">
+                      <strong>Подсказка:</strong> если строка «Ввод» на iOS 18 кажется пустой, нажмите на её правый край. При первой оплате на кассе нажмите <strong>«Всегда разрешать»</strong>.
+                    </p>
+                  </div>
+                  <div class="guide-aside">
+                    <p class="guide-label" style="margin-bottom:0;">Важно знать</p>
+                    <p class="aside-text">${mixedApNote}</p>
+                    <p class="aside-text">Срабатывает только при оплате телефоном у физического терминала. Онлайн-оплаты (Domino's, WB, Ozon), Apple Watch и наличные ${state.mode === "applePayOnly" ? "удобно добавлять вручную за 2 нажатия на Обзоре или через сканер чеков." : "закроет связка с банковскими уведомлениями."}</p>
+                  </div>
+                </div>
+              </article>
+            `
+          },
+          {
+            key: "sms",
+            active: smsActive,
+            order: smsActive ? 2 : 11,
+            html: `
+              <article class="shortcut-card ${smsActive ? "active-plan" : "secondary-plan"}">
+                <div class="shortcut-top">
+                  <div class="shortcut-title-wrap">
+                    <div class="shortcut-badges">
+                      ${smsActive ? '<span class="badge badge-brand">В вашем режиме</span>' : '<span class="badge badge-sms">Опционально</span>'}
+                      <span class="badge badge-sms">Все 19 банков РБ</span>
+                      <span class="badge badge-ap">Полный учёт</span>
+                    </div>
+                    <h3 class="shortcut-title">«Tally: SMS банка»</h3>
+                    <p class="shortcut-lead">Автозапись всего, что банк присылает в SMS: онлайн-оплаты, Apple Watch, ЕРИП, доходы и точный остаток.</p>
+                  </div>
+                  <div class="shortcut-download-col">
+                    <a class="btn ${smsActive ? "btn-primary" : "btn-secondary"} btn-sm" href="./shortcuts/Tally-Bank-SMS.shortcut">
+                      ${ICONS.download}
+                      <span>Скачать команду</span>
+                    </a>
+                    <span class="download-meta">Подписана Apple · Tally-Bank-SMS.shortcut</span>
+                  </div>
+                </div>
+
+                <div class="two-col-guide">
+                  <div>
+                    <p class="guide-label">3 шага настройки</p>
+                    <ol class="step-list">
+                      <li>Нажмите <strong>«Скачать команду»</strong> выше → выберите <strong>«Команды»</strong> → <strong>«Добавить команду»</strong>.</li>
+                      <li>Откройте <strong>«Команды»</strong> → <strong>«Автоматизация»</strong> → <strong>«+»</strong> → <strong>«Сообщение»</strong> → в <strong>«Сообщение содержит»</strong> введите <strong>BYN</strong> («Отправитель» оставьте пустым) → <strong>«Немедленный запуск»</strong> → <strong>«Далее»</strong>.</li>
+                      <li>Нажмите <strong>«Новая пустая автоматизация»</strong> → <strong>«Запустить команду»</strong> → <strong>«Tally: SMS банка»</strong> → раскройте стрелку <strong>«&gt;»</strong> → <strong>«Ввод»</strong> → <strong>«Вход быстрой команды»</strong> → <strong>«Готово»</strong>.</li>
+                    </ol>
+                    <p class="tip-note">
+                      <strong>Подсказка:</strong> если строка «Ввод» на iOS 18 кажется пустой, нажмите на её правый край. При первом SMS нажмите <strong>«Всегда разрешать»</strong>.
                     </p>
                   </div>
                   <div class="guide-aside">
@@ -2656,42 +2879,6 @@
             `
           },
           {
-            key: "applePay",
-            active: apActive,
-            order: apActive ? 2 : 11,
-            html: `
-              <article class="shortcut-card ${apActive ? "active-plan" : "secondary-plan"}">
-                <div class="shortcut-top">
-                  <div class="shortcut-title-wrap">
-                    <div class="shortcut-badges">
-                      ${apActive ? '<span class="badge badge-brand">В вашем плане</span>' : '<span class="badge badge-sms">Опционально</span>'}
-                      <span class="badge badge-ap">30 секунд · на кассе</span>
-                    </div>
-                    <h3 class="shortcut-title">Apple Pay — все карты Wallet</h3>
-                    <p class="shortcut-lead">Мгновенно сохраняет оплату телефоном на кассе с чистым названием магазина. Автоматически склеивается с SMS.</p>
-                  </div>
-                </div>
-
-                <div class="two-col-guide">
-                  <div>
-                    <p class="guide-label">4 шага в «Команды → Автоматизация»</p>
-                    <ol class="step-list">
-                      <li>Откройте <strong>«Команды»</strong> → вкладка <strong>«Автоматизация»</strong> внизу → <strong>«+»</strong> → <strong>«Транзакция»</strong>.</li>
-                      <li>Выберите ваши карты → <strong>«Немедленный запуск»</strong> → <strong>«Далее»</strong>.</li>
-                      <li>Нажмите <strong>«Новая пустая автоматизация»</strong> → найдите <strong>Tally</strong> → <strong>«Записать оплату Apple Pay»</strong>.</li>
-                      <li>Нажмите <strong>«Сумма»</strong> → над клавиатурой выберите <strong>«Вход быстрой команды»</strong> → нажмите на него и выберите <strong>«Сумма»</strong>. Раскройте стрелку <strong>«&gt;»</strong> и так же выберите <strong>«Магазин»</strong> («Продавец») и <strong>«Карта»</strong> («Карта или проездной») → <strong>«Готово»</strong>.</li>
-                    </ol>
-                  </div>
-                  <div class="guide-aside">
-                    <p class="guide-label" style="margin-bottom:0;">Важно знать</p>
-                    <p class="aside-text">Одна автоматизация покрывает все карты в Apple Wallet — и белорусские, и зарубежные. Отдельный файл команды для Apple Pay не нужен.</p>
-                    <p class="aside-text">Автоматизация «Транзакция» работает только при прикладывании iPhone к терминалу. Для онлайн-оплат и Apple Watch подключите автоматизацию SMS.</p>
-                  </div>
-                </div>
-              </article>
-            `
-          },
-          {
             key: "push",
             active: pushActive,
             order: pushActive ? 3 : 12,
@@ -2701,31 +2888,30 @@
                   <div class="shortcut-title-wrap">
                     <div class="shortcut-badges">
                       <span class="badge ${isIOS27 ? "badge-brand" : "badge-warn"}">iOS 27+</span>
-                      ${pushActive ? '<span class="badge badge-ap">В вашем плане</span>' : '<span class="badge badge-sms">Нужна iOS 27+</span>'}
+                      ${pushActive ? '<span class="badge badge-ap">В вашем режиме</span>' : '<span class="badge badge-sms">Нужна iOS 27+</span>'}
                     </div>
                     <h3 class="shortcut-title">«Tally: Push банка (iOS 27+)»</h3>
                     <p class="shortcut-lead">Автопередача всего, что присылает приложение банка в push-уведомлениях — без платы за SMS.</p>
                   </div>
                   <div class="shortcut-download-col">
-                    <a class="btn btn-secondary btn-sm" href="./shortcuts/Tally-Bank-Push-iOS27.shortcut">
+                    <a class="btn ${pushActive ? "btn-primary" : "btn-secondary"} btn-sm" href="./shortcuts/Tally-Bank-Push-iOS27.shortcut">
                       ${ICONS.download}
-                      <span>Установить готовую команду</span>
+                      <span>Скачать команду</span>
                     </a>
-                    <span class="download-meta">Опционально · Tally-Bank-Push-iOS27.shortcut</span>
+                    <span class="download-meta">Подписана Apple · Tally-Bank-Push-iOS27.shortcut</span>
                   </div>
                 </div>
 
                 <div class="two-col-guide">
                   <div>
-                    <p class="guide-label">4 шага для автоматизации «Уведомление» (iOS 27+)</p>
+                    <p class="guide-label">3 шага настройки (iOS 27+)</p>
                     <ol class="step-list">
-                      <li>Откройте <strong>«Команды»</strong> → вкладка <strong>«Автоматизация»</strong> внизу → <strong>«+»</strong> → <strong>«Уведомление»</strong>.</li>
-                      <li>Выберите приложение вашего банка → <strong>«Немедленный запуск»</strong> → <strong>«Далее»</strong>.</li>
-                      <li>Нажмите <strong>«Новая пустая автоматизация»</strong> → найдите <strong>Tally</strong> → <strong>«Записать пуш банка»</strong> → в <strong>«Текст уведомления»</strong> выберите <strong>«Вход быстрой команды»</strong> → <strong>«Готово»</strong>.</li>
-                      <li>В <strong>Настройках iOS → Уведомления → приложение банка</strong> включите <strong>«Показ миниатюр: Всегда»</strong>, чтобы текст операции передавался при заблокированном экране.</li>
+                      <li>Нажмите <strong>«Скачать команду»</strong> выше → выберите <strong>«Команды»</strong> → <strong>«Добавить команду»</strong>.</li>
+                      <li>Откройте <strong>«Команды»</strong> → <strong>«Автоматизация»</strong> → <strong>«+»</strong> → <strong>«Уведомление»</strong> → выберите приложение банка → <strong>«Немедленный запуск»</strong> → <strong>«Далее»</strong>.</li>
+                      <li>Нажмите <strong>«Новая пустая автоматизация»</strong> → <strong>«Запустить команду»</strong> → <strong>«Tally: Push банка (iOS 27+)»</strong> → раскройте стрелку <strong>«&gt;»</strong> → <strong>«Ввод»</strong> → <strong>«Вход быстрой команды»</strong> → <strong>«Готово»</strong>.</li>
                     </ol>
-                    <p class="aside-text" style="margin-top:8px;">
-                      <strong>Если установили готовую команду:</strong> в открывшемся меню нажмите «Команды» → «Добавить команду». Затем в действии «Запустить команду» выберите «Tally: Push банка (iOS 27+)» и нажмите стрелку <strong>«&gt;» → «Ввод» → «Вход быстрой команды»</strong>.
+                    <p class="tip-note">
+                      <strong>Важно:</strong> в <strong>Настройках iOS → Уведомления → приложение банка</strong> включите <strong>«Показ миниатюр: Всегда»</strong>. Если строка «Ввод» кажется пустой, нажмите на её правый край; при первом уведомлении нажмите <strong>«Всегда разрешать»</strong>.
                     </p>
                   </div>
                   <div class="guide-aside">
@@ -2739,9 +2925,76 @@
           }
         ];
 
-        cards.sort((a, b) => a.order - b.order);
         const container = $("shortcutsContainer");
-        container.innerHTML = cards.map((c) => c.html).join("");
+        const parts = [];
+
+        if (isManual) {
+          parts.push(`
+            <div class="manual-grid">
+              <div class="manual-card">
+                <span class="manual-icon">${ICONS.hand}</span>
+                <h3 class="manual-title">Быстрые кнопки на Обзоре</h3>
+                <p class="manual-desc">Расход, Доход и Перевод за 2 нажатия прямо с главного экрана. Долгое нажатие на «Чек» позволяет мгновенно вставить скопированное банковское SMS.</p>
+              </div>
+              <div class="manual-card">
+                <span class="manual-icon">${ICONS.receipt}</span>
+                <h3 class="manual-title">Бесплатный сканер чеков</h3>
+                <p class="manual-desc">Офлайн- и ИИ-сканер распознаёт бумажные чеки и QR-коды: сумму, магазин, дату и отдельные позиции без ручного ввода.</p>
+              </div>
+              <div class="manual-card">
+                <span class="manual-icon">${ICONS.file}</span>
+                <h3 class="manual-title">Импорт выписок из банка</h3>
+                <p class="manual-desc">Загрузите выписку (CSV или PDF) из мобильного банка, чтобы за секунды перенести историю трат и доходов в Tally.</p>
+              </div>
+            </div>
+            <div class="callout callout-neutral" style="margin-top:0;">
+              <svg class="callout-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 8v4m0 4h.01"/>
+              </svg>
+              <div>
+                Автозапись через Apple Pay, SMS или Push можно подключить в любой момент позже в разделе <strong>Настройки → Автозапись операций</strong>.
+              </div>
+            </div>
+          `);
+        } else {
+          const activeCards = cardDefs.filter((c) => c.active).sort((a, b) => a.order - b.order);
+          activeCards.forEach((c) => parts.push(c.html));
+
+          if (state.mode === "applePayOnly") {
+            parts.push(`
+              <div class="callout callout-neutral" style="margin-top:0;">
+                <svg class="callout-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 8v4m0 4h.01"/>
+                </svg>
+                <div>
+                  <strong>Честно про онлайн, переводы и наличные:</strong> в режиме «Только Apple Pay» на кассе всё записывается само за секунду. Онлайн-заказы, переводы и наличные в Tally добавляются за 2 нажатия на Обзоре, через бесплатный сканер чеков или импорт выписки.
+                </div>
+              </div>
+            `);
+          }
+        }
+
+        const inactiveCards = cardDefs.filter((c) => !c.active).sort((a, b) => a.order - b.order);
+        if (inactiveCards.length > 0) {
+          const summaryTitle = isManual
+            ? "Показать готовые команды iOS (Apple Pay, SMS, Push)"
+            : `Другие готовые команды iOS (${inactiveCards.length}) — если захотите подключить позже`;
+          parts.push(`
+            <details class="more-shortcuts">
+              <summary>
+                <span>${summaryTitle}</span>
+                ${ICONS.chevron}
+              </summary>
+              <div class="more-shortcuts-body">
+                ${inactiveCards.map((c) => c.html).join("")}
+              </div>
+            </details>
+          `);
+        }
+
+        container.innerHTML = parts.join("");
 
         // Wire SMS filter chips
         const smsTokenWrap = container.querySelector('[data-token-group="sms"]');
@@ -2784,10 +3037,7 @@
 
       function buildDeepLink() {
         const banks = BANKS.filter((b) => state.selectedBanks.has(b.id)).map((b) => b.id);
-        const orderedChannels = ["applePay", "sms", "push"].filter((ch) => {
-          if (ch === "push" && state.iosVersion !== "27+") return false;
-          return state.channels.has(ch);
-        });
+        const orderedChannels = activeChannelsForState();
         const params = new URLSearchParams();
         if (banks.length) params.set("banks", banks.join(","));
         if (orderedChannels.length) params.set("channels", orderedChannels.join(","));
@@ -2818,29 +3068,36 @@
           summary.appendChild(span);
         }
 
-        if (state.channels.has("applePay")) {
+        const active = activeChannelsForState();
+        if (active.includes("applePay")) {
           const span = document.createElement("span");
           span.className = "badge badge-ap";
           span.textContent = "Apple Pay";
           summary.appendChild(span);
         }
-        if (state.channels.has("sms")) {
+        if (active.includes("sms")) {
           const span = document.createElement("span");
           span.className = "badge badge-brand";
-          span.textContent = "Уведомления и SMS";
+          span.textContent = "SMS банка";
           summary.appendChild(span);
         }
-        if (state.channels.has("push") && state.iosVersion === "27+") {
+        if (active.includes("push")) {
           const span = document.createElement("span");
           span.className = "badge badge-brand";
           span.textContent = "Push (iOS 27+)";
+          summary.appendChild(span);
+        }
+        if (active.includes("manual")) {
+          const span = document.createElement("span");
+          span.className = "badge badge-brand";
+          span.textContent = "Без автозаписи (вручную)";
           summary.appendChild(span);
         }
       }
 
       function renderAllDynamic() {
         renderBanks();
-        renderIOSAndChannels();
+        renderIOSAndModes();
         renderAlertsChecklist();
         renderShortcuts();
         renderCTA();
@@ -2874,20 +3131,9 @@
       document.querySelectorAll(".seg-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.iosVersion = btn.dataset.ios;
-          if (!state.channelsCustomized) {
-            state.channels = recommendedChannels();
-          } else if (state.iosVersion === "18-26") {
-            state.channels.delete("push");
-          }
+          syncRecommendedIfNotCustomized();
           renderAllDynamic();
         });
-      });
-
-      $("applyRecBtn").addEventListener("click", () => {
-        state.channels = recommendedChannels();
-        state.channelsCustomized = false;
-        renderAllDynamic();
-        showToast("Применена рекомендованная связка");
       });
 
       $("copyDeepLinkBtn").addEventListener("click", () => copyText(buildDeepLink(), "Ссылка для Tally скопирована"));

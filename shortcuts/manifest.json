@@ -12,8 +12,8 @@
       "parameters": [
         "body"
       ],
-      "bytes": 22489,
-      "sha256": "f0a5c9b692b5802c8f01fb50c0e1b26c64e061fad613e186a2f39e9a87a289a3"
+      "bytes": 22561,
+      "sha256": "f45c578752e6fb37ff985c6e2dab4f7a0fd1833d9e73902257f01aba1bf4a29f"
     },
     {
       "filename": "Tally-Bank-Push-iOS27.shortcut",
@@ -24,8 +24,8 @@
       "parameters": [
         "body"
       ],
-      "bytes": 22426,
-      "sha256": "6ee92d8cf45f266dbd646a6fb64c43eca5a99520dc67c064db63c65bfc792af2"
+      "bytes": 22486,
+      "sha256": "4931b1d7d3b5ff8f83d75368213469a473ad4fcf38e11fdd15d16f07ec8947cd"
     },
     {
       "filename": "Tally-Apple-Pay.shortcut",
@@ -38,8 +38,8 @@
         "merchant",
         "cardName"
       ],
-      "bytes": 22634,
-      "sha256": "96cb169bfeb98e3dcb15ac52c480e3cf3e441ad4685d6cff44afb132c51e3d3c"
+      "bytes": 22651,
+      "sha256": "6fb84bbbe563c3c0d9bc510e08d5a3f42c1f5f106233603eebb3d13c6878eae2"
     }
   ]
 }
