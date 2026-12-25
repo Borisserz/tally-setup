@@ -1,0 +1,2897 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Настройка автоучёта Tally для банков Беларуси и Apple Pay: честная матрица покрытия, пошаговое включение уведомлений, готовые подписанные команды iOS и быстрая синхронизация с приложением." />
+  <title>Tally — Центр настройки автоматизации и Команд iOS</title>
+  <style>
+    :root {
+      --canvas: #F5F5F2;
+      --surface: #FFFFFF;
+      --surface-subtle: #F0F0EC;
+      --surface-recessed: #EAEAE4;
+      --border: rgba(17, 19, 21, 0.09);
+      --border-strong: rgba(17, 19, 21, 0.16);
+      --ink-primary: #111315;
+      --ink-secondary: #555B65;
+      --ink-tertiary: #717884;
+      --brand: #0F766E;
+      --brand-hover: #0B5F58;
+      --on-brand: #FFFFFF;
+      --brand-soft: rgba(15, 118, 110, 0.10);
+      --brand-border: rgba(15, 118, 110, 0.28);
+      --income: #15803D;
+      --income-soft: rgba(21, 128, 61, 0.10);
+      --warning: #B45309;
+      --warning-soft: rgba(180, 83, 9, 0.10);
+      --shadow-card: 0 1px 2px rgba(17, 19, 21, 0.04), 0 10px 28px rgba(17, 19, 21, 0.03);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --header-bg: rgba(245, 245, 242, 0.86);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --canvas: #0B0C0E;
+        --surface: #141619;
+        --surface-subtle: #1B1E23;
+        --surface-recessed: #22262C;
+        --border: rgba(255, 255, 255, 0.09);
+        --border-strong: rgba(255, 255, 255, 0.17);
+        --ink-primary: #F3F5F8;
+        --ink-secondary: #9AA2AF;
+        --ink-tertiary: #7A8392;
+        --brand: #2DD4BF;
+        --brand-hover: #5EEAD4;
+        --on-brand: #052E2B;
+        --brand-soft: rgba(45, 212, 191, 0.13);
+        --brand-border: rgba(45, 212, 191, 0.34);
+        --income: #4ADE80;
+        --income-soft: rgba(74, 222, 128, 0.14);
+        --warning: #FBBF24;
+        --warning-soft: rgba(251, 191, 36, 0.14);
+        --shadow-card: none;
+        --header-bg: rgba(11, 12, 14, 0.84);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --canvas: #0B0C0E;
+      --surface: #141619;
+      --surface-subtle: #1B1E23;
+      --surface-recessed: #22262C;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.17);
+      --ink-primary: #F3F5F8;
+      --ink-secondary: #9AA2AF;
+      --ink-tertiary: #7A8392;
+      --brand: #2DD4BF;
+      --brand-hover: #5EEAD4;
+      --on-brand: #052E2B;
+      --brand-soft: rgba(45, 212, 191, 0.13);
+      --brand-border: rgba(45, 212, 191, 0.34);
+      --income: #4ADE80;
+      --income-soft: rgba(74, 222, 128, 0.14);
+      --warning: #FBBF24;
+      --warning-soft: rgba(251, 191, 36, 0.14);
+      --shadow-card: none;
+      --header-bg: rgba(11, 12, 14, 0.84);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    /* Sticky Topbar */
+    .topbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    header.topbar {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.025em;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--brand);
+      color: var(--on-brand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.04em;
+      flex-shrink: 0;
+    }
+
+    .brand-tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-tertiary);
+      padding-left: 10px;
+      border-left: 1px solid var(--border-strong);
+    }
+
+    @media (max-width: 560px) {
+      .brand-tag { display: none; }
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 550;
+      color: var(--ink-secondary);
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-subtle);
+      color: var(--ink-primary);
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
+
+    .theme-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border-radius: 999px;
+      height: 34px;
+      padding: 0 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 28px 18px calc(56px + env(safe-area-inset-bottom));
+    }
+
+    /* Pre-fill banner */
+    .prefill-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      margin-bottom: 18px;
+      border-radius: var(--radius-md);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      font-size: 13.5px;
+      color: var(--ink-primary);
+    }
+
+    .prefill-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .prefill-bar-left svg {
+      color: var(--brand);
+      flex-shrink: 0;
+    }
+
+    .prefill-dismiss {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .prefill-dismiss:hover {
+      color: var(--ink-primary);
+      background: rgba(128, 128, 128, 0.12);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 8px 0 26px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(27px, 4.4vw, 39px);
+      font-weight: 750;
+      letter-spacing: -0.032em;
+      line-height: 1.13;
+      max-width: 22ch;
+    }
+
+    .hero-lead {
+      margin: 0 0 20px;
+      font-size: 16px;
+      color: var(--ink-secondary);
+      max-width: 62ch;
+      line-height: 1.54;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 20px;
+      font-size: 13px;
+      color: var(--ink-tertiary);
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trust-item svg {
+      color: var(--brand);
+      flex-shrink: 0;
+    }
+
+    /* Cards & Sections */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+      scroll-margin-top: 72px;
+    }
+
+    @media (max-width: 560px) {
+      .section-card {
+        padding: 18px 16px;
+        border-radius: 18px;
+      }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .step-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin-bottom: 5px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 720;
+      letter-spacing: -0.024em;
+      line-height: 1.24;
+      margin: 0 0 5px;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin: 0;
+      max-width: 64ch;
+    }
+
+    /* Coverage Matrix */
+    .matrix-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    table.matrix {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    table.matrix th,
+    table.matrix td {
+      padding: 12px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    table.matrix tr:last-child td {
+      border-bottom: 0;
+    }
+
+    table.matrix thead th {
+      background: var(--surface-subtle);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      text-align: center;
+      line-height: 1.25;
+      padding: 12px 8px;
+    }
+
+    table.matrix thead th:first-child {
+      text-align: left;
+      padding-left: 14px;
+      width: 46%;
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    .col-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-tertiary);
+      margin-top: 2px;
+    }
+
+    table.matrix tbody td:first-child {
+      padding-left: 14px;
+      font-size: 13.8px;
+      font-weight: 520;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    table.matrix tbody td:not(:first-child) {
+      text-align: center;
+    }
+
+    .scenario-note {
+      display: block;
+      font-size: 12px;
+      font-weight: 450;
+      color: var(--ink-tertiary);
+      margin-top: 2px;
+    }
+
+    .cell-yes,
+    .cell-no {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cell-yes {
+      background: var(--income-soft);
+      color: var(--income);
+    }
+
+    .cell-no {
+      background: var(--surface-subtle);
+      color: var(--ink-tertiary);
+    }
+
+    @media (max-width: 560px) {
+      table.matrix thead th:first-child {
+        width: 44%;
+        padding-left: 11px;
+      }
+      table.matrix tbody td:first-child {
+        padding: 10px 8px 10px 11px;
+        font-size: 13px;
+      }
+      table.matrix thead th {
+        font-size: 11.5px;
+        padding: 10px 4px;
+      }
+      table.matrix tbody td:not(:first-child) {
+        padding: 10px 4px;
+      }
+      .col-sub {
+        font-size: 10px;
+      }
+      .scenario-note {
+        font-size: 11px;
+      }
+      .cell-yes, .cell-no {
+        width: 22px;
+        height: 22px;
+      }
+    }
+
+    .callout {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 13.8px;
+      line-height: 1.48;
+      color: var(--ink-primary);
+    }
+
+    .callout-neutral {
+      background: var(--surface-subtle);
+      border-color: var(--border);
+    }
+
+    .callout-warn {
+      background: var(--warning-soft);
+      border-color: rgba(180, 83, 9, 0.24);
+    }
+
+    .callout-icon {
+      color: var(--brand);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .callout-warn .callout-icon {
+      color: var(--warning);
+    }
+
+    .callout strong {
+      font-weight: 680;
+    }
+
+    /* Configurator Step 1: Banks */
+    .bank-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-tertiary);
+      pointer-events: none;
+    }
+
+    .bank-search {
+      width: 100%;
+      height: 42px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-primary);
+      border-radius: var(--radius-sm);
+      padding: 0 12px 0 36px;
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .bank-search:focus {
+      border-color: var(--brand);
+      background: var(--surface);
+    }
+
+    .selection-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .selection-pill strong {
+      color: var(--ink-primary);
+    }
+
+    .bank-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    @media (max-width: 740px) {
+      .bank-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 480px) {
+      .bank-grid { grid-template-columns: 1fr; }
+    }
+
+    .bank-tile {
+      appearance: none;
+      width: 100%;
+      min-height: 60px;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 11px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--ink-primary);
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+    }
+
+    .bank-tile:hover {
+      border-color: var(--brand-border);
+    }
+
+    .bank-tile:active {
+      transform: scale(0.99);
+    }
+
+    .bank-tile.selected {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+    }
+
+    .bank-mono {
+      width: 34px;
+      height: 24px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+    }
+
+    .bank-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .bank-name {
+      display: block;
+      font-size: 13.8px;
+      font-weight: 630;
+      line-height: 1.24;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bank-badges {
+      display: flex;
+      gap: 5px;
+      margin-top: 3px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 630;
+      padding: 2px 7px;
+      border-radius: 999px;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .badge-ap {
+      background: var(--income-soft);
+      color: var(--income);
+    }
+
+    .badge-sms {
+      background: var(--surface-recessed);
+      color: var(--ink-secondary);
+    }
+
+    .badge-brand {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .badge-warn {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .check-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bank-tile.selected .check-circle,
+    .channel-card.selected .check-circle {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--on-brand);
+    }
+
+    .expand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .expand-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-primary);
+      border-radius: var(--radius-sm);
+      height: 38px;
+      padding: 0 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .expand-btn:hover {
+      background: var(--surface-recessed);
+      border-color: var(--border-strong);
+    }
+
+    .expand-btn svg {
+      transition: transform 0.2s ease;
+    }
+
+    .expand-btn[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .text-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 7px;
+    }
+
+    .text-btn:hover {
+      color: var(--ink-primary);
+      background: var(--surface-subtle);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 22px 0;
+    }
+
+    /* Configurator Step 2: iOS & Channels */
+    .ios-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .ios-label {
+      font-size: 14px;
+      font-weight: 640;
+      color: var(--ink-primary);
+    }
+
+    .ios-sub {
+      font-size: 12.5px;
+      color: var(--ink-tertiary);
+    }
+
+    .segmented {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 11px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      min-width: 240px;
+    }
+
+    @media (max-width: 520px) {
+      .segmented { width: 100%; }
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      font-weight: 630;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink-primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .rec-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .rec-strip strong {
+      color: var(--ink-primary);
+    }
+
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .channel-grid { grid-template-columns: 1fr; }
+    }
+
+    .channel-card {
+      width: 100%;
+      text-align: left;
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--ink-primary);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .channel-card:hover:not(.disabled) {
+      border-color: var(--brand-border);
+    }
+
+    .channel-card.selected {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+    }
+
+    .channel-card.disabled {
+      cursor: not-allowed;
+      opacity: 0.64;
+      background: var(--surface-subtle);
+    }
+
+    .channel-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .channel-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      color: var(--brand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .channel-card.selected .channel-icon {
+      background: var(--surface);
+    }
+
+    .channel-title {
+      display: block;
+      font-size: 15px;
+      font-weight: 680;
+      margin: 6px 0 4px;
+    }
+
+    .channel-desc {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin: 0;
+      line-height: 1.44;
+    }
+
+    /* Step 0: Bank Alerts Checklist */
+    .progress-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 640;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .progress-badge.done {
+      background: var(--income-soft);
+      border-color: rgba(21, 128, 61, 0.24);
+      color: var(--income);
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 15px;
+      background: var(--surface);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .check-item.checked {
+      background: var(--surface-subtle);
+      border-color: rgba(21, 128, 61, 0.25);
+    }
+
+    .check-box-btn {
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .check-item.checked .check-box-btn {
+      background: var(--income);
+      border-color: var(--income);
+      color: #FFFFFF;
+    }
+
+    .check-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .check-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .check-bank-name {
+      font-size: 15px;
+      font-weight: 680;
+    }
+
+    .check-item.checked .check-bank-name {
+      text-decoration: line-through;
+      color: var(--ink-secondary);
+    }
+
+    .app-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 620;
+      color: var(--ink-primary);
+    }
+
+    .check-path {
+      font-size: 13.8px;
+      color: var(--ink-primary);
+      margin: 0 0 4px;
+      line-height: 1.45;
+    }
+
+    .check-note {
+      font-size: 12.8px;
+      color: var(--ink-secondary);
+      margin: 0;
+      line-height: 1.42;
+    }
+
+    .empty-box {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-strong);
+      background: var(--surface-subtle);
+      font-size: 14px;
+      color: var(--ink-secondary);
+      text-align: center;
+    }
+
+    /* Shortcuts Download Cards */
+    .shortcut-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .shortcut-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      background: var(--surface);
+      transition: border-color 0.15s ease;
+    }
+
+    .shortcut-card.active-plan {
+      border-color: var(--brand-border);
+      box-shadow: 0 0 0 1px var(--brand-soft);
+    }
+
+    .shortcut-card.secondary-plan {
+      background: var(--surface-subtle);
+      opacity: 0.9;
+    }
+
+    .shortcut-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .shortcut-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .shortcut-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .shortcut-title {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 720;
+      letter-spacing: -0.02em;
+    }
+
+    .shortcut-lead {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .shortcut-download-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) {
+      .shortcut-download-col {
+        width: 100%;
+        align-items: stretch;
+      }
+    }
+
+    .download-meta {
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+    }
+
+    .two-col-guide {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 14px;
+      margin-top: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 680px) {
+      .two-col-guide { grid-template-columns: 1fr; }
+    }
+
+    .guide-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-tertiary);
+      margin: 0 0 8px;
+    }
+
+    .step-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.6px;
+      color: var(--ink-primary);
+      line-height: 1.5;
+    }
+
+    .step-list li {
+      margin-bottom: 6px;
+    }
+
+    .step-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-list strong {
+      font-weight: 660;
+    }
+
+    .guide-aside {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .shortcut-card.secondary-plan .guide-aside {
+      background: var(--surface);
+    }
+
+    .aside-text {
+      margin: 0;
+      font-size: 12.8px;
+      color: var(--ink-secondary);
+      line-height: 1.46;
+    }
+
+    .tokens-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .token-chip {
+      appearance: none;
+      border: 1px solid var(--brand-border);
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-radius: 999px;
+      min-height: 34px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 680;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .token-chip:hover {
+      background: rgba(15, 118, 110, 0.16);
+    }
+
+    .token-chip:active {
+      transform: scale(0.97);
+    }
+
+    .token-chip .chip-sub {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .sample-box {
+      padding: 10px 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.8px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .sample-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 650;
+      color: var(--ink-tertiary);
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 0;
+      min-height: 46px;
+      border-radius: 12px;
+      padding: 0 18px;
+      font-size: 14.5px;
+      font-weight: 650;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--on-brand);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 0 15px;
+      font-size: 13.8px;
+      border-radius: 10px;
+    }
+
+    /* Deep Link CTA Card */
+    .cta-card {
+      background: var(--surface);
+      border: 1px solid var(--brand-border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 560px) {
+      .cta-card { padding: 18px 16px; border-radius: 18px; }
+    }
+
+    .cta-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .cta-actions .btn-primary {
+      flex: 1;
+      min-width: 230px;
+      min-height: 50px;
+      font-size: 15.5px;
+    }
+
+    .deep-link-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .deep-link-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.2px;
+      color: var(--ink-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .copy-mini {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--brand);
+      border-radius: 8px;
+      height: 32px;
+      padding: 0 11px;
+      font-size: 12.5px;
+      font-weight: 650;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .copy-mini:hover {
+      border-color: var(--brand-border);
+      background: var(--brand-soft);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    details.faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+
+    details.faq-item[open] {
+      border-color: var(--border-strong);
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 16px;
+      font-size: 14.8px;
+      font-weight: 650;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      user-select: none;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-chevron {
+      color: var(--ink-tertiary);
+      flex-shrink: 0;
+      transition: transform 0.2s ease, color 0.15s ease;
+    }
+
+    details.faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+      color: var(--brand);
+    }
+
+    .faq-answer {
+      padding: 0 16px 16px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .faq-answer p {
+      margin: 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-18px);
+      background: #0B4F4A;
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 620;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      max-width: calc(100vw - 32px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--ink-tertiary);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <a class="brand-lockup" href="#top">
+        <span class="brand-mark">T</span>
+        <span>Tally</span>
+        <span class="brand-tag">Automation Setup Hub</span>
+      </a>
+      <div class="topbar-right">
+        <nav class="nav-links" aria-label="Разделы">
+          <a class="nav-link" href="#coverage">Покрытие</a>
+          <a class="nav-link" href="#configure">Выбор банков</a>
+          <a class="nav-link" href="#bank-alerts">Шаг 0</a>
+          <a class="nav-link" href="#shortcuts">Команды</a>
+          <a class="nav-link" href="#faq">FAQ</a>
+        </nav>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Переключить тему">
+          <span id="themeIcon"></span>
+          <span id="themeLabel">Тема</span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main class="container" id="top">
+    <div class="prefill-bar hidden" id="prefillBar" role="status">
+      <div class="prefill-bar-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M9 12.5l2 2 4-4.5"/>
+        </svg>
+        <span id="prefillText">Конфигурация загружена из приложения Tally.</span>
+      </div>
+      <button type="button" class="prefill-dismiss" id="dismissPrefill" aria-label="Скрыть уведомление">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>Беларусь (19 банков) и Apple Pay по всему миру</span>
+      </div>
+      <h1>Автоучёт без ручного ввода и костылей</h1>
+      <p class="hero-lead">
+        Отметьте ваши банки и версию iOS — мы покажем точный путь включения уведомлений в банке, дадим готовые подписанные файлы <code>.shortcut</code> и соберём ссылку для мгновенного старта в Tally.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#configure">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h10M4 18h6"/>
+            <path d="M16 15l3 3 3-3"/>
+          </svg>
+          <span>Настроить за 2 минуты</span>
+        </a>
+        <a class="btn btn-secondary" href="#shortcuts">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4"/>
+            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+          <span>Скачать команды iOS</span>
+        </a>
+      </div>
+      <div class="trust-strip">
+        <span class="trust-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z"/>
+          </svg>
+          Локально на iPhone и в вашем iCloud
+        </span>
+        <span class="trust-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="10" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          Без логинов и паролей от банка
+        </span>
+        <span class="trust-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+          </svg>
+          Автосклейка Apple Pay + SMS без дублей
+        </span>
+      </div>
+    </section>
+
+    <!-- Honest Coverage Matrix -->
+    <section class="section-card" id="coverage">
+      <div class="section-head">
+        <div>
+          <div class="step-kicker">Честное сравнение каналов</div>
+          <h2 class="section-title">Как работает автоучёт без костылей</h2>
+          <p class="section-sub">Каждый канал закрывает свою часть оплат. Ниже — честная картина без маркетинговых обещаний.</p>
+        </div>
+      </div>
+
+      <div class="matrix-wrap">
+        <table class="matrix" aria-label="Сравнение каналов автоучёта Tally">
+          <thead>
+            <tr>
+              <th scope="col">Сценарий оплаты</th>
+              <th scope="col">Apple Pay<span class="col-sub">30 сек</span></th>
+              <th scope="col">SMS банка<span class="col-sub">полный автопилот</span></th>
+              <th scope="col">Push банка<span class="col-sub">iOS 27+</span></th>
+            </tr>
+          </thead>
+          <tbody id="coverageBody"></tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <svg class="callout-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 7h12M8 12h12M8 17h12"/>
+          <path d="M4 7h.01M4 12h.01M4 17h.01"/>
+        </svg>
+        <div>
+          <strong>Автосклейка без дублей:</strong> Apple Pay мгновенно записывает чистое название магазина у терминала, а SMS или Push через пару секунд добавляет <strong>точный остаток на карте</strong> и ловит онлайн-оплаты, доставки, переводы и Apple Watch. Tally объединяет их в одну запись автоматически.
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Step 1 & Step 2 Configurator -->
+    <section class="section-card" id="configure">
+      <div class="section-head">
+        <div>
+          <div class="step-kicker">Конфигуратор · Шаг 1 из 2</div>
+          <h2 class="section-title">Ваши банки</h2>
+          <p class="section-sub">Отметьте банки, картами которых пользуетесь. Показали честную поддержку Apple Pay для всех 19 банков Беларуси.</p>
+        </div>
+      </div>
+
+      <div class="bank-toolbar">
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5"/>
+          </svg>
+          <input type="search" class="bank-search" id="bankSearch" placeholder="Поиск среди 19 банков (например, Приор, Беларусбанк, Альфа)..." autocomplete="off" />
+        </div>
+        <div class="selection-pill" id="selectedCountPill">Выбрано: <strong>2</strong></div>
+      </div>
+
+      <div class="bank-grid" id="bankGrid"></div>
+
+      <div class="expand-row">
+        <button type="button" class="expand-btn" id="toggleAllBanks" aria-expanded="false">
+          <span id="toggleAllBanksLabel">Показать ещё 13 банков</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <button type="button" class="text-btn" id="clearBanksBtn">Снять выбор</button>
+      </div>
+
+      <div class="callout callout-neutral" id="bankHintBox">
+        <svg class="callout-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 8v4m0 4h.01"/>
+        </svg>
+        <div id="bankHintText"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div>
+        <div class="step-kicker">Конфигуратор · Шаг 2 из 2</div>
+        <h2 class="section-title">Ваша версия iOS и каналы</h2>
+        <p class="section-sub" style="margin-bottom: 16px;">Подбираем оптимальную связку под ваши банки. Автоматизация от пушей появилась только в iOS 27+.</p>
+
+        <div class="ios-row">
+          <div>
+            <div class="ios-label">Версия iOS на вашем iPhone</div>
+            <div class="ios-sub">Влияет на доступность триггера «Уведомление» для банковских Push</div>
+          </div>
+          <div class="segmented" role="group" aria-label="Версия iOS">
+            <button type="button" class="seg-btn active" data-ios="18-26">iOS 18–26</button>
+            <button type="button" class="seg-btn" data-ios="27+">iOS 27+</button>
+          </div>
+        </div>
+
+        <div class="rec-strip" id="recStrip">
+          <div id="recText"></div>
+          <button type="button" class="copy-mini hidden" id="applyRecBtn">Применить рекомендацию</button>
+        </div>
+
+        <div class="channel-grid" id="channelGrid"></div>
+      </div>
+    </section>
+
+    <!-- Dynamic Step 0: Enable notifications in bank app -->
+    <section class="section-card" id="bank-alerts">
+      <div class="section-head">
+        <div>
+          <div class="step-kicker">Шаг 0 · Главное условие</div>
+          <h2 class="section-title">Включите уведомления в приложении банка</h2>
+          <p class="section-sub">Tally не запрашивает пароль от банка — автоматизация читает только SMS или Push, которые банк присылает на ваш iPhone. Отметьте готовые банки.</p>
+        </div>
+        <div class="progress-badge" id="alertsProgress">Готово: 0 из 2</div>
+      </div>
+
+      <div class="checklist" id="alertsChecklist"></div>
+    </section>
+
+    <!-- Dynamic Downloadable Signed Shortcuts & 2-Step Trigger Guide -->
+    <section class="section-card" id="shortcuts">
+      <div class="section-head">
+        <div>
+          <div class="step-kicker">Готовые подписанные команды (.shortcut)</div>
+          <h2 class="section-title">Скачайте команды и привяжите триггер за 20 секунд</h2>
+          <p class="section-sub">Внутри каждого файла уже настроена передача данных в Tally — вам не нужно собирать действия вручную.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-warn">
+        <svg class="callout-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z"/>
+          <path d="M12 9v4m0 3.5h.01"/>
+        </svg>
+        <div>
+          <strong>Почему нужна 20-секундная привязка:</strong> iOS из соображений безопасности не позволяет импортировать сам <em>триггер</em> автоматизации файлом. Поэтому вы <strong>(1)</strong> скачиваете готовую команду в 1 тап, а затем <strong>(2)</strong> привязываете её в <strong>Команды → Автоматизация → + → Немедленный запуск → Запустить команду</strong>.
+        </div>
+      </div>
+
+      <div class="shortcut-stack" id="shortcutsContainer"></div>
+    </section>
+
+    <!-- Deep Link CTA -->
+    <section class="cta-card" id="open-tally">
+      <div class="step-kicker">Завершение настройки</div>
+      <h2 class="section-title">Перенесите конфигурацию в Tally</h2>
+      <p class="section-sub">Откройте приложение по кнопке ниже — Tally сразу подхватит выбранные банки и каналы, чтобы проверить работу автоучёта.</p>
+
+      <div class="cta-summary" id="ctaSummary"></div>
+
+      <div class="cta-actions">
+        <a class="btn btn-primary" id="openAppCTA" href="tally://setup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 3h6v6"/>
+            <path d="M10 14L21 3"/>
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          </svg>
+          <span>Открыть настройку в Tally</span>
+        </a>
+        <button type="button" class="btn btn-secondary" id="copyDeepLinkBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>Копировать ссылку</span>
+        </button>
+      </div>
+
+      <div class="deep-link-box">
+        <span class="deep-link-url" id="deepLinkText">tally://setup</span>
+        <button type="button" class="copy-mini" id="copyDeepLinkMini">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>Копировать</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Concise 4-Question FAQ -->
+    <section class="section-card" id="faq">
+      <div class="section-head">
+        <div>
+          <div class="step-kicker">Частые вопросы</div>
+          <h2 class="section-title">Коротко о главном</h2>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>
+            <span>Почему онлайн-оплата Apple Pay (например, Domino's) или с Apple Watch не попала через триггер Wallet?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </summary>
+          <div class="faq-answer">
+            <p>Системный триггер «Транзакция» в Apple Командах срабатывает только при бесконтактной NFC-оплате самим iPhone у физического терминала. Онлайн-оплаты в браузере и приложениях (Domino's, WB, Ozon, такси, доставки), а также оплаты с Apple Watch этот триггер не запускают — это ограничение iOS. Чтобы ловить абсолютно все платежи, подключите SMS-команду с фильтром <strong>BYN</strong> (или Push на iOS 27+).</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Будут ли дубли, если включить и Apple Pay, и SMS?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </summary>
+          <div class="faq-answer">
+            <p>Нет. Tally сопоставляет сумму, валюту, карту и время операции и автоматически склеивает события из Apple Pay и банковских SMS/Push в одну запись. В итоге вы получаете чистое название магазина из Apple Pay и точный актуальный остаток по карте из уведомления банка.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Почему фильтр SMS по слову «BYN», а не по имени банка?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </summary>
+          <div class="faq-answer">
+            <p>В Apple Командах поле «Отправитель» принимает только числовые номера из Контактов и не умеет фильтровать буквенные подписи банков (вроде Priorbank, Alfa-Bank или BELARUSBANK). Фильтр «Сообщение содержит: <strong>BYN</strong>» работает безотказно и одной автоматизацией покрывает все 19 банков Беларуси. Для карт в валюте достаточно добавить аналогичную автоматизацию со словом <strong>USD</strong> или <strong>EUR</strong> (а для Приорбанка также доступен числовой номер <strong>487</strong>).</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Куда отправляются мои SMS и данные?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </summary>
+          <div class="faq-answer">
+            <p>Никуда на сторонние серверы: разбор банковских сообщений выполняется локально на вашем iPhone, а история хранится на устройстве и в вашем личном iCloud. Одноразовые OTP-коды, пароли 3-D Secure и сервисные уведомления автоматически отфильтровываются и не сохраняются.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <span>Tally · Личный финансовый учёт для Беларуси и Apple Pay</span>
+      <span>100% локально на iPhone · Без рекламы и банковских паролей</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Скопировано</div>
+
+  <script>
+    (function () {
+      const COVERAGE_ROWS = [
+        {
+          scenario: "Офлайн-оплата iPhone (NFC у терминала)",
+          note: "",
+          applePay: true,
+          sms: true,
+          push: true
+        },
+        {
+          scenario: "Онлайн-оплаты и приложения (Domino's, WB, Ozon, такси, доставки)",
+          note: "Триггер Wallet в iOS не срабатывает на онлайн-платежи",
+          applePay: false,
+          sms: true,
+          push: true
+        },
+        {
+          scenario: "Оплата с Apple Watch",
+          note: "Триггер Wallet запускается только на iPhone",
+          applePay: false,
+          sms: true,
+          push: true
+        },
+        {
+          scenario: "Доходы, зарплата, переводы и ЕРИП",
+          note: "",
+          applePay: false,
+          sms: true,
+          push: true
+        },
+        {
+          scenario: "Точный остаток на карте",
+          note: "Передаётся только в банковских уведомлениях",
+          applePay: false,
+          sms: true,
+          push: true
+        },
+        {
+          scenario: "Карты Белкарт / банки без Apple Pay",
+          note: "",
+          applePay: false,
+          sms: true,
+          push: true
+        }
+      ];
+
+      // Exact 19 real BY banks matching TallyCore Institution rawValues.
+      // First 6 are the top-6 popular banks shown before expanding.
+      const BANKS = [
+        {
+          id: "priorbank",
+          name: "Приорбанк",
+          mono: "П",
+          color: "#0B3A53",
+          ap: true,
+          smsKeywords: ["BYN", "487"],
+          appName: "Prior Online",
+          alertsPath: "Prior Online → Карты → выберите карту → Уведомления → включите SMS или Push",
+          note: "SMS приходят с короткого номера 487 — фильтр BYN поймает все операции, включая онлайн и Apple Watch.",
+          sample: "Karta 5***9791 25-12-26 14:20:00. Oplata 24.50 BYN. EVROOPT MINSK. Dostupno: 842.30 BYN. Tel. 7299090"
+        },
+        {
+          id: "belarusbank",
+          name: "Беларусбанк",
+          mono: "Б",
+          color: "#0E6B47",
+          ap: false,
+          smsKeywords: ["BYN"],
+          appName: "М-банкинг",
+          alertsPath: "М-банкинг → Карты → Услуги / SMS-оповещение → подключите SMS или Push по операциям",
+          note: "Apple Pay не поддерживается — для автоучёта включите SMS или Push в М-банкинге.",
+          sample: "Karta #2155 DATA 25.12.2026 14:20:00 OPLATA 18.40 BYN EVROOPT>MINSK OSTATOK 650.20 BYN"
+        },
+        {
+          id: "alfabank",
+          name: "Альфа-Банк",
+          mono: "А",
+          color: "#B91C1C",
+          ap: true,
+          smsKeywords: ["BYN"],
+          appName: "INSNC",
+          alertsPath: "INSNC → Продукты → Карта → Настройки карты → Уведомления (SMS или Push)",
+          note: "Apple Pay + SMS по фильтру BYN закроют и терминалы, и онлайн-оплаты с точным балансом.",
+          sample: "Покупка 18.40 BYN. Карта *1234. EUROOPT MINSK. Доступно 1240.50 BYN"
+        },
+        {
+          id: "mtbank",
+          name: "МТБанк",
+          mono: "МТ",
+          color: "#1E3A8A",
+          ap: true,
+          smsKeywords: ["BYN"],
+          appName: "Moby",
+          alertsPath: "Moby → Карта → Настройки → Уведомления → включите SMS или Push-оповещения",
+          note: "Поддерживает Apple Pay; включите SMS или Push, чтобы ловить доставки, переводы и доходы.",
+          sample: "Покупка 45.20 BYN с карты **5678 в GREEN HYPERMARKET. Остаток 310.80 BYN"
+        },
+        {
+          id: "belagroprombank",
+          name: "Белагропромбанк",
+          mono: "БА",
+          color: "#A16207",
+          ap: false,
+          smsKeywords: ["BYN"],
+          appName: "Белагропромбанк",
+          alertsPath: "Белагропромбанк → Карты → SMS-информирование → включите оповещения по списаниям и зачислениям",
+          note: "Apple Pay недоступен — автоучёт работает через SMS (фильтр BYN) или Push на iOS 27+.",
+          sample: "Оплата 27.40 BYN. Карта *4102. SANTA MINSK. Баланс: 540.10 BYN"
+        },
+        {
+          id: "bsb",
+          name: "БСБ Банк",
+          mono: "БСБ",
+          color: "#0F4C81",
+          ap: true,
+          smsKeywords: ["BYN"],
+          appName: "BSB Mobile",
+          alertsPath: "BSB Mobile → Карты → Настройки карты → SMS / Push-уведомления",
+          note: "Apple Pay + SMS по слову BYN автоматически склеиваются без дублей.",
+          sample: "БСБ Банк. Покупка 15,50 BYN по карте *4455. EVROOPT MINSK. Остаток 320,00 BYN"
+        },
+        {
+          id: "bnb",
+          name: "БНБ-Банк",
+          mono: "БНБ",
+          color: "#1D4ED8",
+          ap: true,
+          smsKeywords: ["BYN"],
+          appName: "BNB-Bank",
+          alertsPath: "BNB-Bank → Карты → выберите карту → Оповещения → включите SMS или Push",
+          note: "Apple Pay + SMS по фильтру BYN ловят терминалы, онлайн-покупки и точный остаток без дублей.",
+          sample: "Spisanie 15.50 BYN, karta ••7711, YANDEX GO MINSK. Balance 400.00 BYN"
+        },
+        {
+          id: "belgazprombank",
+          name: "Белгазпромбанк",
+          mono: "БГ",
+          color: "#1E40AF",
+          ap: false,
+          smsKeywords: ["BYN"],
+          appName: "BGPB mobile",
+          alertsPath: "BGPB mobile → Карты → Настройки карты → SMS-оповещения / Push-уведомления",
+          note: "Apple Pay не поддерживается — включите SMS (фильтр BYN) или Push на iOS 27+.",
+          sample: "Покупка 32.00 BYN. Карточка №3344. PROSTORE MINSK. Остаток: 218.00 BYN"
+        },
+        {
+          id: "belinvestbank",
+          name: "Белинвестбанк",
+          mono: "БИ",
+          color: "#15803D",
+          ap: false,
+          smsKeywords: ["BYN"],
+          appName: "Белинвестбанк",
+          alertsPath: "Белинвестбанк → Карты → Уведомления / SMS-информирование → подключите по операциям",
+          note: "Apple Pay недоступен — для автоучёта включите SMS или Push в приложении.",
+          sample: "Оплата 9.90 BYN карточка *8822 ЕРИП А1. Доступно: 95.10 BYN"
+        },
+        {
+          id: "sberby",
+          name: "Сбер Банк",
+          mono: "С",
+          color: "#166534",
+          ap: false,
+          smsKeywords: ["BYN"],
+          appName: "СберБанк Онлайн",
+          alertsPath: "СберБанк Онлайн → Карты → Настройки → Уведомления об операциях (SMS или Push)",
+          note: "Apple Pay не поддерживается — автоучёт работает через SMS (фильтр BYN) или Push на iOS 27+.",
+          sample: "Списание 64.00 BYN по карте *6655 OZON.BY. Доступно 820.00 BYN"
+        },
+        {
+          id: "technobank",
+          name: "Технобанк",
+          mono: "ТБ",
+          color: "#0E7490",
+          ap: true,
+          smsKeywords: ["BYN"],
+          appName: "Технобанк",
+          alertsPath: "Технобанк → Карты → выберите карту → SMS / Push-информирование",
+          note: "Apple Pay + SMS по фильтру BYN закроют терминалы, онлайн-оплаты и баланс без дублей.",
+          sample: "Оплата 22.90 BYN. Карта *5512. COFIX MINSK. Остаток 310.40 BYN"
+        },
+        {
+          id: "paritetbank",
+          name: "Паритетбанк",
+          mono: "ПБ",
+          color: "#3F6212",
+          ap: true,
+          smsKeywords: ["BYN"],
+          appName: "iParitet",
+          alertsPath: "iParitet → Карты → Настройки карты → Уведомления → включите SMS или Push",
+          note: "Поддерживает Apple Pay; добавьте SMS или Push для онлайн-оплат, переводов и доходов.",
+          sample: "Списание 19.60 BYN. Карта *6123. GIPPO MINSK. Доступно 280.40 BYN"
+        },
+        {
+          id: "dabrabyt",
+          name: "Банк Дабрабыт",
+          mono: "Д",
+          color: "#9A3412",
+          ap: false,
+          smsKeywords: ["BYN"],
+          appName: "Дабрабыт-онлайн",
+          alertsPath: "Дабрабыт-онлайн → Карты → Услуги → SMS-оповещение / Push-уведомления",
+          note: "Apple Pay не поддерживается — автоучёт работает через SMS (фильтр BYN) или Push на iOS 27+.",
+          sample: "Покупка 14.20 BYN. Карта *2290. BELMARKET. Остаток 190.80 BYN"
+        },
+        {
+          id: "statusbank",
+          name: "СтатусБанк",
+          mono: "СБ",
+          color: "#3730A3",
+          ap: true,
+          smsKeywords: ["BYN"],
+          appName: "СтатусБанк",
+          alertsPath: "СтатусБанк → Карты → Настройки → SMS- или Push-оповещения по операциям",
+          note: "Apple Pay + SMS по фильтру BYN автоматически объединяются без дублей.",
+          sample: "Оплата 11.50 BYN. Карта *9081. КОПЕЕЧКА. Остаток 240.00 BYN"
+        },
+        {
+          id: "belveb",
+          name: "Банк БелВЭБ",
+          mono: "ВЭ",
+          color: "#334155",
+          ap: false,
+          smsKeywords: ["BYN"],
+          appName: "UP БелВЭБ",
+          alertsPath: "UP БелВЭБ → Карты → Настройки карты → SMS-оповещение / Push-уведомления",
+          note: "Apple Pay недоступен — включите SMS (фильтр BYN) или Push в приложении UP БелВЭБ.",
+          sample: "Оплата 31.80 BYN. Карта *7021. SOSEDI MINSK. Остаток: 412.60 BYN"
+        },
+        {
+          id: "vtb",
+          name: "ВТБ Беларусь",
+          mono: "ВТБ",
+          color: "#1E3A8A",
+          ap: true,
+          smsKeywords: ["BYN"],
+          appName: "ВТБ mBank",
+          alertsPath: "ВТБ mBank → Карты → Настройки карты → Уведомления (SMS или Push по операциям)",
+          note: "Поддерживает Apple Pay; включите SMS или Push, чтобы ловить онлайн-оплаты и остаток.",
+          sample: "Покупка 55.00 BYN. Карта *3015. 21VEK.BY. Баланс: 945.00 BYN"
+        },
+        {
+          id: "zepter",
+          name: "Цептер Банк",
+          mono: "ЦБ",
+          color: "#0F766E",
+          ap: true,
+          smsKeywords: ["BYN"],
+          appName: "Zepter Mobile",
+          alertsPath: "Zepter Mobile → Карты → Настройки карты → Уведомления (SMS или Push)",
+          note: "Поддерживает Apple Pay; включите SMS или Push, чтобы учитывать онлайн-оплаты и остаток.",
+          sample: "Оплата 38.00 BYN. Карта *4810. GREEN MINSK. Доступно 712.00 BYN"
+        },
+        {
+          id: "neobank",
+          name: "Нео Банк Азия",
+          mono: "НБ",
+          color: "#4338CA",
+          ap: true,
+          smsKeywords: ["BYN"],
+          appName: "Neo Bank",
+          alertsPath: "Neo Bank → Карты → выберите карту → Оповещения → включите SMS или Push",
+          note: "Apple Pay + SMS по фильтру BYN покроют терминалы, онлайн-платежи и точный баланс.",
+          sample: "Покупка 26.50 BYN. Карта *7304. YANDEX GO. Баланс: 503.50 BYN"
+        },
+        {
+          id: "reshenie",
+          name: "Банк Решение",
+          mono: "Р",
+          color: "#115E59",
+          ap: true,
+          smsKeywords: ["BYN"],
+          appName: "Банк Решение",
+          alertsPath: "Банк Решение → Карты → Настройки карты → SMS / Push-уведомления",
+          note: "Поддерживает Apple Pay; включите SMS или Push для онлайн-оплат, переводов и ЕРИП.",
+          sample: "Оплата 21.30 BYN. Карта *1942. VITALUR MINSK. Остаток 388.70 BYN"
+        }
+      ];
+
+      const TOP_BANK_COUNT = 6;
+      const BANK_BY_ID = new Map(BANKS.map((b) => [b.id, b]));
+
+      const ICONS = {
+        check: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>',
+        minus: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg>',
+        copy: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+        download: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>',
+        wallet: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>',
+        sms: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.7-.3-3.9-.9L3 21l1.5-4.8A8.5 8.5 0 1 1 21 12z"/><path d="M8 11h8M8 14.5h5"/></svg>',
+        bell: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8.5-3 8.5h18s-3-1.5-3-8.5"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>',
+        phone: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>',
+        sun: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',
+        moon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+      };
+
+      const state = {
+        selectedBanks: new Set(["priorbank", "alfabank"]),
+        checkedBanks: new Set(),
+        iosVersion: "18-26",
+        channels: new Set(["applePay", "sms"]),
+        channelsCustomized: false,
+        showAllBanks: false,
+        search: "",
+        prefilledFromURL: false
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      let toastTimer;
+      function showToast(msg) {
+        const toast = $("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 1900);
+      }
+
+      async function copyText(text, label) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        showToast(label || ("Скопировано: " + text));
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function selectedBankObjects() {
+        return BANKS.filter((b) => state.selectedBanks.has(b.id));
+      }
+
+      function recommendedChannels() {
+        const picked = selectedBankObjects();
+        const rec = new Set();
+        const hasAP = picked.some((b) => b.ap);
+        if (hasAP) rec.add("applePay");
+        if (state.iosVersion === "27+") {
+          rec.add("push");
+          rec.add("sms");
+        } else {
+          rec.add("sms");
+        }
+        return rec;
+      }
+
+      function setsEqual(a, b) {
+        if (a.size !== b.size) return false;
+        for (const item of a) {
+          if (!b.has(item)) return false;
+        }
+        return true;
+      }
+
+      function syncRecommendedIfNotCustomized() {
+        if (state.channelsCustomized) return;
+        state.channels = recommendedChannels();
+      }
+
+      function applyURLPrefill() {
+        const params = new URLSearchParams(window.location.search);
+        const rawBanks = params.get("banks");
+        const rawChannels = params.get("channels");
+        const rawIOS = params.get("ios");
+        let appliedBanks = false;
+        let appliedChannels = false;
+
+        if (rawBanks) {
+          const parsedBanks = rawBanks
+            .split(",")
+            .map((s) => s.trim().toLowerCase())
+            .filter((id) => BANK_BY_ID.has(id));
+          if (parsedBanks.length > 0) {
+            state.selectedBanks = new Set(parsedBanks);
+            appliedBanks = true;
+            const topIds = new Set(BANKS.slice(0, TOP_BANK_COUNT).map((b) => b.id));
+            if (parsedBanks.some((id) => !topIds.has(id))) {
+              state.showAllBanks = true;
+            }
+          }
+        }
+
+        if (rawIOS && (rawIOS === "27+" || rawIOS === "27")) {
+          state.iosVersion = "27+";
+        }
+
+        if (rawChannels) {
+          const parsedChannels = new Set();
+          rawChannels.split(",").forEach((raw) => {
+            const token = raw.trim().toLowerCase();
+            if (token === "applepay" || token === "apple_pay" || token === "wallet") {
+              parsedChannels.add("applePay");
+            } else if (token === "sms") {
+              parsedChannels.add("sms");
+            } else if (token === "push" || token === "notification" || token === "notifications") {
+              parsedChannels.add("push");
+              state.iosVersion = "27+";
+            }
+          });
+          if (parsedChannels.size > 0) {
+            state.channels = parsedChannels;
+            state.channelsCustomized = true;
+            appliedChannels = true;
+          }
+        }
+
+        if (!appliedChannels) {
+          syncRecommendedIfNotCustomized();
+        }
+
+        if (appliedBanks || appliedChannels) {
+          state.prefilledFromURL = true;
+          const bankNames = selectedBankObjects().map((b) => b.name);
+          const channelLabels = [];
+          if (state.channels.has("applePay")) channelLabels.push("Apple Pay");
+          if (state.channels.has("sms")) channelLabels.push("SMS");
+          if (state.channels.has("push")) channelLabels.push("Push (iOS 27+)");
+          const parts = [];
+          if (bankNames.length) parts.push("банки: " + bankNames.slice(0, 3).join(", ") + (bankNames.length > 3 ? " +" + (bankNames.length - 3) : ""));
+          if (channelLabels.length) parts.push("каналы: " + channelLabels.join(" + "));
+          $("prefillText").textContent = "Предзаполнено из Tally (" + parts.join(" · ") + "). Можно скорректировать ниже.";
+          $("prefillBar").classList.remove("hidden");
+        }
+      }
+
+      function renderCoverageMatrix() {
+        const tbody = $("coverageBody");
+        tbody.innerHTML = COVERAGE_ROWS.map((row) => {
+          const renderCell = (val) => val
+            ? `<span class="cell-yes" aria-label="Поддерживается">${ICONS.check}</span>`
+            : `<span class="cell-no" aria-label="Не поддерживается">${ICONS.minus}</span>`;
+          return `
+            <tr>
+              <td>
+                ${escapeHTML(row.scenario)}
+                ${row.note ? `<span class="scenario-note">${escapeHTML(row.note)}</span>` : ""}
+              </td>
+              <td>${renderCell(row.applePay)}</td>
+              <td>${renderCell(row.sms)}</td>
+              <td>${renderCell(row.push)}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function renderBanks() {
+        const q = state.search.trim().toLowerCase();
+        const isSearching = q.length > 0;
+        let visibleBanks;
+        if (isSearching) {
+          visibleBanks = BANKS.filter((b) =>
+            b.name.toLowerCase().includes(q) ||
+            b.id.includes(q) ||
+            b.appName.toLowerCase().includes(q)
+          );
+        } else {
+          visibleBanks = state.showAllBanks ? BANKS : BANKS.slice(0, TOP_BANK_COUNT);
+        }
+
+        const grid = $("bankGrid");
+        grid.innerHTML = "";
+
+        if (visibleBanks.length === 0) {
+          grid.innerHTML = '<div class="empty-box" style="grid-column: 1 / -1;">Банк не найден. Попробуйте ввести часть названия, например «Приор» или «Бел».</div>';
+        } else {
+          visibleBanks.forEach((bank) => {
+            const isSelected = state.selectedBanks.has(bank.id);
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "bank-tile" + (isSelected ? " selected" : "");
+            btn.setAttribute("aria-pressed", String(isSelected));
+            btn.innerHTML = `
+              <span class="bank-mono" style="background:${bank.color}">${escapeHTML(bank.mono)}</span>
+              <span class="bank-info">
+                <span class="bank-name">${escapeHTML(bank.name)}</span>
+                <span class="bank-badges">
+                  ${bank.ap ? '<span class="badge badge-ap">Apple Pay</span>' : ''}
+                  <span class="badge badge-sms">SMS</span>
+                </span>
+              </span>
+              <span class="check-circle">${ICONS.check}</span>
+            `;
+            btn.addEventListener("click", () => {
+              if (state.selectedBanks.has(bank.id)) {
+                state.selectedBanks.delete(bank.id);
+              } else {
+                state.selectedBanks.add(bank.id);
+              }
+              syncRecommendedIfNotCustomized();
+              renderAllDynamic();
+            });
+            grid.appendChild(btn);
+          });
+        }
+
+        const count = state.selectedBanks.size;
+        $("selectedCountPill").innerHTML = `Выбрано: <strong>${count}</strong>`;
+        $("clearBanksBtn").classList.toggle("hidden", count === 0);
+
+        const toggleBtn = $("toggleAllBanks");
+        if (isSearching) {
+          toggleBtn.classList.add("hidden");
+        } else {
+          toggleBtn.classList.remove("hidden");
+          toggleBtn.setAttribute("aria-expanded", String(state.showAllBanks));
+          const hiddenCount = BANKS.length - TOP_BANK_COUNT;
+          $("toggleAllBanksLabel").textContent = state.showAllBanks
+            ? "Свернуть до топ-6 банков"
+            : `Показать ещё ${hiddenCount} банков (всего ${BANKS.length})`;
+        }
+
+        // Bank hint
+        const picked = selectedBankObjects();
+        const apList = picked.filter((b) => b.ap);
+        const smsOnly = picked.filter((b) => !b.ap);
+        const hintBox = $("bankHintBox");
+        const hintText = $("bankHintText");
+
+        if (picked.length === 0) {
+          hintBox.className = "callout callout-neutral";
+          hintText.innerHTML = "Выберите хотя бы один банк выше — мы автоматически подберём каналы, покажем путь включения уведомлений и обновим ссылку для Tally.";
+        } else if (apList.length && smsOnly.length) {
+          hintBox.className = "callout";
+          hintText.innerHTML = `<strong>Смешанный набор:</strong> Apple Pay работает для ${escapeHTML(apList.map((b) => b.name).join(", "))}, а для ${escapeHTML(smsOnly.map((b) => b.name).join(", "))} нужен SMS/Push. Связка <strong>Apple Pay + SMS</strong> закроет все карты без дублей.`;
+        } else if (apList.length) {
+          hintBox.className = "callout";
+          hintText.innerHTML = `<strong>Отличная совместимость:</strong> все выбранные банки (${apList.length}) поддерживают Apple Pay. Рекомендуем связку <strong>Apple Pay + SMS</strong>, чтобы ловить терминалы, онлайн-покупки, Apple Watch и точный остаток.`;
+        } else {
+          hintBox.className = "callout callout-neutral";
+          hintText.innerHTML = `<strong>Для выбранных банков Apple Pay недоступен</strong> — универсальная SMS-автоматизация по фильтру <strong>BYN</strong> (или Push на iOS 27+) обеспечит полный автопилот по всем операциям.`;
+        }
+      }
+
+      function renderIOSAndChannels() {
+        document.querySelectorAll(".seg-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.ios === state.iosVersion);
+        });
+
+        const isIOS27 = state.iosVersion === "27+";
+        if (!isIOS27) {
+          state.channels.delete("push");
+        }
+
+        const picked = selectedBankObjects();
+        const hasAP = picked.some((b) => b.ap);
+        const rec = recommendedChannels();
+
+        // Recommendation strip
+        const recNames = [];
+        if (rec.has("applePay")) recNames.push("Apple Pay");
+        if (rec.has("sms")) recNames.push("SMS банка");
+        if (rec.has("push")) recNames.push("Push (iOS 27+)");
+        $("recText").innerHTML = `Рекомендуем под ваш набор: <strong>${recNames.join(" + ")}</strong>`;
+        $("applyRecBtn").classList.toggle("hidden", setsEqual(state.channels, rec));
+
+        const defs = [
+          {
+            id: "applePay",
+            icon: ICONS.wallet,
+            title: "Apple Pay",
+            badge: hasAP
+              ? '<span class="badge badge-ap">Рекомендуем</span>'
+              : '<span class="badge badge-sms">Нет в выбранных банках</span>',
+            desc: hasAP
+              ? "30 секунд на настройку. Мгновенная запись бесконтактных NFC-оплат iPhone с чистым названием магазина."
+              : "Выбранные банки не поддерживают Apple Pay. Включайте, если используете зарубежные карты в Wallet.",
+            disabled: false
+          },
+          {
+            id: "sms",
+            icon: ICONS.sms,
+            title: "SMS банка",
+            badge: '<span class="badge badge-brand">Полный автопилот</span>',
+            desc: "Работает для всех 19 банков РБ. Ловит онлайн-оплаты, доставки, Apple Watch, доходы, ЕРИП и точный остаток.",
+            disabled: false
+          },
+          {
+            id: "push",
+            icon: ICONS.bell,
+            title: "Push банка",
+            badge: isIOS27
+              ? '<span class="badge badge-brand">iOS 27+ активен</span>'
+              : '<span class="badge badge-warn">Только iOS 27+</span>',
+            desc: isIOS27
+              ? "Автозапись из пуш-уведомлений банковских приложений без платных SMS-пакетов."
+              : "В iOS 18–26 Apple Команды не умеют запускаться от уведомлений. Выберите iOS 27+ выше после обновления.",
+            disabled: !isIOS27
+          }
+        ];
+
+        const grid = $("channelGrid");
+        grid.innerHTML = "";
+        defs.forEach((ch) => {
+          const isSelected = state.channels.has(ch.id) && !ch.disabled;
+          const card = document.createElement("button");
+          card.type = "button";
+          card.disabled = ch.disabled;
+          card.className = "channel-card" + (isSelected ? " selected" : "") + (ch.disabled ? " disabled" : "");
+          card.setAttribute("aria-pressed", String(isSelected));
+          card.innerHTML = `
+            <div>
+              <div class="channel-top">
+                <span class="channel-icon">${ch.icon}</span>
+                <span class="check-circle">${ICONS.check}</span>
+              </div>
+              <span class="channel-title">${escapeHTML(ch.title)}</span>
+              <div style="margin-bottom:7px;">${ch.badge}</div>
+              <p class="channel-desc">${escapeHTML(ch.desc)}</p>
+            </div>
+          `;
+          card.addEventListener("click", () => {
+            if (ch.disabled) return;
+            state.channelsCustomized = true;
+            if (state.channels.has(ch.id)) {
+              state.channels.delete(ch.id);
+            } else {
+              state.channels.add(ch.id);
+            }
+            renderAllDynamic();
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      function renderAlertsChecklist() {
+        const picked = selectedBankObjects();
+        const list = $("alertsChecklist");
+        const progress = $("alertsProgress");
+
+        if (picked.length === 0) {
+          progress.className = "progress-badge";
+          progress.textContent = "Банки не выбраны";
+          list.innerHTML = '<div class="empty-box">Выберите ваши банки в Шаге 1 выше — здесь появится точный путь включения SMS/Push для каждого приложения.</div>';
+          return;
+        }
+
+        const doneCount = picked.filter((b) => state.checkedBanks.has(b.id)).length;
+        progress.textContent = `Готово: ${doneCount} из ${picked.length}`;
+        progress.className = "progress-badge" + (doneCount === picked.length ? " done" : "");
+
+        list.innerHTML = "";
+        picked.forEach((bank) => {
+          const isChecked = state.checkedBanks.has(bank.id);
+          const item = document.createElement("div");
+          item.className = "check-item" + (isChecked ? " checked" : "");
+          item.innerHTML = `
+            <button type="button" class="check-box-btn" role="checkbox" aria-checked="${isChecked}" aria-label="Уведомления включены для ${escapeHTML(bank.name)}">
+              ${ICONS.check}
+            </button>
+            <div class="check-body">
+              <div class="check-header">
+                <span class="bank-mono" style="background:${bank.color}; width:28px; height:20px; font-size:9px;">${escapeHTML(bank.mono)}</span>
+                <span class="check-bank-name">${escapeHTML(bank.name)}</span>
+                <span class="app-pill">${ICONS.phone} ${escapeHTML(bank.appName)}</span>
+              </div>
+              <p class="check-path">${escapeHTML(bank.alertsPath)}</p>
+              <p class="check-note">${escapeHTML(bank.note)}</p>
+            </div>
+          `;
+
+          const toggleCheck = () => {
+            if (state.checkedBanks.has(bank.id)) {
+              state.checkedBanks.delete(bank.id);
+            } else {
+              state.checkedBanks.add(bank.id);
+            }
+            renderAlertsChecklist();
+          };
+
+          item.querySelector(".check-box-btn").addEventListener("click", toggleCheck);
+          list.appendChild(item);
+        });
+      }
+
+      function renderShortcuts() {
+        const picked = selectedBankObjects();
+        const isIOS27 = state.iosVersion === "27+";
+        const smsActive = state.channels.has("sms");
+        const apActive = state.channels.has("applePay");
+        const pushActive = state.channels.has("push") && isIOS27;
+        const hasPrior = state.selectedBanks.has("priorbank");
+        const sampleBank = picked[0] || BANKS[0];
+        const pushApps = Array.from(new Set((picked.length ? picked : BANKS.slice(0, 4)).map((b) => b.appName)));
+
+        const cards = [
+          {
+            key: "sms",
+            active: smsActive,
+            order: smsActive ? 1 : 10,
+            html: `
+              <article class="shortcut-card ${smsActive ? "active-plan" : "secondary-plan"}">
+                <div class="shortcut-top">
+                  <div class="shortcut-title-wrap">
+                    <div class="shortcut-badges">
+                      ${smsActive ? '<span class="badge badge-brand">В вашем плане</span>' : '<span class="badge badge-sms">Опционально</span>'}
+                      <span class="badge badge-sms">Все 19 банков РБ</span>
+                      <span class="badge badge-ap">Полный автопилот</span>
+                    </div>
+                    <h3 class="shortcut-title">«Tally: SMS банка»</h3>
+                    <p class="shortcut-lead">Автопередача текста SMS в одно поле — ловит онлайн-оплаты, Apple Watch, ЕРИП, доходы и точный остаток.</p>
+                  </div>
+                  <div class="shortcut-download-col">
+                    <a class="btn btn-primary btn-sm" href="./shortcuts/Tally-Bank-SMS.shortcut">
+                      ${ICONS.download}
+                      <span>Скачать команду</span>
+                    </a>
+                    <span class="download-meta">Подписанный файл · Tally-Bank-SMS.shortcut</span>
+                  </div>
+                </div>
+
+                <div class="two-col-guide">
+                  <div>
+                    <p class="guide-label">Привязка триггера за 20 секунд</p>
+                    <ol class="step-list">
+                      <li>Скачайте команду выше и нажмите <strong>Добавить команду</strong> в iOS.</li>
+                      <li>Откройте <strong>Команды → Автоматизация → + → Сообщение</strong>.</li>
+                      <li>Поле <strong>Отправитель</strong> оставьте пустым. В <strong>Сообщение содержит</strong> вставьте <strong>BYN</strong> и выберите <strong>Немедленный запуск</strong>.</li>
+                      <li>Нажмите <strong>Новая автоматизация → Запустить команду</strong>, выберите <strong>«Tally: SMS банка»</strong> и передайте <strong>Входные данные</strong>.</li>
+                    </ol>
+                  </div>
+                  <div class="guide-aside">
+                    <div>
+                      <p class="guide-label" style="margin-bottom:6px;">Фильтры для копирования (нажмите)</p>
+                      <div class="tokens-row" data-token-group="sms"></div>
+                      <p class="aside-text" style="margin-top:7px;">
+                        ${hasPrior
+                          ? "Для Приорбанка можно использовать фильтр BYN (общий для всех банков) или короткий номер 487. Для валютных карт добавьте отдельную автоматизацию с USD / EUR."
+                          : "Фильтр BYN ловит все банки сразу. Для карт в валюте добавьте вторую автоматизацию с USD или EUR; 487 — короткий номер Приорбанка."}
+                      </p>
+                    </div>
+                    <div class="sample-box">
+                      <div class="sample-head">
+                        <span>Пример SMS (${escapeHTML(sampleBank.name)})</span>
+                        <button type="button" class="copy-mini" data-copy-sample="1" style="height:24px; padding:0 8px; font-size:11px;">${ICONS.copy} Тест</button>
+                      </div>
+                      ${escapeHTML(sampleBank.sample)}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `
+          },
+          {
+            key: "applePay",
+            active: apActive,
+            order: apActive ? 2 : 11,
+            html: `
+              <article class="shortcut-card ${apActive ? "active-plan" : "secondary-plan"}">
+                <div class="shortcut-top">
+                  <div class="shortcut-title-wrap">
+                    <div class="shortcut-badges">
+                      ${apActive ? '<span class="badge badge-brand">В вашем плане</span>' : '<span class="badge badge-sms">Опционально</span>'}
+                      <span class="badge badge-ap">30 секунд · NFC iPhone</span>
+                    </div>
+                    <h3 class="shortcut-title">«Tally: Apple Pay»</h3>
+                    <p class="shortcut-lead">Мгновенно сохраняет оплату iPhone у терминала с чистым названием магазина. Автоматически склеивается с SMS.</p>
+                  </div>
+                  <div class="shortcut-download-col">
+                    <a class="btn ${apActive ? "btn-primary" : "btn-secondary"} btn-sm" href="./shortcuts/Tally-Apple-Pay.shortcut">
+                      ${ICONS.download}
+                      <span>Скачать команду</span>
+                    </a>
+                    <span class="download-meta">Подписанный файл · Tally-Apple-Pay.shortcut</span>
+                  </div>
+                </div>
+
+                <div class="two-col-guide">
+                  <div>
+                    <p class="guide-label">4 шага для NFC-триггера «Транзакция»</p>
+                    <ol class="step-list">
+                      <li>Скачайте команду выше и нажмите <strong>Добавить команду</strong> в iOS.</li>
+                      <li>Откройте <strong>Команды → Автоматизация → + → Транзакция</strong>.</li>
+                      <li>Выберите карты (или все карты Wallet) и включите <strong>Немедленный запуск</strong> (уведомление о запуске можно отключить).</li>
+                      <li>Добавьте <strong>Запустить команду → «Tally: Apple Pay»</strong> (или напрямую действие Tally «Записать оплату Apple Pay» с полями Сумма, Магазин, Карта).</li>
+                    </ol>
+                  </div>
+                  <div class="guide-aside">
+                    <p class="guide-label" style="margin-bottom:0;">Важно знать</p>
+                    <p class="aside-text">Одна автоматизация покрывает все карты в Apple Wallet — и белорусские, и зарубежные.</p>
+                    <p class="aside-text">Триггер «Транзакция» работает только при прикладывании iPhone к терминалу. Для онлайн-оплат и Apple Watch используйте связку с командой «Tally: SMS банка».</p>
+                  </div>
+                </div>
+              </article>
+            `
+          },
+          {
+            key: "push",
+            active: pushActive,
+            order: pushActive ? 3 : 12,
+            html: `
+              <article class="shortcut-card ${pushActive ? "active-plan" : "secondary-plan"}">
+                <div class="shortcut-top">
+                  <div class="shortcut-title-wrap">
+                    <div class="shortcut-badges">
+                      <span class="badge ${isIOS27 ? "badge-brand" : "badge-warn"}">iOS 27+</span>
+                      ${pushActive ? '<span class="badge badge-ap">В вашем плане</span>' : '<span class="badge badge-sms">Нужна iOS 27+</span>'}
+                    </div>
+                    <h3 class="shortcut-title">«Tally: Push банка (iOS 27+)»</h3>
+                    <p class="shortcut-lead">Полный автопилот из пуш-уведомлений банковских приложений без платных SMS-уведомлений.</p>
+                  </div>
+                  <div class="shortcut-download-col">
+                    <a class="btn ${pushActive ? "btn-primary" : "btn-secondary"} btn-sm" href="./shortcuts/Tally-Bank-Push-iOS27.shortcut">
+                      ${ICONS.download}
+                      <span>Скачать команду</span>
+                    </a>
+                    <span class="download-meta">Подписанный файл · Tally-Bank-Push-iOS27.shortcut</span>
+                  </div>
+                </div>
+
+                <div class="two-col-guide">
+                  <div>
+                    <p class="guide-label">Привязка триггера «Уведомление» (iOS 27+)</p>
+                    <ol class="step-list">
+                      <li>Скачайте команду выше и добавьте её в приложение <strong>Команды</strong>.</li>
+                      <li>Откройте <strong>Команды → Автоматизация → + → Уведомление</strong> и выберите приложение вашего банка.</li>
+                      <li>Включите <strong>Немедленный запуск → Запустить команду → «Tally: Push банка (iOS 27+)»</strong> и передайте входные данные.</li>
+                      <li>В <strong>Настройках iOS → Уведомления → приложение банка</strong> включите <strong>Показ миниатюр: Всегда</strong>, чтобы текст операции передавался при заблокированном экране.</li>
+                    </ol>
+                  </div>
+                  <div class="guide-aside">
+                    <p class="guide-label" style="margin-bottom:4px;">Приложения ваших банков</p>
+                    <div class="tokens-row" data-token-group="push"></div>
+                    <p class="aside-text">Нажмите на название приложения, чтобы скопировать для быстрого поиска в Командах iOS.</p>
+                  </div>
+                </div>
+              </article>
+            `
+          }
+        ];
+
+        cards.sort((a, b) => a.order - b.order);
+        const container = $("shortcutsContainer");
+        container.innerHTML = cards.map((c) => c.html).join("");
+
+        // Wire SMS filter chips
+        const smsTokenWrap = container.querySelector('[data-token-group="sms"]');
+        if (smsTokenWrap) {
+          const chips = [
+            { value: "BYN", sub: "основной" },
+            { value: "USD", sub: "валюта" },
+            { value: "EUR", sub: "валюта" },
+            { value: "487", sub: hasPrior ? "Приорбанк" : "Приор" }
+          ];
+          chips.forEach((item) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "token-chip";
+            btn.innerHTML = `<span>${escapeHTML(item.value)}</span><span class="chip-sub">${escapeHTML(item.sub)}</span>${ICONS.copy}`;
+            btn.addEventListener("click", () => copyText(item.value, "Фильтр скопирован: " + item.value));
+            smsTokenWrap.appendChild(btn);
+          });
+        }
+
+        // Wire sample SMS copy
+        const sampleBtn = container.querySelector('[data-copy-sample="1"]');
+        if (sampleBtn) {
+          sampleBtn.addEventListener("click", () => copyText(sampleBank.sample, "Пример SMS скопирован — можно вставить в Tally"));
+        }
+
+        // Wire Push app chips
+        const pushTokenWrap = container.querySelector('[data-token-group="push"]');
+        if (pushTokenWrap) {
+          pushApps.forEach((appName) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "token-chip";
+            btn.innerHTML = `<span>${escapeHTML(appName)}</span>${ICONS.copy}`;
+            btn.addEventListener("click", () => copyText(appName, "Скопировано: " + appName));
+            pushTokenWrap.appendChild(btn);
+          });
+        }
+      }
+
+      function buildDeepLink() {
+        const banks = BANKS.filter((b) => state.selectedBanks.has(b.id)).map((b) => b.id);
+        const orderedChannels = ["applePay", "sms", "push"].filter((ch) => {
+          if (ch === "push" && state.iosVersion !== "27+") return false;
+          return state.channels.has(ch);
+        });
+        const params = new URLSearchParams();
+        if (banks.length) params.set("banks", banks.join(","));
+        if (orderedChannels.length) params.set("channels", orderedChannels.join(","));
+        const qs = params.toString();
+        return "tally://setup" + (qs ? "?" + qs : "");
+      }
+
+      function renderCTA() {
+        const picked = selectedBankObjects();
+        const link = buildDeepLink();
+        $("openAppCTA").href = link;
+        $("deepLinkText").textContent = link;
+
+        const summary = $("ctaSummary");
+        summary.innerHTML = "";
+
+        if (picked.length) {
+          picked.forEach((b) => {
+            const span = document.createElement("span");
+            span.className = "badge badge-sms";
+            span.textContent = b.name;
+            summary.appendChild(span);
+          });
+        } else {
+          const span = document.createElement("span");
+          span.className = "badge badge-sms";
+          span.textContent = "Банки не выбраны";
+          summary.appendChild(span);
+        }
+
+        if (state.channels.has("applePay")) {
+          const span = document.createElement("span");
+          span.className = "badge badge-ap";
+          span.textContent = "Apple Pay";
+          summary.appendChild(span);
+        }
+        if (state.channels.has("sms")) {
+          const span = document.createElement("span");
+          span.className = "badge badge-brand";
+          span.textContent = "SMS банка";
+          summary.appendChild(span);
+        }
+        if (state.channels.has("push") && state.iosVersion === "27+") {
+          const span = document.createElement("span");
+          span.className = "badge badge-brand";
+          span.textContent = "Push (iOS 27+)";
+          summary.appendChild(span);
+        }
+      }
+
+      function renderAllDynamic() {
+        renderBanks();
+        renderIOSAndChannels();
+        renderAlertsChecklist();
+        renderShortcuts();
+        renderCTA();
+      }
+
+      function updateThemeButton() {
+        const root = document.documentElement;
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const current = root.getAttribute("data-theme") || (prefersDark ? "dark" : "light");
+        $("themeIcon").innerHTML = current === "dark" ? ICONS.sun : ICONS.moon;
+        $("themeLabel").textContent = current === "dark" ? "Светлая" : "Тёмная";
+      }
+
+      // Wire static controls
+      $("bankSearch").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderBanks();
+      });
+
+      $("toggleAllBanks").addEventListener("click", () => {
+        state.showAllBanks = !state.showAllBanks;
+        renderBanks();
+      });
+
+      $("clearBanksBtn").addEventListener("click", () => {
+        state.selectedBanks.clear();
+        syncRecommendedIfNotCustomized();
+        renderAllDynamic();
+      });
+
+      document.querySelectorAll(".seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.iosVersion = btn.dataset.ios;
+          if (!state.channelsCustomized) {
+            state.channels = recommendedChannels();
+          } else if (state.iosVersion === "18-26") {
+            state.channels.delete("push");
+          }
+          renderAllDynamic();
+        });
+      });
+
+      $("applyRecBtn").addEventListener("click", () => {
+        state.channels = recommendedChannels();
+        state.channelsCustomized = false;
+        renderAllDynamic();
+        showToast("Применена рекомендованная связка");
+      });
+
+      $("copyDeepLinkBtn").addEventListener("click", () => copyText(buildDeepLink(), "Ссылка для Tally скопирована"));
+      $("copyDeepLinkMini").addEventListener("click", () => copyText(buildDeepLink(), "Ссылка скопирована"));
+
+      $("dismissPrefill").addEventListener("click", () => {
+        $("prefillBar").classList.add("hidden");
+      });
+
+      $("themeToggle").addEventListener("click", () => {
+        const root = document.documentElement;
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const current = root.getAttribute("data-theme") || (prefersDark ? "dark" : "light");
+        root.setAttribute("data-theme", current === "dark" ? "light" : "dark");
+        updateThemeButton();
+      });
+
+      if (window.matchMedia) {
+        const mq = window.matchMedia("(prefers-color-scheme: dark)");
+        if (mq.addEventListener) {
+          mq.addEventListener("change", updateThemeButton);
+        }
+      }
+
+      // Boot
+      applyURLPrefill();
+      renderCoverageMatrix();
+      renderAllDynamic();
+      updateThemeButton();
+    })();
+  </script>
+</body>
+</html>

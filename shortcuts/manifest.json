@@ -1,0 +1,45 @@
+{
+  "bundleIdentifier": "com.borisdev.Tally",
+  "teamIdentifier": "LSCCP92LMG",
+  "signingMode": "anyone",
+  "shortcuts": [
+    {
+      "filename": "Tally-Bank-SMS.shortcut",
+      "title": "Tally: SMS банка",
+      "channel": "sms",
+      "appIntentIdentifier": "LogBankSMSIntent",
+      "actionIdentifier": "com.borisdev.Tally.LogBankSMSIntent",
+      "parameters": [
+        "body"
+      ],
+      "bytes": 22354,
+      "sha256": "e5b82096fe46d5297cb949f54a30f2523bf2ec5c1fb1f0529760f01d5d313880"
+    },
+    {
+      "filename": "Tally-Bank-Push-iOS27.shortcut",
+      "title": "Tally: Пуш банка (iOS 27+)",
+      "channel": "push",
+      "appIntentIdentifier": "LogBankNotificationIntent",
+      "actionIdentifier": "com.borisdev.Tally.LogBankNotificationIntent",
+      "parameters": [
+        "body"
+      ],
+      "bytes": 22371,
+      "sha256": "3808e496b6bf3465c8a1af3cc07ce3f8715d97009d1fa419124bb30012509cc7"
+    },
+    {
+      "filename": "Tally-Apple-Pay.shortcut",
+      "title": "Tally: Apple Pay",
+      "channel": "applePay",
+      "appIntentIdentifier": "LogApplePayTransactionIntent",
+      "actionIdentifier": "com.borisdev.Tally.LogApplePayTransactionIntent",
+      "parameters": [
+        "amountText",
+        "merchant",
+        "cardName"
+      ],
+      "bytes": 22478,
+      "sha256": "e5e873bfa420f0b81209928219640f8c5d3a9152957b6a32ad063c2f9326712d"
+    }
+  ]
+}
