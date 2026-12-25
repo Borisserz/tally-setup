@@ -1382,8 +1382,32 @@
       font-size: 15.5px;
     }
 
-    .deep-link-box {
+    .deep-link-details {
       margin-top: 12px;
+    }
+
+    .deep-link-details summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-tertiary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      user-select: none;
+    }
+
+    .deep-link-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .deep-link-details summary:hover {
+      color: var(--ink-secondary);
+    }
+
+    .deep-link-box {
+      margin-top: 8px;
       padding: 10px 12px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
@@ -1539,7 +1563,7 @@
       <a class="brand-lockup" href="#top">
         <span class="brand-mark">T</span>
         <span>Tally</span>
-        <span class="brand-tag">Automation Setup Hub</span>
+        <span class="brand-tag">Центр настройки</span>
       </a>
       <div class="topbar-right">
         <nav class="nav-links" aria-label="Разделы">
@@ -1579,9 +1603,9 @@
         <span class="eyebrow-dot"></span>
         <span>Беларусь (19 банков) и Apple Pay по всему миру</span>
       </div>
-      <h1>Автоучёт без ручного ввода и костылей</h1>
+      <h1>Автоучёт на автомате, без ручного ввода</h1>
       <p class="hero-lead">
-        Отметьте ваши банки и версию iOS — мы покажем точный путь включения уведомлений в банке, дадим готовые подписанные файлы <code>.shortcut</code> и соберём ссылку для мгновенного старта в Tally.
+        Отметьте ваши банки и версию iOS — мы покажем, как включить уведомления в банке, дадим пошаговые рецепты для Команд iOS и соберём ссылку для мгновенного старта в Tally.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#configure">
@@ -1627,7 +1651,7 @@
       <div class="section-head">
         <div>
           <div class="step-kicker">Честное сравнение каналов</div>
-          <h2 class="section-title">Как работает автоучёт без костылей</h2>
+          <h2 class="section-title">Как работает автоучёт на автомате</h2>
           <p class="section-sub">Каждый канал закрывает свою часть оплат. Ниже — честная картина без маркетинговых обещаний.</p>
         </div>
       </div>
@@ -1708,7 +1732,7 @@
         <div class="ios-row">
           <div>
             <div class="ios-label">Версия iOS на вашем iPhone</div>
-            <div class="ios-sub">Влияет на доступность триггера «Уведомление» для банковских Push</div>
+            <div class="ios-sub">Влияет на доступность автоматизации «Уведомление» для банковских Push</div>
           </div>
           <div class="segmented" role="group" aria-label="Версия iOS">
             <button type="button" class="seg-btn active" data-ios="18-26">iOS 18–26</button>
@@ -1743,9 +1767,9 @@
     <section class="section-card" id="shortcuts">
       <div class="section-head">
         <div>
-          <div class="step-kicker">Готовые подписанные команды (.shortcut)</div>
-          <h2 class="section-title">Скачайте команды и привяжите триггер за 20 секунд</h2>
-          <p class="section-sub">Внутри каждого файла уже настроена передача данных в Tally — вам не нужно собирать действия вручную.</p>
+          <div class="step-kicker">Настройка в Командах iOS</div>
+          <h2 class="section-title">4 шага в Командах iOS за 20 секунд</h2>
+          <p class="section-sub">Добавьте действие Tally напрямую в «Команды → Автоматизация» — это самый быстрый способ без лишних окон. Для SMS и Push также доступны готовые команды.</p>
         </div>
       </div>
 
@@ -1755,7 +1779,7 @@
           <path d="M12 9v4m0 3.5h.01"/>
         </svg>
         <div>
-          <strong>Почему нужна 20-секундная привязка:</strong> iOS из соображений безопасности не позволяет импортировать сам <em>триггер</em> автоматизации файлом. Поэтому вы <strong>(1)</strong> скачиваете готовую команду в 1 тап, а затем <strong>(2)</strong> привязываете её в <strong>Команды → Автоматизация → + → Немедленный запуск → Запустить команду</strong>.
+          <strong>Почему автоматизацию нужно создать в Командах:</strong> iOS из соображений безопасности не позволяет импортировать личную автоматизацию файлом. Вы настраиваете её один раз за 20 секунд с режимом <strong>«Немедленный запуск»</strong>, и дальше всё записывается само.
         </div>
       </div>
 
@@ -1788,16 +1812,19 @@
         </button>
       </div>
 
-      <div class="deep-link-box">
-        <span class="deep-link-url" id="deepLinkText">tally://setup</span>
-        <button type="button" class="copy-mini" id="copyDeepLinkMini">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="9" width="11" height="11" rx="2"/>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-          </svg>
-          <span>Копировать</span>
-        </button>
-      </div>
+      <details class="deep-link-details">
+        <summary>Показать ссылку для копирования вручную</summary>
+        <div class="deep-link-box">
+          <span class="deep-link-url" id="deepLinkText">tally://setup</span>
+          <button type="button" class="copy-mini" id="copyDeepLinkMini">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span>Копировать</span>
+          </button>
+        </div>
+      </details>
     </section>
 
     <!-- Concise 4-Question FAQ -->
@@ -1812,13 +1839,13 @@
       <div class="faq-list">
         <details class="faq-item" open>
           <summary>
-            <span>Почему онлайн-оплата Apple Pay (например, Domino's) или с Apple Watch не попала через триггер Wallet?</span>
+            <span>Почему онлайн-оплата Apple Pay (например, Domino's) или с Apple Watch не попала через автоматизацию Wallet?</span>
             <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 9l6 6 6-6"/>
             </svg>
           </summary>
           <div class="faq-answer">
-            <p>Системный триггер «Транзакция» в Apple Командах срабатывает только при бесконтактной NFC-оплате самим iPhone у физического терминала. Онлайн-оплаты в браузере и приложениях (Domino's, WB, Ozon, такси, доставки), а также оплаты с Apple Watch этот триггер не запускают — это ограничение iOS. Чтобы ловить абсолютно все платежи, подключите SMS-команду с фильтром <strong>BYN</strong> (или Push на iOS 27+).</p>
+            <p>Автоматизация «Транзакция» в Apple Командах срабатывает только при оплате телефоном у физического терминала. Онлайн-оплаты в браузере и приложениях (Domino's, WB, Ozon, такси, доставки), а также оплаты с Apple Watch её не запускают — это ограничение iOS. Чтобы ловить абсолютно все платежи, подключите автоматизацию SMS с фильтром <strong>BYN</strong> (или Push на iOS 27+).</p>
           </div>
         </details>
 
@@ -1842,7 +1869,7 @@
             </svg>
           </summary>
           <div class="faq-answer">
-            <p>В Apple Командах поле «Отправитель» принимает только числовые номера из Контактов и не умеет фильтровать буквенные подписи банков (вроде Priorbank, Alfa-Bank или BELARUSBANK). Фильтр «Сообщение содержит: <strong>BYN</strong>» работает безотказно и одной автоматизацией покрывает все 19 банков Беларуси. Для карт в валюте достаточно добавить аналогичную автоматизацию со словом <strong>USD</strong> или <strong>EUR</strong> (а для Приорбанка также доступен числовой номер <strong>487</strong>).</p>
+            <p>В Apple Командах поле «Отправитель» принимает только числовые номера из Контактов и не умеет фильтровать буквенные подписи банков (вроде Priorbank, Alfa-Bank или BELARUSBANK). Фильтр «Сообщение содержит: <strong>BYN</strong>» работает безотказно и одной автоматизацией покрывает все 19 банков Беларуси. Для карт в валюте достаточно добавить аналогичную автоматизацию со словом <strong>USD</strong> или <strong>EUR</strong>. Вместо BYN для Приорбанка можно сохранить номер <strong>487</strong> в Контакты и выбрать его как отправителя.</p>
           </div>
         </details>
 
@@ -1854,7 +1881,7 @@
             </svg>
           </summary>
           <div class="faq-answer">
-            <p>Никуда на сторонние серверы: разбор банковских сообщений выполняется локально на вашем iPhone, а история хранится на устройстве и в вашем личном iCloud. Одноразовые OTP-коды, пароли 3-D Secure и сервисные уведомления автоматически отфильтровываются и не сохраняются.</p>
+            <p>Никуда на сторонние серверы: разбор банковских сообщений выполняется локально на вашем iPhone, а история хранится на устройстве и в вашем личном iCloud. Одноразовые коды подтверждения (3D-Secure) и сервисные уведомления автоматически пропускаются и не сохраняются.</p>
           </div>
         </details>
       </div>
@@ -1872,7 +1899,7 @@
     (function () {
       const COVERAGE_ROWS = [
         {
-          scenario: "Офлайн-оплата iPhone (NFC у терминала)",
+          scenario: "Офлайн-оплата iPhone на кассе",
           note: "",
           applePay: true,
           sms: true,
@@ -1880,14 +1907,14 @@
         },
         {
           scenario: "Онлайн-оплаты и приложения (Domino's, WB, Ozon, такси, доставки)",
-          note: "Триггер Wallet в iOS не срабатывает на онлайн-платежи",
+          note: "Автоматизация Wallet в iOS не срабатывает на онлайн-платежи",
           applePay: false,
           sms: true,
           push: true
         },
         {
           scenario: "Оплата с Apple Watch",
-          note: "Триггер Wallet запускается только на iPhone",
+          note: "Автоматизация Wallet запускается только на iPhone",
           applePay: false,
           sms: true,
           push: true
@@ -2447,7 +2474,7 @@
               ? '<span class="badge badge-ap">Рекомендуем</span>'
               : '<span class="badge badge-sms">Нет в выбранных банках</span>',
             desc: hasAP
-              ? "30 секунд на настройку. Мгновенная запись бесконтактных NFC-оплат iPhone с чистым названием магазина."
+              ? "30 секунд на настройку. Мгновенная запись оплат телефоном на кассе с чистым названием магазина."
               : "Выбранные банки не поддерживают Apple Pay. Включайте, если используете зарубежные карты в Wallet.",
             disabled: false
           },
@@ -2579,29 +2606,32 @@
                     <div class="shortcut-badges">
                       ${smsActive ? '<span class="badge badge-brand">В вашем плане</span>' : '<span class="badge badge-sms">Опционально</span>'}
                       <span class="badge badge-sms">Все 19 банков РБ</span>
-                      <span class="badge badge-ap">Полный автопилот</span>
+                      <span class="badge badge-ap">Полный учёт</span>
                     </div>
-                    <h3 class="shortcut-title">«Tally: SMS банка»</h3>
-                    <p class="shortcut-lead">Автопередача всего, что сам банк присылает в SMS: онлайн-оплаты, Apple Watch, ЕРИП, доходы и точный остаток.</p>
+                    <h3 class="shortcut-title">Уведомления и SMS от банка</h3>
+                    <p class="shortcut-lead">Автозапись всего, что сам банк присылает в SMS: онлайн-оплаты, Apple Watch, ЕРИП, доходы и точный остаток.</p>
                   </div>
                   <div class="shortcut-download-col">
-                    <a class="btn btn-primary btn-sm" href="./shortcuts/Tally-Bank-SMS.shortcut">
+                    <a class="btn btn-secondary btn-sm" href="./shortcuts/Tally-Bank-SMS.shortcut">
                       ${ICONS.download}
-                      <span>Скачать команду</span>
+                      <span>Установить готовую команду</span>
                     </a>
-                    <span class="download-meta">Подписанный файл · Tally-Bank-SMS.shortcut</span>
+                    <span class="download-meta">Опционально · Tally-Bank-SMS.shortcut</span>
                   </div>
                 </div>
 
                 <div class="two-col-guide">
                   <div>
-                    <p class="guide-label">Привязка триггера за 20 секунд</p>
+                    <p class="guide-label">Настройка за 20 секунд (прямое действие Tally)</p>
                     <ol class="step-list">
-                      <li>Скачайте команду выше и нажмите <strong>Добавить команду</strong> в iOS.</li>
-                      <li>Откройте <strong>Команды → Автоматизация → + → Сообщение</strong>.</li>
-                      <li>Поле <strong>Отправитель</strong> оставьте пустым. В <strong>Сообщение содержит</strong> вставьте <strong>BYN</strong> и выберите <strong>Немедленный запуск</strong>.</li>
-                      <li>Нажмите <strong>Новая автоматизация → Запустить команду</strong>, выберите <strong>«Tally: SMS банка»</strong> и передайте <strong>Входные данные</strong>.</li>
+                      <li>Откройте <strong>«Команды»</strong> → вкладка <strong>«Автоматизация»</strong> внизу → <strong>«+»</strong> → <strong>«Сообщение»</strong>.</li>
+                      <li>Поле <strong>«Отправитель»</strong> оставьте пустым. В <strong>«Сообщение содержит»</strong> введите <strong>BYN</strong> → выберите <strong>«Немедленный запуск»</strong> → <strong>«Далее»</strong>.</li>
+                      <li>Нажмите <strong>«Новая пустая автоматизация»</strong> → найдите <strong>Tally</strong> → <strong>«Записать банковское SMS»</strong>.</li>
+                      <li>Нажмите <strong>«Текст SMS»</strong> → в панели над клавиатурой выберите <strong>«Вход быстрой команды»</strong> → <strong>«Готово»</strong>.</li>
                     </ol>
+                    <p class="aside-text" style="margin-top:8px;">
+                      <strong>Если установили готовую команду:</strong> в открывшемся меню нажмите «Команды» → «Добавить команду». Затем в действии «Запустить команду» выберите «Tally: SMS банка» и нажмите стрелку <strong>«&gt;» → «Ввод» → «Вход быстрой команды»</strong>.
+                    </p>
                   </div>
                   <div class="guide-aside">
                     <div>
@@ -2609,8 +2639,8 @@
                       <div class="tokens-row" data-token-group="sms"></div>
                       <p class="aside-text" style="margin-top:7px;">
                         ${hasPrior
-                          ? "Для Приорбанка можно использовать фильтр BYN (общий для всех банков) или короткий номер 487. Для валютных карт добавьте отдельную автоматизацию с USD / EUR."
-                          : "Фильтр BYN ловит все банки сразу. Для карт в валюте добавьте вторую автоматизацию с USD или EUR; 487 — короткий номер Приорбанка."}
+                          ? "Вместо BYN для Приорбанка можно сохранить номер 487 в Контакты и выбрать его как отправителя. Для валютных карт добавьте отдельную автоматизацию с USD или EUR."
+                          : "Фильтр BYN ловит все банки сразу. Для карт в валюте добавьте вторую автоматизацию с USD или EUR; вместо BYN для Приорбанка можно сохранить номер 487 в Контакты."}
                       </p>
                     </div>
                     <div class="sample-box">
@@ -2635,34 +2665,27 @@
                   <div class="shortcut-title-wrap">
                     <div class="shortcut-badges">
                       ${apActive ? '<span class="badge badge-brand">В вашем плане</span>' : '<span class="badge badge-sms">Опционально</span>'}
-                      <span class="badge badge-ap">30 секунд · NFC iPhone</span>
+                      <span class="badge badge-ap">30 секунд · на кассе</span>
                     </div>
-                    <h3 class="shortcut-title">«Tally: Apple Pay»</h3>
-                    <p class="shortcut-lead">Мгновенно сохраняет оплату iPhone у терминала с чистым названием магазина. Автоматически склеивается с SMS.</p>
-                  </div>
-                  <div class="shortcut-download-col">
-                    <a class="btn ${apActive ? "btn-primary" : "btn-secondary"} btn-sm" href="./shortcuts/Tally-Apple-Pay.shortcut">
-                      ${ICONS.download}
-                      <span>Скачать команду</span>
-                    </a>
-                    <span class="download-meta">Подписанный файл · Tally-Apple-Pay.shortcut</span>
+                    <h3 class="shortcut-title">Apple Pay — все карты Wallet</h3>
+                    <p class="shortcut-lead">Мгновенно сохраняет оплату телефоном на кассе с чистым названием магазина. Автоматически склеивается с SMS.</p>
                   </div>
                 </div>
 
                 <div class="two-col-guide">
                   <div>
-                    <p class="guide-label">4 шага для NFC-триггера «Транзакция»</p>
+                    <p class="guide-label">4 шага в «Команды → Автоматизация»</p>
                     <ol class="step-list">
-                      <li>Скачайте команду выше и нажмите <strong>Добавить команду</strong> в iOS.</li>
-                      <li>Откройте <strong>Команды → Автоматизация → + → Транзакция</strong>.</li>
-                      <li>Выберите карты (или все карты Wallet) и включите <strong>Немедленный запуск</strong> (уведомление о запуске можно отключить).</li>
-                      <li>Добавьте <strong>Запустить команду → «Tally: Apple Pay»</strong> (или напрямую действие Tally «Записать оплату Apple Pay» с полями Сумма, Магазин, Карта).</li>
+                      <li>Откройте <strong>«Команды»</strong> → вкладка <strong>«Автоматизация»</strong> внизу → <strong>«+»</strong> → <strong>«Транзакция»</strong>.</li>
+                      <li>Выберите ваши карты → <strong>«Немедленный запуск»</strong> → <strong>«Далее»</strong>.</li>
+                      <li>Нажмите <strong>«Новая пустая автоматизация»</strong> → найдите <strong>Tally</strong> → <strong>«Записать оплату Apple Pay»</strong>.</li>
+                      <li>Нажмите <strong>«Сумма»</strong> → над клавиатурой выберите <strong>«Вход быстрой команды»</strong> → нажмите на него и выберите <strong>«Сумма»</strong>. Раскройте стрелку <strong>«&gt;»</strong> и так же выберите <strong>«Магазин»</strong> («Продавец») и <strong>«Карта»</strong> («Карта или проездной») → <strong>«Готово»</strong>.</li>
                     </ol>
                   </div>
                   <div class="guide-aside">
                     <p class="guide-label" style="margin-bottom:0;">Важно знать</p>
-                    <p class="aside-text">Одна автоматизация покрывает все карты в Apple Wallet — и белорусские, и зарубежные.</p>
-                    <p class="aside-text">Триггер «Транзакция» работает только при прикладывании iPhone к терминалу. Для онлайн-оплат и Apple Watch используйте связку с командой «Tally: SMS банка».</p>
+                    <p class="aside-text">Одна автоматизация покрывает все карты в Apple Wallet — и белорусские, и зарубежные. Отдельный файл команды для Apple Pay не нужен.</p>
+                    <p class="aside-text">Автоматизация «Транзакция» работает только при прикладывании iPhone к терминалу. Для онлайн-оплат и Apple Watch подключите автоматизацию SMS.</p>
                   </div>
                 </div>
               </article>
@@ -2684,23 +2707,26 @@
                     <p class="shortcut-lead">Автопередача всего, что присылает приложение банка в push-уведомлениях — без платы за SMS.</p>
                   </div>
                   <div class="shortcut-download-col">
-                    <a class="btn ${pushActive ? "btn-primary" : "btn-secondary"} btn-sm" href="./shortcuts/Tally-Bank-Push-iOS27.shortcut">
+                    <a class="btn btn-secondary btn-sm" href="./shortcuts/Tally-Bank-Push-iOS27.shortcut">
                       ${ICONS.download}
-                      <span>Скачать команду</span>
+                      <span>Установить готовую команду</span>
                     </a>
-                    <span class="download-meta">Подписанный файл · Tally-Bank-Push-iOS27.shortcut</span>
+                    <span class="download-meta">Опционально · Tally-Bank-Push-iOS27.shortcut</span>
                   </div>
                 </div>
 
                 <div class="two-col-guide">
                   <div>
-                    <p class="guide-label">Привязка триггера «Уведомление» (iOS 27+)</p>
+                    <p class="guide-label">4 шага для автоматизации «Уведомление» (iOS 27+)</p>
                     <ol class="step-list">
-                      <li>Скачайте команду выше и добавьте её в приложение <strong>Команды</strong>.</li>
-                      <li>Откройте <strong>Команды → Автоматизация → + → Уведомление</strong> и выберите приложение вашего банка.</li>
-                      <li>Включите <strong>Немедленный запуск → Запустить команду → «Tally: Push банка (iOS 27+)»</strong> и передайте входные данные.</li>
-                      <li>В <strong>Настройках iOS → Уведомления → приложение банка</strong> включите <strong>Показ миниатюр: Всегда</strong>, чтобы текст операции передавался при заблокированном экране.</li>
+                      <li>Откройте <strong>«Команды»</strong> → вкладка <strong>«Автоматизация»</strong> внизу → <strong>«+»</strong> → <strong>«Уведомление»</strong>.</li>
+                      <li>Выберите приложение вашего банка → <strong>«Немедленный запуск»</strong> → <strong>«Далее»</strong>.</li>
+                      <li>Нажмите <strong>«Новая пустая автоматизация»</strong> → найдите <strong>Tally</strong> → <strong>«Записать пуш банка»</strong> → в <strong>«Текст уведомления»</strong> выберите <strong>«Вход быстрой команды»</strong> → <strong>«Готово»</strong>.</li>
+                      <li>В <strong>Настройках iOS → Уведомления → приложение банка</strong> включите <strong>«Показ миниатюр: Всегда»</strong>, чтобы текст операции передавался при заблокированном экране.</li>
                     </ol>
+                    <p class="aside-text" style="margin-top:8px;">
+                      <strong>Если установили готовую команду:</strong> в открывшемся меню нажмите «Команды» → «Добавить команду». Затем в действии «Запустить команду» выберите «Tally: Push банка (iOS 27+)» и нажмите стрелку <strong>«&gt;» → «Ввод» → «Вход быстрой команды»</strong>.
+                    </p>
                   </div>
                   <div class="guide-aside">
                     <p class="guide-label" style="margin-bottom:4px;">Приложения ваших банков</p>

@@ -12,20 +12,20 @@
       "parameters": [
         "body"
       ],
-      "bytes": 22354,
-      "sha256": "e5b82096fe46d5297cb949f54a30f2523bf2ec5c1fb1f0529760f01d5d313880"
+      "bytes": 22489,
+      "sha256": "f0a5c9b692b5802c8f01fb50c0e1b26c64e061fad613e186a2f39e9a87a289a3"
     },
     {
       "filename": "Tally-Bank-Push-iOS27.shortcut",
-      "title": "Tally: Пуш банка (iOS 27+)",
+      "title": "Tally: Push банка (iOS 27+)",
       "channel": "push",
       "appIntentIdentifier": "LogBankNotificationIntent",
       "actionIdentifier": "com.borisdev.Tally.LogBankNotificationIntent",
       "parameters": [
         "body"
       ],
-      "bytes": 22371,
-      "sha256": "3808e496b6bf3465c8a1af3cc07ce3f8715d97009d1fa419124bb30012509cc7"
+      "bytes": 22426,
+      "sha256": "6ee92d8cf45f266dbd646a6fb64c43eca5a99520dc67c064db63c65bfc792af2"
     },
     {
       "filename": "Tally-Apple-Pay.shortcut",
@@ -38,8 +38,8 @@
         "merchant",
         "cardName"
       ],
-      "bytes": 22478,
-      "sha256": "e5e873bfa420f0b81209928219640f8c5d3a9152957b6a32ad063c2f9326712d"
+      "bytes": 22634,
+      "sha256": "96cb169bfeb98e3dcb15ac52c480e3cf3e441ad4685d6cff44afb132c51e3d3c"
     }
   ]
 }
