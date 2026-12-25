@@ -1638,8 +1638,8 @@
             <tr>
               <th scope="col">Сценарий оплаты</th>
               <th scope="col">Apple Pay<span class="col-sub">30 сек</span></th>
-              <th scope="col">SMS банка<span class="col-sub">полный автопилот</span></th>
-              <th scope="col">Push банка<span class="col-sub">iOS 27+</span></th>
+              <th scope="col">Уведомления и SMS<span class="col-sub">от банка</span></th>
+              <th scope="col">Push-уведомления<span class="col-sub">от приложения · iOS 27+</span></th>
             </tr>
           </thead>
           <tbody id="coverageBody"></tbody>
@@ -1652,7 +1652,7 @@
           <path d="M4 7h.01M4 12h.01M4 17h.01"/>
         </svg>
         <div>
-          <strong>Автосклейка без дублей:</strong> Apple Pay мгновенно записывает чистое название магазина у терминала, а SMS или Push через пару секунд добавляет <strong>точный остаток на карте</strong> и ловит онлайн-оплаты, доставки, переводы и Apple Watch. Tally объединяет их в одну запись автоматически.
+          <strong>Как это работает вместе:</strong> на кассе Apple Pay мгновенно записывает чистое название магазина, а всё, что присылает сам банк через <strong>SMS</strong> или его приложение через <strong>push-уведомления</strong>, добавляет <strong>точный остаток на карте</strong> и ловит онлайн-оплаты, доставки, переводы и Apple Watch. Tally объединяет их в одну запись автоматически без дублей.
         </div>
       </div>
     </section>
@@ -1935,11 +1935,11 @@
           name: "Беларусбанк",
           mono: "Б",
           color: "#0E6B47",
-          ap: false,
+          ap: true,
           smsKeywords: ["BYN"],
           appName: "М-банкинг",
           alertsPath: "М-банкинг → Карты → Услуги / SMS-оповещение → подключите SMS или Push по операциям",
-          note: "Apple Pay не поддерживается — для автоучёта включите SMS или Push в М-банкинге.",
+          note: "Поддерживает Apple Pay; включите SMS или Push в М-банкинге, чтобы ловить онлайн-оплаты, ЕРИП, доходы и точный остаток.",
           sample: "Karta #2155 DATA 25.12.2026 14:20:00 OPLATA 18.40 BYN EVROOPT>MINSK OSTATOK 650.20 BYN"
         },
         {
@@ -2433,8 +2433,8 @@
         // Recommendation strip
         const recNames = [];
         if (rec.has("applePay")) recNames.push("Apple Pay");
-        if (rec.has("sms")) recNames.push("SMS банка");
-        if (rec.has("push")) recNames.push("Push (iOS 27+)");
+        if (rec.has("sms")) recNames.push("Уведомления и SMS от банка");
+        if (rec.has("push")) recNames.push("Push от приложения (iOS 27+)");
         $("recText").innerHTML = `Рекомендуем под ваш набор: <strong>${recNames.join(" + ")}</strong>`;
         $("applyRecBtn").classList.toggle("hidden", setsEqual(state.channels, rec));
 
@@ -2454,21 +2454,21 @@
           {
             id: "sms",
             icon: ICONS.sms,
-            title: "SMS банка",
-            badge: '<span class="badge badge-brand">Полный автопилот</span>',
-            desc: "Работает для всех 19 банков РБ. Ловит онлайн-оплаты, доставки, Apple Watch, доходы, ЕРИП и точный остаток.",
+            title: "Уведомления и SMS от банка",
+            badge: '<span class="badge badge-brand">Полный учёт</span>',
+            desc: "Ловит всё, что сам банк присылает в SMS: онлайн-оплаты, доставки, Apple Watch, зарплату, переводы, ЕРИП и точный остаток.",
             disabled: false
           },
           {
             id: "push",
             icon: ICONS.bell,
-            title: "Push банка",
+            title: "Push-уведомления от приложения банка",
             badge: isIOS27
-              ? '<span class="badge badge-brand">iOS 27+ активен</span>'
-              : '<span class="badge badge-warn">Только iOS 27+</span>',
+              ? '<span class="badge badge-brand">Полный учёт · бесплатно</span>'
+              : '<span class="badge badge-warn">iOS 27+ · бесплатно</span>',
             desc: isIOS27
-              ? "Автозапись из пуш-уведомлений банковских приложений без платных SMS-пакетов."
-              : "В iOS 18–26 Apple Команды не умеют запускаться от уведомлений. Выберите iOS 27+ выше после обновления.",
+              ? "Ловит всё, что присылает приложение банка в пушах (Prior Online, М-банкинг, INSNC, Moby) — без платы за SMS."
+              : "Ловит всё, что присылает приложение банка в пушах — покупки, онлайн, переводы и остаток без платы за SMS. В iOS 18–26 Команды не умеют запускаться от пушей; выберите iOS 27+ после обновления.",
             disabled: !isIOS27
           }
         ];
@@ -2582,7 +2582,7 @@
                       <span class="badge badge-ap">Полный автопилот</span>
                     </div>
                     <h3 class="shortcut-title">«Tally: SMS банка»</h3>
-                    <p class="shortcut-lead">Автопередача текста SMS в одно поле — ловит онлайн-оплаты, Apple Watch, ЕРИП, доходы и точный остаток.</p>
+                    <p class="shortcut-lead">Автопередача всего, что сам банк присылает в SMS: онлайн-оплаты, Apple Watch, ЕРИП, доходы и точный остаток.</p>
                   </div>
                   <div class="shortcut-download-col">
                     <a class="btn btn-primary btn-sm" href="./shortcuts/Tally-Bank-SMS.shortcut">
@@ -2681,7 +2681,7 @@
                       ${pushActive ? '<span class="badge badge-ap">В вашем плане</span>' : '<span class="badge badge-sms">Нужна iOS 27+</span>'}
                     </div>
                     <h3 class="shortcut-title">«Tally: Push банка (iOS 27+)»</h3>
-                    <p class="shortcut-lead">Полный автопилот из пуш-уведомлений банковских приложений без платных SMS-уведомлений.</p>
+                    <p class="shortcut-lead">Автопередача всего, что присылает приложение банка в push-уведомлениях — без платы за SMS.</p>
                   </div>
                   <div class="shortcut-download-col">
                     <a class="btn ${pushActive ? "btn-primary" : "btn-secondary"} btn-sm" href="./shortcuts/Tally-Bank-Push-iOS27.shortcut">
@@ -2801,7 +2801,7 @@
         if (state.channels.has("sms")) {
           const span = document.createElement("span");
           span.className = "badge badge-brand";
-          span.textContent = "SMS банка";
+          span.textContent = "Уведомления и SMS";
           summary.appendChild(span);
         }
         if (state.channels.has("push") && state.iosVersion === "27+") {
