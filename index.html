@@ -1615,6 +1615,215 @@
       margin: 0;
     }
 
+    /* Video Guide Promo & Looping Cards */
+    .video-promo-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 290px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .video-promo-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+
+    .promo-video-shell {
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 32px rgba(17, 19, 21, 0.10);
+      aspect-ratio: 9 / 16;
+      max-width: 290px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .promo-video-shell video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      background: #F5F5F2;
+    }
+
+    .video-points {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 14px 0 16px;
+    }
+
+    .video-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.2px;
+      line-height: 1.45;
+      color: var(--ink-primary);
+    }
+
+    .video-point-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--brand-soft);
+      color: var(--brand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .ios-version-note {
+      font-size: 12.8px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .guide-clip-wrap {
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .guide-clip-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      padding: 0;
+      background: var(--surface-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: zoom-in;
+      position: relative;
+      width: 184px;
+      aspect-ratio: 4 / 5;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(17, 19, 21, 0.08);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .guide-clip-btn:hover {
+      border-color: var(--brand);
+      transform: translateY(-1px);
+    }
+
+    .guide-clip-btn video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .guide-clip-badge {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(17, 19, 21, 0.72);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 650;
+      padding: 4px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+
+    .guide-clip-meta {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .guide-clip-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .guide-clip-desc {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .video-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(11, 12, 14, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .video-lightbox.hidden {
+      display: none !important;
+    }
+
+    .video-lightbox-inner {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .video-lightbox-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .video-lightbox-close {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .video-lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .video-lightbox video {
+      width: 100%;
+      max-height: 78vh;
+      border-radius: 18px;
+      background: #000000;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1671,6 +1880,7 @@
       </a>
       <div class="topbar-right">
         <nav class="nav-links" aria-label="Разделы">
+          <a class="nav-link" href="#video-guide">Видео</a>
           <a class="nav-link" href="#coverage">Покрытие</a>
           <a class="nav-link" href="#configure">Настройка</a>
           <a class="nav-link" href="#bank-alerts" id="navBankAlerts">Шаг 0</a>
@@ -1705,7 +1915,7 @@
     <section class="hero">
       <div class="eyebrow">
         <span class="eyebrow-dot"></span>
-        <span>Беларусь (19 банков) и Apple Pay по всему миру</span>
+        <span>5 главных банков Беларуси и Apple Pay</span>
       </div>
       <h1>Автоучёт на автомате, без ручного ввода</h1>
       <p class="hero-lead">
@@ -1718,6 +1928,12 @@
             <path d="M16 15l3 3 3-3"/>
           </svg>
           <span>Настроить за 2 минуты</span>
+        </a>
+        <a class="btn btn-secondary" href="#video-guide">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.5v13l11-6.5-11-6.5z"/>
+          </svg>
+          <span>Видеоинструкция (1 мин)</span>
         </a>
         <a class="btn btn-secondary" href="#shortcuts">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1732,7 +1948,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z"/>
           </svg>
-          Локально на iPhone и в вашем iCloud
+          Локально на iPhone · без паролей и кодов
         </span>
         <span class="trust-item">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1747,6 +1963,54 @@
           </svg>
           Автосклейка Apple Pay + SMS без дублей
         </span>
+      </div>
+    </section>
+
+    <!-- Full Narrated Video Guide -->
+    <section class="section-card" id="video-guide">
+      <div class="section-head">
+        <div>
+          <div class="step-kicker">Видеоинструкция со звуком · 1 минута</div>
+          <h2 class="section-title">Вся настройка в одном ролике</h2>
+          <p class="section-sub">Показали все 3 канала подряд на чистом интерфейсе iOS — без рекламы, сложных настроек и банковских паролей.</p>
+        </div>
+      </div>
+
+      <div class="video-promo-grid">
+        <div class="promo-video-shell">
+          <video controls playsinline preload="metadata" poster="./media/tally-autopilot-poster.jpg">
+            <source src="./media/tally-autopilot-promo.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <div>
+          <div class="step-kicker">Что внутри ролика</div>
+          <h3 class="section-title" style="font-size: 18px;">Один раз настроили — и забыли</h3>
+          <div class="video-points">
+            <div class="video-point">
+              <span class="video-point-dot">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span><strong>Apple Pay:</strong> нажмите «Шаблон» и подключите событие «Кошелёк» → «Любая карта».</span>
+            </div>
+            <div class="video-point">
+              <span class="video-point-dot">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span><strong>Уведомления банка (Push):</strong> выберите событие «Уведомление» и отметьте приложения ваших банков.</span>
+            </div>
+            <div class="video-point">
+              <span class="video-point-dot">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span><strong>SMS банка:</strong> добавьте «Сообщение содержит: BYN» — одна настройка ловит все банки Беларуси.</span>
+            </div>
+          </div>
+
+          <div class="ios-version-note">
+            <strong>Версии iOS:</strong> на ранних версиях iOS событие добавляется через вкладку <strong>«Автоматизация»</strong> — порядок действий тот же.
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1791,7 +2055,7 @@
         <div>
           <div class="step-kicker">Конфигуратор · Шаг 1 из 2</div>
           <h2 class="section-title">Ваши банки</h2>
-          <p class="section-sub">Отметьте банки, картами которых пользуетесь. Показали честную поддержку Apple Pay для всех 19 банков Беларуси.</p>
+          <p class="section-sub">Отметьте ваши банки. На первом плане — 5 главных банков Беларуси: Приорбанк, Беларусбанк, Альфа-Банк, МТБанк и БСБ Банк.</p>
         </div>
       </div>
 
@@ -1801,7 +2065,7 @@
             <circle cx="11" cy="11" r="7"/>
             <path d="M20 20l-3.5-3.5"/>
           </svg>
-          <input type="search" class="bank-search" id="bankSearch" placeholder="Поиск среди 19 банков (например, Приор, Беларусбанк, Альфа)..." autocomplete="off" />
+          <input type="search" class="bank-search" id="bankSearch" placeholder="Поиск банка (например, Приор, Беларусбанк, Альфа)..." autocomplete="off" />
         </div>
         <div class="selection-pill" id="selectedCountPill">Выбрано: <strong>2</strong></div>
       </div>
@@ -1967,7 +2231,7 @@
             </svg>
           </summary>
           <div class="faq-answer">
-            <p>В Apple Командах поле «Отправитель» принимает только числовые номера из Контактов и не умеет фильтровать буквенные подписи банков (вроде Priorbank, Alfa-Bank или BELARUSBANK). Фильтр «Сообщение содержит: <strong>BYN</strong>» работает безотказно и одной автоматизацией покрывает все 19 банков Беларуси. Для карт в валюте достаточно добавить аналогичную автоматизацию со словом <strong>USD</strong> или <strong>EUR</strong>. Вместо BYN для Приорбанка можно сохранить номер <strong>487</strong> в Контакты и выбрать его как отправителя.</p>
+            <p>В Apple Командах поле «Отправитель» принимает только числовые номера из Контактов и не умеет фильтровать буквенные подписи банков (вроде Priorbank, PRIOR, Alfa-Bank или BELARUSBANK). Фильтр «Сообщение содержит: <strong>BYN</strong>» работает безотказно и одной настройкой покрывает все банки Беларуси. Для карт в валюте добавьте такое же событие со словом <strong>USD</strong> или <strong>EUR</strong>.</p>
           </div>
         </details>
 
@@ -1979,7 +2243,7 @@
             </svg>
           </summary>
           <div class="faq-answer">
-            <p>Никуда на сторонние серверы: разбор банковских сообщений выполняется локально на вашем iPhone, а история хранится на устройстве и в вашем личном iCloud. Одноразовые коды подтверждения (3D-Secure) и сервисные уведомления автоматически пропускаются и не сохраняются.</p>
+            <p>Вся история операций хранится локально на вашем iPhone. Обычные банковские SMS разбираются прямо на устройстве. Облачный ИИ подключается только для фото чеков, нестандартных SMS и сводки месяца — без банковских паролей и кодов подтверждения. Коды 3D-Secure и реклама пропускаются автоматически.</p>
           </div>
         </details>
       </div>
@@ -1987,11 +2251,22 @@
 
     <footer>
       <span>Tally · Личный финансовый учёт для Беларуси и Apple Pay</span>
-      <span>100% локально на iPhone · Без рекламы и банковских паролей</span>
+      <span>Локально на iPhone и в вашем iCloud · Без рекламы и банковских паролей</span>
+      <span><a href="./privacy.html">Политика конфиденциальности</a> · <a href="./terms.html">Условия использования</a></span>
     </footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite">Скопировано</div>
+
+  <div class="video-lightbox hidden" id="videoLightbox" role="dialog" aria-modal="true" aria-label="Видеоинструкция">
+    <div class="video-lightbox-inner">
+      <div class="video-lightbox-bar">
+        <span id="lightboxTitle">Видеоинструкция</span>
+        <button type="button" class="video-lightbox-close" id="lightboxClose">Закрыть</button>
+      </div>
+      <video id="lightboxVideo" controls autoplay loop playsinline></video>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -2049,10 +2324,10 @@
           mono: "П",
           color: "#0B3A53",
           ap: true,
-          smsKeywords: ["BYN", "487"],
+          smsKeywords: ["BYN"],
           appName: "Prior Online",
           alertsPath: "Prior Online → Карты → выберите карту → Уведомления → включите SMS или Push",
-          note: "SMS приходят с короткого номера 487 — фильтр BYN поймает все операции, включая онлайн и Apple Watch.",
+          note: "SMS приходят от Priorbank или PRIOR (487 — контакт-центр в тексте, не отправитель) — фильтр BYN поймает все операции, включая онлайн и Apple Watch.",
           sample: "Karta 5***9791 25-12-26 14:20:00. Oplata 24.50 BYN. EVROOPT MINSK. Dostupno: 842.30 BYN. Tel. 7299090"
         },
         {
@@ -2072,11 +2347,11 @@
           name: "Альфа-Банк",
           mono: "А",
           color: "#B91C1C",
-          ap: true,
+          ap: false,
           smsKeywords: ["BYN"],
           appName: "INSNC",
-          alertsPath: "INSNC → Продукты → Карта → Настройки карты → Уведомления (SMS или Push)",
-          note: "Apple Pay + SMS по фильтру BYN закроют и терминалы, и онлайн-оплаты с точным балансом.",
+          alertsPath: "INSNC → Продукты → Карта → Настройки карты → Альфа-Чек (SMS или Push)",
+          note: "Apple Pay отключён (санкции ЕС) — для автозаписи включите SMS или уведомления (Push) по фильтру BYN.",
           sample: "Покупка 18.40 BYN. Карта *1234. EUROOPT MINSK. Доступно 1240.50 BYN"
         },
         {
@@ -2092,6 +2367,18 @@
           sample: "Покупка 45.20 BYN с карты **5678 в GREEN HYPERMARKET. Остаток 310.80 BYN"
         },
         {
+          id: "bsb",
+          name: "БСБ Банк",
+          mono: "БСБ",
+          color: "#0F4C81",
+          ap: true,
+          smsKeywords: ["BYN"],
+          appName: "BSB-Bank",
+          alertsPath: "BSB-Bank → Карты → Настройки карты → SMS / Push-уведомления",
+          note: "Apple Pay + SMS по слову BYN автоматически склеиваются без дублей.",
+          sample: "БСБ Банк. Покупка 15,50 BYN по карте *4455. EVROOPT MINSK. Остаток 320,00 BYN"
+        },
+        {
           id: "belagroprombank",
           name: "Белагропромбанк",
           mono: "БА",
@@ -2102,18 +2389,6 @@
           alertsPath: "Белагропромбанк → Карты → SMS-информирование → включите оповещения по списаниям и зачислениям",
           note: "Apple Pay недоступен — автоучёт работает через Push-уведомления или SMS (фильтр BYN).",
           sample: "Оплата 27.40 BYN. Карта *4102. SANTA MINSK. Баланс: 540.10 BYN"
-        },
-        {
-          id: "bsb",
-          name: "БСБ Банк",
-          mono: "БСБ",
-          color: "#0F4C81",
-          ap: true,
-          smsKeywords: ["BYN"],
-          appName: "BSB Mobile",
-          alertsPath: "BSB Mobile → Карты → Настройки карты → SMS / Push-уведомления",
-          note: "Apple Pay + SMS по слову BYN автоматически склеиваются без дублей.",
-          sample: "БСБ Банк. Покупка 15,50 BYN по карте *4455. EVROOPT MINSK. Остаток 320,00 BYN"
         },
         {
           id: "bnb",
@@ -2273,7 +2548,7 @@
         }
       ];
 
-      const TOP_BANK_COUNT = 6;
+      const TOP_BANK_COUNT = 5;
       const BANK_BY_ID = new Map(BANKS.map((b) => [b.id, b]));
 
       const ICONS = {
@@ -2517,8 +2792,8 @@
           toggleBtn.setAttribute("aria-expanded", String(state.showAllBanks));
           const hiddenCount = BANKS.length - TOP_BANK_COUNT;
           $("toggleAllBanksLabel").textContent = state.showAllBanks
-            ? "Свернуть до топ-6 банков"
-            : `Показать ещё ${hiddenCount} банков (всего ${BANKS.length})`;
+            ? "Свернуть до 5 главных банков"
+            : `Показать другие банки (+${hiddenCount})`;
         }
 
         // Bank hint
@@ -2698,13 +2973,9 @@
                     <p class="shortcut-lead">Записывает всё, что было оплачено телефоном через Apple Pay.</p>
                   </div>
                   <div class="shortcut-download-col">
-                    <a class="btn ${apActive ? "btn-primary" : "btn-secondary"} btn-sm" href="shortcuts://create-automation">
-                      ${ICONS.spark}
-                      <span>Создать автоматизацию</span>
-                    </a>
-                    <a class="btn btn-secondary btn-sm" href="./shortcuts/Tally-Apple-Pay.shortcut">
+                    <a class="btn ${apActive ? "btn-primary" : "btn-secondary"} btn-sm" href="./shortcuts/Tally-Apple-Pay.shortcut">
                       ${ICONS.download}
-                      <span>Скачать шаблон</span>
+                      <span>Шаблон</span>
                     </a>
                     <span class="download-meta">Подписан Apple · Tally-Apple-Pay.shortcut</span>
                   </div>
@@ -2714,18 +2985,32 @@
                   <div>
                     <p class="guide-label">3 шага настройки</p>
                     <ol class="step-list">
-                      <li>Нажмите <strong>«Создать автоматизацию»</strong> выше → выберите <strong>«Транзакция»</strong>.</li>
-                      <li>Отметьте нужные карты → <strong>«Немедленный запуск»</strong> → <strong>«Далее»</strong>.</li>
-                      <li>Добавьте действие Tally <strong>«Записать оплату Apple Pay»</strong> (сумма подставится сама; в <strong>«&gt;»</strong> укажите Магазин и Карту) → <strong>«Готово»</strong>.</li>
+                      <li>Нажмите <strong>«Шаблон»</strong> → <strong>«Команды»</strong> → <strong>«Добавить команду»</strong>.</li>
+                      <li>Внутри команды: <strong>«Поиск»</strong> → <strong>«Автоматизация»</strong> → <strong>«Кошелёк»</strong>.</li>
+                      <li>Оставьте <strong>«Любая карта»</strong> → <strong>«Готово»</strong>.</li>
                     </ol>
                     <p class="tip-note">
-                      <strong>Подсказка:</strong> при первой оплате нажмите <strong>«Всегда разрешать»</strong>.
+                      <strong>Подсказка:</strong> при первой оплате нажмите <strong>«Всегда разрешать»</strong>. На ранних версиях iOS событие добавляется через вкладку «Автоматизация» — порядок действий тот же.
                     </p>
                   </div>
                   <div class="guide-aside">
                     <p class="guide-label" style="margin-bottom:0;">Важно знать</p>
                     <p class="aside-text">${mixedApNote}</p>
-                    <p class="aside-text">Срабатывает при оплате телефоном через Apple Pay у физического терминала. Для онлайн-оплат, Apple Watch и остатка включите Push-уведомления или SMS.</p>
+                    <p class="aside-text"><strong>При первой оплате Apple Pay</strong> Tally свяжет карту автоматически по SMS или попросит выбрать её 1 раз в блоке «На проверку» на Обзоре.</p>
+                    <p class="aside-text"><strong>Без дублей:</strong> можно включить сразу Apple Pay + SMS/Push — Tally сам склеит одинаковую оплату в одну запись с точным остатком.</p>
+                  </div>
+                </div>
+
+                <div class="guide-clip-wrap">
+                  <button type="button" class="guide-clip-btn" data-lightbox-src="./media/apple-pay-guide.mp4" data-lightbox-title="Tally: Apple Pay (16 сек)">
+                    <video autoplay loop muted playsinline preload="metadata">
+                      <source src="./media/apple-pay-guide.mp4" type="video/mp4" />
+                    </video>
+                    <span class="guide-clip-badge">Увеличить</span>
+                  </button>
+                  <div class="guide-clip-meta">
+                    <span class="guide-clip-title">Видеопример · 16 сек, без звука</span>
+                    <p class="guide-clip-desc">Короткий цикл без личных данных: показывает точный порядок нажатий от кнопки «Добавить команду» до первой записи в Tally. Нажмите на превью, чтобы открыть крупнее.</p>
                   </div>
                 </div>
               </article>
@@ -2742,17 +3027,13 @@
                     <div class="shortcut-badges">
                       ${pushActive ? '<span class="badge badge-brand">Включено</span>' : '<span class="badge badge-sms">Опционально</span>'}
                     </div>
-                    <h3 class="shortcut-title">«Tally: Push банка»</h3>
+                    <h3 class="shortcut-title">«Tally: Уведомления (Push)»</h3>
                     <p class="shortcut-lead">Уведомления от приложения вашего банка на телефоне.</p>
                   </div>
                   <div class="shortcut-download-col">
-                    <a class="btn ${pushActive ? "btn-primary" : "btn-secondary"} btn-sm" href="shortcuts://create-automation">
-                      ${ICONS.spark}
-                      <span>Создать автоматизацию</span>
-                    </a>
-                    <a class="btn btn-secondary btn-sm" href="./shortcuts/Tally-Bank-Push.shortcut">
+                    <a class="btn ${pushActive ? "btn-primary" : "btn-secondary"} btn-sm" href="./shortcuts/Tally-Bank-Push.shortcut">
                       ${ICONS.download}
-                      <span>Скачать шаблон</span>
+                      <span>Шаблон</span>
                     </a>
                     <span class="download-meta">Подписан Apple · Tally-Bank-Push.shortcut</span>
                   </div>
@@ -2762,18 +3043,31 @@
                   <div>
                     <p class="guide-label">3 шага настройки</p>
                     <ol class="step-list">
-                      <li>Нажмите <strong>«Создать автоматизацию»</strong> выше → выберите <strong>«Уведомление»</strong>.</li>
-                      <li>Выберите приложение банка → <strong>«Немедленный запуск»</strong> → <strong>«Далее»</strong>.</li>
-                      <li>Добавьте действие Tally <strong>«Записать пуш банка»</strong> (текст подставится сам) → <strong>«Готово»</strong>.</li>
+                      <li>Нажмите <strong>«Шаблон»</strong> → <strong>«Команды»</strong> → <strong>«Добавить команду»</strong>.</li>
+                      <li>Внутри команды: <strong>«Поиск»</strong> → <strong>«Автоматизация»</strong> → <strong>«Уведомление»</strong>.</li>
+                      <li>Отметьте приложения банков → <strong>«Готово»</strong>.</li>
                     </ol>
                     <p class="tip-note">
-                      <strong>Важно:</strong> в <strong>Настройках iOS → Уведомления → приложение банка</strong> включите <strong>«Показ миниатюр: Всегда»</strong>.
+                      <strong>Важно:</strong> в <strong>Настройках iOS → Уведомления → приложение банка</strong> включите <strong>«Показ миниатюр: Всегда»</strong>. На ранних версиях iOS событие добавляется через вкладку «Автоматизация».
                     </p>
                   </div>
                   <div class="guide-aside">
                     <p class="guide-label" style="margin-bottom:4px;">Приложения ваших банков</p>
                     <div class="tokens-row" data-token-group="push"></div>
                     <p class="aside-text">Нажмите на название приложения, чтобы скопировать для поиска в Командах iOS.</p>
+                  </div>
+                </div>
+
+                <div class="guide-clip-wrap">
+                  <button type="button" class="guide-clip-btn" data-lightbox-src="./media/bank-push-guide.mp4" data-lightbox-title="Tally: Push банка (17 сек)">
+                    <video autoplay loop muted playsinline preload="metadata">
+                      <source src="./media/bank-push-guide.mp4" type="video/mp4" />
+                    </video>
+                    <span class="guide-clip-badge">Увеличить</span>
+                  </button>
+                  <div class="guide-clip-meta">
+                    <span class="guide-clip-title">Видеопример · 17 сек, без звука</span>
+                    <p class="guide-clip-desc">Показывает, как подключить уведомления Беларусбанка, Prior Online или любого другого банка к готовому шаблону Tally.</p>
                   </div>
                 </div>
               </article>
@@ -2789,19 +3083,15 @@
                   <div class="shortcut-title-wrap">
                     <div class="shortcut-badges">
                       ${smsActive ? '<span class="badge badge-brand">Включено</span>' : '<span class="badge badge-sms">Опционально</span>'}
-                      <span class="badge badge-sms">Все 19 банков РБ</span>
+                      <span class="badge badge-sms">Все банки РБ</span>
                     </div>
                     <h3 class="shortcut-title">«Tally: SMS банка»</h3>
                     <p class="shortcut-lead">SMS-сообщения от вашего банка по операциям и остатку.</p>
                   </div>
                   <div class="shortcut-download-col">
-                    <a class="btn ${smsActive ? "btn-primary" : "btn-secondary"} btn-sm" href="shortcuts://create-automation" data-copy-byn="1">
-                      ${ICONS.spark}
-                      <span>Создать автоматизацию</span>
-                    </a>
-                    <a class="btn btn-secondary btn-sm" href="./shortcuts/Tally-Bank-SMS.shortcut">
+                    <a class="btn ${smsActive ? "btn-primary" : "btn-secondary"} btn-sm" href="./shortcuts/Tally-Bank-SMS.shortcut" data-copy-byn="1">
                       ${ICONS.download}
-                      <span>Скачать шаблон</span>
+                      <span>Шаблон</span>
                     </a>
                     <span class="download-meta">Подписан Apple · Tally-Bank-SMS.shortcut</span>
                   </div>
@@ -2811,22 +3101,22 @@
                   <div>
                     <p class="guide-label">3 шага настройки</p>
                     <ol class="step-list">
-                      <li>Нажмите <strong>«Создать автоматизацию»</strong> (<strong>BYN</strong> скопируется сам) → выберите <strong>«Сообщение»</strong>.</li>
-                      <li>В <strong>«Сообщение содержит»</strong> вставьте <strong>BYN</strong> → <strong>«Немедленный запуск»</strong> → <strong>«Далее»</strong>.</li>
-                      <li>Добавьте действие Tally <strong>«Записать банковское SMS»</strong> (текст подставится сам) → <strong>«Готово»</strong>.</li>
+                      <li>Нажмите <strong>«Шаблон»</strong> (<strong>BYN</strong> скопируется сам) → <strong>«Команды»</strong> → <strong>«Добавить команду»</strong>.</li>
+                      <li>Внутри команды: <strong>«Поиск»</strong> → <strong>«Автоматизация»</strong> → <strong>«Сообщение»</strong>.</li>
+                      <li>Поле «Отправитель» оставьте пустым. Добавьте <strong>«Сообщение содержит: BYN»</strong> → <strong>«Готово»</strong>.</li>
                     </ol>
                     <p class="tip-note">
-                      <strong>Подсказка:</strong> при первом SMS нажмите <strong>«Всегда разрешать»</strong>.
+                      <strong>Подсказка:</strong> при первом SMS нажмите <strong>«Всегда разрешать»</strong>. На ранних версиях iOS событие добавляется через вкладку «Автоматизация» — порядок действий тот же.
                     </p>
                   </div>
                   <div class="guide-aside">
                     <div>
-                      <p class="guide-label" style="margin-bottom:6px;">Фильтры для копирования (нажмите)</p>
+                      <p class="guide-label" style="margin-bottom:6px;">Слова для поиска (нажмите)</p>
                       <div class="tokens-row" data-token-group="sms"></div>
                       <p class="aside-text" style="margin-top:7px;">
                         ${hasPrior
-                          ? "Вместо BYN для Приорбанка можно сохранить номер 487 в Контакты и выбрать его как отправителя. Для валютных карт добавьте отдельную автоматизацию с USD или EUR."
-                          : "Фильтр BYN ловит все банки сразу. Для карт в валюте добавьте вторую автоматизацию с USD или EUR; вместо BYN для Приорбанка можно сохранить номер 487 в Контакты."}
+                          ? "Фильтр BYN ловит все операции Приорбанка и других банков (487 — это только номер контакт-центра в тексте SMS). Для валютных карт добавьте отдельное событие с USD или EUR."
+                          : "Фильтр BYN ловит все банки сразу. Для карт в валюте добавьте отдельное событие со словом USD или EUR."}
                       </p>
                     </div>
                     <div class="sample-box">
@@ -2836,6 +3126,19 @@
                       </div>
                       ${escapeHTML(sampleBank.sample)}
                     </div>
+                  </div>
+                </div>
+
+                <div class="guide-clip-wrap">
+                  <button type="button" class="guide-clip-btn" data-lightbox-src="./media/bank-sms-guide.mp4" data-lightbox-title="Tally: SMS банка (18 сек)">
+                    <video autoplay loop muted playsinline preload="metadata">
+                      <source src="./media/bank-sms-guide.mp4" type="video/mp4" />
+                    </video>
+                    <span class="guide-clip-badge">Увеличить</span>
+                  </button>
+                  <div class="guide-clip-meta">
+                    <span class="guide-clip-title">Видеопример · 18 сек, без звука</span>
+                    <p class="guide-clip-desc">Наглядно показывает добавление фильтра BYN внутри команды — одна настройка покрывает все банки Беларуси.</p>
                   </div>
                 </div>
               </article>
@@ -2906,8 +3209,7 @@
           const chips = [
             { value: "BYN", sub: "основной" },
             { value: "USD", sub: "валюта" },
-            { value: "EUR", sub: "валюта" },
-            { value: "487", sub: hasPrior ? "Приорбанк" : "Приор" }
+            { value: "EUR", sub: "валюта" }
           ];
           chips.forEach((item) => {
             const btn = document.createElement("button");
@@ -2919,11 +3221,17 @@
           });
         }
 
-        // Wire auto-copy BYN for SMS create-automation link
-        const copyBynBtn = container.querySelector('[data-copy-byn="1"]');
-        if (copyBynBtn) {
-          copyBynBtn.addEventListener("click", () => copyText("BYN", "BYN скопирован — вставьте в фильтр"));
-        }
+        // Wire auto-copy BYN for SMS buttons
+        container.querySelectorAll('[data-copy-byn="1"]').forEach((btn) => {
+          btn.addEventListener("click", () => copyText("BYN", "BYN скопирован — вставьте в фильтр"));
+        });
+
+        // Wire video lightbox triggers
+        container.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
+          btn.addEventListener("click", () => {
+            openVideoLightbox(btn.getAttribute("data-lightbox-src"), btn.getAttribute("data-lightbox-title") || "Видеоинструкция");
+          });
+        });
 
         // Wire sample SMS copy
         const sampleBtn = container.querySelector('[data-copy-sample="1"]');
@@ -3059,6 +3367,35 @@
           mq.addEventListener("change", updateThemeButton);
         }
       }
+
+      function openVideoLightbox(src, title) {
+        if (!src) return;
+        const box = $("videoLightbox");
+        const vid = $("lightboxVideo");
+        $("lightboxTitle").textContent = title;
+        vid.src = src;
+        box.classList.remove("hidden");
+        vid.play().catch(() => {});
+      }
+
+      function closeVideoLightbox() {
+        const box = $("videoLightbox");
+        const vid = $("lightboxVideo");
+        vid.pause();
+        vid.removeAttribute("src");
+        vid.load();
+        box.classList.add("hidden");
+      }
+
+      $("lightboxClose").addEventListener("click", closeVideoLightbox);
+      $("videoLightbox").addEventListener("click", (e) => {
+        if (e.target === $("videoLightbox")) closeVideoLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !$("videoLightbox").classList.contains("hidden")) {
+          closeVideoLightbox();
+        }
+      });
 
       // Boot
       applyURLPrefill();

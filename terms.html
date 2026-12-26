@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Tally — Условия использования / Terms of Use</title>
+  <style>
+    :root {
+      --canvas: #F5F5F2;
+      --surface: #FFFFFF;
+      --border: rgba(17, 19, 21, 0.09);
+      --ink-primary: #111315;
+      --ink-secondary: #555B65;
+      --brand: #0F766E;
+      --on-brand: #FFFFFF;
+      --brand-soft: rgba(15, 118, 110, 0.10);
+      --radius-xl: 20px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --canvas: #0B0C0E;
+        --surface: #141619;
+        --border: rgba(255, 255, 255, 0.09);
+        --ink-primary: #F3F5F8;
+        --ink-secondary: #9AA2AF;
+        --brand: #2DD4BF;
+        --on-brand: #052E2B;
+        --brand-soft: rgba(45, 212, 191, 0.13);
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 24px 18px 56px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 24px; gap: 12px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: inherit; font-weight: 700; font-size: 16px;
+    }
+    .mark {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--brand); color: var(--on-brand);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px;
+    }
+    .nav a {
+      color: var(--brand); text-decoration: none; font-size: 13.5px; font-weight: 600;
+      margin-left: 14px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-xl); padding: 26px 24px; margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 600;
+      color: var(--brand); background: var(--brand-soft);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.02em; }
+    h2 { font-size: 18px; margin: 24px 0 8px; letter-spacing: -0.01em; }
+    h2:first-child { margin-top: 0; }
+    p, li { color: var(--ink-secondary); margin: 0 0 10px; }
+    ul { padding-left: 20px; margin: 0 0 12px; }
+    strong { color: var(--ink-primary); }
+    a { color: var(--brand); }
+    .meta { font-size: 13px; color: var(--ink-secondary); margin-bottom: 0; }
+    footer {
+      text-align: center; font-size: 13px; color: var(--ink-secondary);
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a class="brand" href="./index.html">
+        <span class="mark">T</span>
+        <span>Tally</span>
+      </a>
+      <nav class="nav">
+        <a href="./privacy.html">Приватность / Privacy</a>
+        <a href="./index.html">Настройка</a>
+      </nav>
+    </div>
+
+    <section class="card">
+      <span class="badge">Русский · Основная версия</span>
+      <h1>Условия использования Tally</h1>
+      <p class="meta">Дата обновления: 26 декабря 2026 г. · Разработчик: Борис Сержанович</p>
+
+      <h2>1. Назначение приложения</h2>
+      <p>Tally — личный инструмент учёта расходов, доходов и остатков. Приложение не является банком, платёжным сервисом или финансовым консультантом и не предоставляет индивидуальных инвестиционных рекомендаций.</p>
+
+      <h2>2. Точность расчётов и автоматизации</h2>
+      <p>Tally старается максимально точно распознавать банковские уведомления, чеки и курсы валют НБРБ. Однако автоматический разбор (включая необязательный ИИ-режим) может ошибаться в отдельных форматах сообщений или нечётких фото чеков. Всегда проверяйте операции, помеченные статусом <strong>«Под вопросом»</strong> или <strong>«Проверить»</strong>.</p>
+
+      <h2>3. Аккаунт и хранение данных</h2>
+      <p>Вход через <strong>Sign in with Apple</strong> или <strong>Google</strong> (Firebase Auth) доброволен. Ваши финансовые записи хранятся на вашем iPhone и в вашей личной базе Private iCloud (CloudKit). Вы можете удалить аккаунт и локальные данные в любой момент в разделе <strong>Настройки → Аккаунт → Удалить аккаунт</strong>.</p>
+
+      <h2>4. Необязательный ИИ и лимиты использования</h2>
+      <p>При включённом согласии на умный разбор через ИИ запросы обрабатываются с учётом разумных дневных квот защиты сервиса от злоупотреблений. При достижении лимита Tally продолжает полностью работать локально (ручной ввод, встроенный парсер SMS, Vision OCR).</p>
+
+      <h2>5. Допустимое использование</h2>
+      <p>Запрещается пытаться обходить квоты, перегружать серверный прокси-сервис, отправлять чужие персональные данные без согласия или использовать Tally в незаконных целях.</p>
+
+      <h2>6. Ограничение ответственности</h2>
+      <p>Приложение предоставляется «как есть» (as is). В максимальной степени, допустимой законом, разработчик не несёт ответственности за косвенные убытки, упущенную выгоду или решения, принятые на основе данных приложения.</p>
+
+      <h2>7. Обновления и контакты</h2>
+      <p>Условия могут обновляться при добавлении новых функций. Актуальная версия всегда доступна по этой ссылке. Поддержка: <a href="mailto:barys.serzhanovich@gmail.com">barys.serzhanovich@gmail.com</a>.</p>
+    </section>
+
+    <section class="card">
+      <span class="badge">English Summary (For App Review &amp; Users)</span>
+      <h2>Tally Terms of Use</h2>
+      <p><strong>Effective date:</strong> December 26, 2026 · <strong>Developer:</strong> Boris Serzhanovich</p>
+      <ul>
+        <li><strong>Personal Finance Utility:</strong> Tally is a personal expense-tracking tool, not a bank or licensed financial advisor.</li>
+        <li><strong>Accuracy:</strong> Automated SMS/Push/receipt parsing (including optional AI parsing) and NBRB FX rates are provided on a best-effort basis. Users should review items flagged for verification.</li>
+        <li><strong>Optional Account &amp; Storage:</strong> Sign in with Apple / Google (Firebase Auth) is optional. Financial data is stored locally on the user's iPhone and in their private Apple iCloud (CloudKit). Account deletion is available anytime in-app.</li>
+        <li><strong>Acceptable Use &amp; Quotas:</strong> Optional cloud AI features are subject to fair-use rate limits. Core local tracking remains available at all times.</li>
+        <li><strong>Disclaimer:</strong> Provided "as is" without warranties of any kind to the fullest extent permitted by applicable law.</li>
+        <li><strong>Contact:</strong> <a href="mailto:barys.serzhanovich@gmail.com">barys.serzhanovich@gmail.com</a></li>
+      </ul>
+    </section>
+
+    <footer>Tally · Личные финансы для Беларуси · <a href="mailto:barys.serzhanovich@gmail.com">barys.serzhanovich@gmail.com</a></footer>
+  </main>
+</body>
+</html>
