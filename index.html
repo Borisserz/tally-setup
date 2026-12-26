@@ -2074,7 +2074,7 @@
 
       <div class="expand-row">
         <button type="button" class="expand-btn" id="toggleAllBanks" aria-expanded="false">
-          <span id="toggleAllBanksLabel">Показать ещё 13 банков</span>
+          <span id="toggleAllBanksLabel">Показать ещё 14 банков</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 9l6 6 6-6"/>
           </svg>
@@ -2243,7 +2243,7 @@
             </svg>
           </summary>
           <div class="faq-answer">
-            <p>Вся история операций хранится локально на вашем iPhone. Обычные банковские SMS разбираются прямо на устройстве. Облачный ИИ подключается только для фото чеков, нестандартных SMS и сводки месяца — без банковских паролей и кодов подтверждения. Коды 3D-Secure и реклама пропускаются автоматически.</p>
+            <p>Вся история операций хранится локально на вашем iPhone и в вашей личной базе Private iCloud (CloudKit). Обычные банковские SMS разбираются прямо на устройстве. Облачный ИИ <strong>выключен по умолчанию</strong> и включается только с вашего явного согласия (для фото чеков, нестандартных SMS и сводки месяца) — без банковских паролей и кодов подтверждения. Коды 3D-Secure/OTP и реклама пропускаются автоматически (текст кодов подтверждения не сохраняется — в локальном журнале диагностики остаётся лишь обезличенная отметка).</p>
           </div>
         </details>
       </div>
@@ -2316,7 +2316,7 @@
       ];
 
       // Exact 19 real BY banks matching TallyCore Institution rawValues.
-      // First 6 are the top-6 popular banks shown before expanding.
+      // First 5 are the top-5 popular banks shown before expanding.
       const BANKS = [
         {
           id: "priorbank",
@@ -2327,8 +2327,8 @@
           smsKeywords: ["BYN"],
           appName: "Prior Online",
           alertsPath: "Prior Online → Карты → выберите карту → Уведомления → включите SMS или Push",
-          note: "SMS приходят от Priorbank или PRIOR (487 — контакт-центр в тексте, не отправитель) — фильтр BYN поймает все операции, включая онлайн и Apple Watch.",
-          sample: "Karta 5***9791 25-12-26 14:20:00. Oplata 24.50 BYN. EVROOPT MINSK. Dostupno: 842.30 BYN. Tel. 7299090"
+          note: "Поддерживает Apple Pay. SMS приходят от Priorbank или PRIOR (487 — контакт-центр в тексте): фильтр BYN поймает все операции, включая онлайн и Apple Watch.",
+          sample: "Karta 5***1001 25-12-26 14:20:00. Oplata 24.50 BYN. EVROOPT MINSK. Dostupno: 842.30 BYN. Tel. 7299090"
         },
         {
           id: "belarusbank",
@@ -2337,10 +2337,10 @@
           color: "#0E6B47",
           ap: true,
           smsKeywords: ["BYN"],
-          appName: "М-банкинг",
-          alertsPath: "М-банкинг → Карты → Услуги / SMS-оповещение → подключите SMS или Push по операциям",
-          note: "Поддерживает Apple Pay; включите SMS или Push в М-банкинге, чтобы ловить онлайн-оплаты, ЕРИП, доходы и точный остаток.",
-          sample: "Karta #2155 DATA 25.12.2026 14:20:00 OPLATA 18.40 BYN EVROOPT>MINSK OSTATOK 650.20 BYN"
+          appName: "M-Belarusbank",
+          alertsPath: "M-Belarusbank → Карты → Услуги / SMS-оповещение → подключите SMS или Push по операциям",
+          note: "Поддерживает Apple Pay (Visa/Mastercard). SMS приходят от MBank (пакет в M-Belarusbank) или ASB — включите их для онлайн-оплат, ЕРИП и точного остатка.",
+          sample: "Karta #2002 DATA 25.12.2026 14:20:00 OPLATA 18.40 BYN EVROOPT>MINSK OSTATOK 650.20 BYN"
         },
         {
           id: "alfabank",
@@ -2349,9 +2349,9 @@
           color: "#B91C1C",
           ap: false,
           smsKeywords: ["BYN"],
-          appName: "INSNC",
-          alertsPath: "INSNC → Продукты → Карта → Настройки карты → Альфа-Чек (SMS или Push)",
-          note: "Apple Pay отключён (санкции ЕС) — для автозаписи включите SMS или уведомления (Push) по фильтру BYN.",
+          appName: "INSNC (Web INSNC)",
+          alertsPath: "INSNC (или Web INSNC) → Продукты → Карта → Настройки → Альфа-Чек (SMS или Push)",
+          note: "Apple Pay отключён (санкции ЕС). Приложение убирали из App Store (выходило как «Умный Попутчик»); Push работают только в установленном iOS-приложении, для веб-версии подключите SMS «Альфа-Чек» (фильтр BYN).",
           sample: "Покупка 18.40 BYN. Карта *1234. EUROOPT MINSK. Доступно 1240.50 BYN"
         },
         {
@@ -2363,7 +2363,7 @@
           smsKeywords: ["BYN"],
           appName: "Moby",
           alertsPath: "Moby → Карта → Настройки → Уведомления → включите SMS или Push-оповещения",
-          note: "Поддерживает Apple Pay; включите SMS или Push, чтобы ловить доставки, переводы и доходы.",
+          note: "Поддерживает Apple Pay (Visa/Mastercard). Включите SMS или Push в Moby, чтобы ловить доставки, переводы, ЕРИП и доходы.",
           sample: "Покупка 45.20 BYN с карты **5678 в GREEN HYPERMARKET. Остаток 310.80 BYN"
         },
         {
@@ -2375,7 +2375,7 @@
           smsKeywords: ["BYN"],
           appName: "BSB-Bank",
           alertsPath: "BSB-Bank → Карты → Настройки карты → SMS / Push-уведомления",
-          note: "Apple Pay + SMS по слову BYN автоматически склеиваются без дублей.",
+          note: "Поддерживает Apple Pay. SMS по слову BYN и Apple Pay автоматически склеиваются без дублей.",
           sample: "БСБ Банк. Покупка 15,50 BYN по карте *4455. EVROOPT MINSK. Остаток 320,00 BYN"
         },
         {
@@ -2385,9 +2385,9 @@
           color: "#A16207",
           ap: false,
           smsKeywords: ["BYN"],
-          appName: "Белагропромбанк",
-          alertsPath: "Белагропромбанк → Карты → SMS-информирование → включите оповещения по списаниям и зачислениям",
-          note: "Apple Pay недоступен — автоучёт работает через Push-уведомления или SMS (фильтр BYN).",
+          appName: "Web Белагропромбанк",
+          alertsPath: "mobile.belapb.by → Карты → SMS-информирование → подключите оповещения по списаниям и зачислениям",
+          note: "Apple Pay отключён. Приложения в App Store нет — на iOS работает веб-версия mobile.belapb.by; Push из браузера ограничены, поэтому используйте SMS (фильтр BYN).",
           sample: "Оплата 27.40 BYN. Карта *4102. SANTA MINSK. Баланс: 540.10 BYN"
         },
         {
@@ -2397,9 +2397,9 @@
           color: "#1D4ED8",
           ap: true,
           smsKeywords: ["BYN"],
-          appName: "BNB-Bank",
-          alertsPath: "BNB-Bank → Карты → выберите карту → Оповещения → включите SMS или Push",
-          note: "Apple Pay + SMS по фильтру BYN ловят терминалы, онлайн-покупки и точный остаток без дублей.",
+          appName: "Искра | БНБ-Банк",
+          alertsPath: "Искра | БНБ-Банк → Карты → выберите карту → Оповещения → включите SMS или Push",
+          note: "Поддерживает Apple Pay. Новое iOS-приложение — «Искра | БНБ-Банк» (ранее imbanking); SMS (фильтр BYN) закроют онлайн-оплаты и точный остаток.",
           sample: "Spisanie 15.50 BYN, karta ••7711, YANDEX GO MINSK. Balance 400.00 BYN"
         },
         {
@@ -2409,9 +2409,9 @@
           color: "#1E40AF",
           ap: false,
           smsKeywords: ["BYN"],
-          appName: "BGPB mobile",
-          alertsPath: "BGPB mobile → Карты → Настройки карты → SMS-оповещения / Push-уведомления",
-          note: "Apple Pay не поддерживается — включите Push-уведомления или SMS (фильтр BYN).",
+          appName: "DailyFin (WEB DailyFin)",
+          alertsPath: "DailyFin (или pwa.bgpb.by) → Карты → Настройки → SMS-оповещения / Push-уведомления",
+          note: "Apple Pay отключён. BGPB mobile закрывается 01.02.2027, новый клиент — DailyFin (pwa.bgpb.by). Push работают только в установленном iOS-приложении (выходило как KloPet/Zdraunik); для веб-версии включите SMS (фильтр BYN).",
           sample: "Покупка 32.00 BYN. Карточка №3344. PROSTORE MINSK. Остаток: 218.00 BYN"
         },
         {
@@ -2421,9 +2421,9 @@
           color: "#15803D",
           ap: false,
           smsKeywords: ["BYN"],
-          appName: "Белинвестбанк",
-          alertsPath: "Белинвестбанк → Карты → Уведомления / SMS-информирование → подключите по операциям",
-          note: "Apple Pay недоступен — для автоучёта включите SMS или Push в приложении.",
+          appName: "PWA Belinvest (веб)",
+          alertsPath: "ibank.belinvestbank.by (PWA Belinvest) → Карты → SMS-оповещение → подключите по операциям",
+          note: "Apple Pay отключён. Приложения в App Store нет — на iOS используется веб-версия PWA Belinvest, поэтому для автоучёта надёжнее подключить SMS (фильтр BYN).",
           sample: "Оплата 9.90 BYN карточка *8822 ЕРИП А1. Доступно: 95.10 BYN"
         },
         {
@@ -2433,9 +2433,9 @@
           color: "#166534",
           ap: false,
           smsKeywords: ["BYN"],
-          appName: "СберБанк Онлайн",
-          alertsPath: "СберБанк Онлайн → Карты → Настройки → Уведомления об операциях (SMS или Push)",
-          note: "Apple Pay не поддерживается — автоучёт работает через Push-уведомления или SMS (фильтр BYN).",
+          appName: "СберБанк Онлайн / PWA",
+          alertsPath: "СберБанк Онлайн (или sbol.by) → Карты → Настройки → SMS-оповещения по операциям",
+          note: "Apple Pay отключён. В App Store приложения нет (доступна веб-версия sbol.by). Push работают только если iOS-приложение уже установлено — иначе подключите SMS от BPS-SBERBANK (фильтр BYN).",
           sample: "Списание 64.00 BYN по карте *6655 OZON.BY. Доступно 820.00 BYN"
         },
         {
@@ -2445,9 +2445,9 @@
           color: "#0E7490",
           ap: true,
           smsKeywords: ["BYN"],
-          appName: "Технобанк",
-          alertsPath: "Технобанк → Карты → выберите карту → SMS / Push-информирование",
-          note: "Apple Pay + SMS по фильтру BYN закроют терминалы, онлайн-оплаты и баланс без дублей.",
+          appName: "MyTechno",
+          alertsPath: "MyTechno → Карты → выберите карту → SMS / Push-информирование",
+          note: "Поддерживает Apple Pay (Visa/Mastercard). В App Store приложение называется MyTechno; SMS (фильтр BYN) закроют онлайн-оплаты и точный остаток.",
           sample: "Оплата 22.90 BYN. Карта *5512. COFIX MINSK. Остаток 310.40 BYN"
         },
         {
@@ -2459,7 +2459,7 @@
           smsKeywords: ["BYN"],
           appName: "iParitet",
           alertsPath: "iParitet → Карты → Настройки карты → Уведомления → включите SMS или Push",
-          note: "Поддерживает Apple Pay; добавьте SMS или Push для онлайн-оплат, переводов и доходов.",
+          note: "Поддерживает Apple Pay (Visa/Mastercard). Добавьте SMS или Push в iParitet для онлайн-оплат, переводов и доходов.",
           sample: "Списание 19.60 BYN. Карта *6123. GIPPO MINSK. Доступно 280.40 BYN"
         },
         {
@@ -2469,9 +2469,9 @@
           color: "#9A3412",
           ap: false,
           smsKeywords: ["BYN"],
-          appName: "Дабрабыт-онлайн",
-          alertsPath: "Дабрабыт-онлайн → Карты → Услуги → SMS-оповещение / Push-уведомления",
-          note: "Apple Pay не поддерживается — автоучёт работает через Push-уведомления или SMS (фильтр BYN).",
+          appName: "Дабрабыт-онлайн (веб)",
+          alertsPath: "Интернет-банк «Дабрабыт-онлайн» → Карты → Услуги → SMS-оповещение",
+          note: "Apple Pay отключён. Приложение удалено из App Store — на iOS используется веб-версия; Push доступны только на ранее установленном приложении, иначе включите SMS от DABRABYT (фильтр BYN).",
           sample: "Покупка 14.20 BYN. Карта *2290. BELMARKET. Остаток 190.80 BYN"
         },
         {
@@ -2479,11 +2479,11 @@
           name: "СтатусБанк",
           mono: "СБ",
           color: "#3730A3",
-          ap: true,
+          ap: false,
           smsKeywords: ["BYN"],
-          appName: "СтатусБанк",
-          alertsPath: "СтатусБанк → Карты → Настройки → SMS- или Push-оповещения по операциям",
-          note: "Apple Pay + SMS по фильтру BYN автоматически объединяются без дублей.",
+          appName: "СтатусБанк 2.0",
+          alertsPath: "СтатусБанк 2.0 → Карты → Настройки → SMS- или Push-оповещения по операциям",
+          note: "Apple Pay не поддерживается. В App Store приложение называется «СтатусБанк 2.0» — включите в нём SMS (от STATUSBANK, фильтр BYN) или Push.",
           sample: "Оплата 11.50 BYN. Карта *9081. КОПЕЕЧКА. Остаток 240.00 BYN"
         },
         {
@@ -2493,21 +2493,21 @@
           color: "#334155",
           ap: false,
           smsKeywords: ["BYN"],
-          appName: "UP БелВЭБ",
-          alertsPath: "UP БелВЭБ → Карты → Настройки карты → SMS-оповещение / Push-уведомления",
-          note: "Apple Pay недоступен — включите SMS (фильтр BYN) или Push в приложении UP БелВЭБ.",
+          appName: "UP Online (PWA up.by)",
+          alertsPath: "UP Online (up.by) → Карты → Настройки карты → SMS-оповещение по операциям",
+          note: "Apple Pay отключён. Классическое iOS-приложение закрыто — на iOS работает веб-версия UP Online (up.by), поэтому для автоучёта включите SMS (фильтр BYN).",
           sample: "Оплата 31.80 BYN. Карта *7021. SOSEDI MINSK. Остаток: 412.60 BYN"
         },
         {
           id: "vtb",
-          name: "ВТБ Беларусь",
+          name: "ВТБ (Беларусь)",
           mono: "ВТБ",
           color: "#1E3A8A",
-          ap: true,
+          ap: false,
           smsKeywords: ["BYN"],
-          appName: "ВТБ mBank",
-          alertsPath: "ВТБ mBank → Карты → Настройки карты → Уведомления (SMS или Push по операциям)",
-          note: "Поддерживает Apple Pay; включите SMS или Push, чтобы ловить онлайн-оплаты и остаток.",
+          appName: "VTB mBank (веб)",
+          alertsPath: "VTB mBank (или интернет-банк) → Карты → Настройки → SMS-оповещения по операциям",
+          note: "Apple Pay отключён (санкции ЕС). VTB mBank удалён из App Store: Push работают только на ранее установленном приложении, иначе используйте SMS (фильтр BYN).",
           sample: "Покупка 55.00 BYN. Карта *3015. 21VEK.BY. Баланс: 945.00 BYN"
         },
         {
@@ -2515,11 +2515,11 @@
           name: "Цептер Банк",
           mono: "ЦБ",
           color: "#0F766E",
-          ap: true,
+          ap: false,
           smsKeywords: ["BYN"],
           appName: "Zepter Mobile",
           alertsPath: "Zepter Mobile → Карты → Настройки карты → Уведомления (SMS или Push)",
-          note: "Поддерживает Apple Pay; включите SMS или Push, чтобы учитывать онлайн-оплаты и остаток.",
+          note: "Apple Pay не поддерживается. Включите SMS (фильтр BYN) или Push в Zepter Mobile для автоучёта всех операций и остатка.",
           sample: "Оплата 38.00 BYN. Карта *4810. GREEN MINSK. Доступно 712.00 BYN"
         },
         {
@@ -2527,11 +2527,11 @@
           name: "Нео Банк Азия",
           mono: "НБ",
           color: "#4338CA",
-          ap: true,
+          ap: false,
           smsKeywords: ["BYN"],
-          appName: "Neo Bank",
-          alertsPath: "Neo Bank → Карты → выберите карту → Оповещения → включите SMS или Push",
-          note: "Apple Pay + SMS по фильтру BYN покроют терминалы, онлайн-платежи и точный баланс.",
+          appName: "Neo Bank Asia",
+          alertsPath: "Neo Bank Asia → Карты → выберите карту → Оповещения → включите SMS или Push",
+          note: "Apple Pay не поддерживается. В App Store приложение называется Neo Bank Asia (ранее БТА Банк) — включите SMS (фильтр BYN) или Push.",
           sample: "Покупка 26.50 BYN. Карта *7304. YANDEX GO. Баланс: 503.50 BYN"
         },
         {
@@ -2543,7 +2543,7 @@
           smsKeywords: ["BYN"],
           appName: "Банк Решение",
           alertsPath: "Банк Решение → Карты → Настройки карты → SMS / Push-уведомления",
-          note: "Поддерживает Apple Pay; включите SMS или Push для онлайн-оплат, переводов и ЕРИП.",
+          note: "Поддерживает Apple Pay (Visa). Включите SMS (фильтр BYN) или Push в приложении «Банк Решение» для онлайн-оплат, переводов и ЕРИП.",
           sample: "Оплата 21.30 BYN. Карта *1942. VITALUR MINSK. Остаток 388.70 BYN"
         }
       ];

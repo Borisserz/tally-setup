@@ -109,7 +109,7 @@
       <h2>2. Необязательный аккаунт (Sign in with Apple / Google)</h2>
       <p>По вашему желанию вы можете привязать профиль через <strong>Sign in with Apple</strong> или <strong>Google</strong> (при помощи Firebase Auth). При этом Tally работает полноценно и без входа в аккаунт.</p>
       <ul>
-        <li><strong>Идентификаторы аккаунта:</strong> используются только идентификатор пользователя (UID) и адрес электронной почты (если передан провайдером) для авторизации и управления квотой.</li>
+        <li><strong>Идентификаторы аккаунта и гостевой квоты:</strong> при входе используются только идентификатор пользователя (UID) и адрес электронной почты (если передан провайдером) для авторизации и управления квотой. При обращении к необязательному облачному ИИ в гостевом режиме (без входа в аккаунт) вместе с запросом отправляется случайный идентификатор установки <code>X-Tally-Install-ID</code> (UUID, генерируется локально на устройстве) исключительно для справедливого ограничения частоты запросов (fair-use rate limiting).</li>
         <li><strong>Финансы не отправляются в аккаунт:</strong> операции, балансы, чеки и правила остаются на вашем iPhone и в вашем личном iCloud.</li>
         <li><strong>Никакого отслеживания:</strong> данные не используются для рекламы или межприложенческого трекинга (Tracking: NO).</li>
       </ul>
@@ -123,12 +123,16 @@
         <li><strong>Работа без ИИ:</strong> если согласие не дано, распознавание чеков выполняется локально на устройстве (Apple Vision OCR), а стандартные SMS и уведомления банков Беларуси разбираются встроенным локальным движком.</li>
       </ul>
 
-      <h2>4. Локальные уведомления и команды iOS</h2>
-      <p>Интеграция с приложением «Команды» (Apple Shortcuts / AppIntents) выполняется локально на вашем iPhone. Сервисные SMS с кодами подтверждения (OTP / 3D-Secure / M-code) и реклама автоматически отбрасываются и не сохраняются.</p>
+      <h2>4. Локальные уведомления, команды iOS и журнал диагностики</h2>
+      <p>Интеграция с приложением «Команды» (Apple Shortcuts / AppIntents) выполняется локально на вашем iPhone.</p>
+      <ul>
+        <li><strong>Коды подтверждения (OTP / 3D-Secure / M-code):</strong> не добавляются в историю операций и не сохраняются в открытом виде — исходный текст заменяется маркером <code>[REDACTED_OTP]</code>, и локально записывается только диагностическая отметка со статусом «проигнорировано». Встроенные коды безопасности в остальных сообщениях также вырезаются перед сохранением.</li>
+        <li><strong>Реклама, отказы и сервисные сообщения:</strong> пропускаются и не попадают в список операций, но сохраняются <strong>локально</strong> на вашем устройстве в диагностическом журнале (<code>RawIngestEvent</code>), чтобы вы могли проверить, почему сообщение не распозналось. Эти записи не отправляются разработчику и полностью удаляются при очистке данных.</li>
+      </ul>
 
       <h2>5. Удаление аккаунта и данных</h2>
       <p>Вы можете в любой момент полностью удалить аккаунт, связанные технические квоты и все локальные данные прямо в приложении: <strong>Настройки → Аккаунт → Удалить аккаунт</strong>. Удаление выполняется немедленно и необратимо.</p>
-      <p>Локальную историю без аккаунта можно сбросить в разделе <strong>Настройки → Отчёты и диагностика → Сбросить все данные</strong>.</p>
+      <p>Локальную историю без аккаунта можно сбросить в разделе <strong>Настройки → О приложении → Очистить все данные</strong>.</p>
 
       <h2>6. Контакты</h2>
       <p>По всем вопросам приватности и обработки данных пишите на: <a href="mailto:barys.serzhanovich@gmail.com">barys.serzhanovich@gmail.com</a>.</p>
@@ -140,10 +144,11 @@
       <p><strong>Effective date:</strong> December 26, 2026 · <strong>Developer:</strong> Boris Serzhanovich</p>
       <ul>
         <li><strong>Local &amp; Private iCloud Storage:</strong> All accounts, transactions, categories, goals, and receipt photos are stored locally on your iPhone and in your private Apple iCloud (CloudKit) database. The developer does not store your financial ledger on custom servers and never asks for banking passwords, full card numbers, expiration dates, or CVV codes.</li>
-        <li><strong>Optional Account (Firebase Auth):</strong> Tally works without signing in. Users may optionally sign in with <strong>Sign in with Apple</strong> or <strong>Google Sign-In</strong> via Firebase Authentication. Only the user ID and optional email address are linked for account management and fair-use AI rate limiting.</li>
+        <li><strong>Optional Account (Firebase Auth) &amp; Guest Rate Limiting:</strong> Tally works without signing in. Users may optionally sign in with <strong>Sign in with Apple</strong> or <strong>Google Sign-In</strong> via Firebase Authentication. Only the user ID and optional email address are linked for account management and fair-use AI rate limiting. When a guest uses optional Cloud AI without signing in, a random locally generated UUID header (<code>X-Tally-Install-ID</code>) is sent solely for fair-use rate limiting.</li>
         <li><strong>Optional Opt-In Cloud AI Parsing:</strong> Cloud AI parsing (via OpenRouter through our Firebase proxy) is <strong>OFF by default</strong> and gated behind an explicit in-app consent dialog (Guideline 5.1.2(i)). Before any text leaves the device, PANs, IBANs, national IDs, phone numbers, OTP/M-codes, and personal names are scrubbed on-device. All requests include <code>provider.data_collection: "deny"</code> (zero data retention / no training). Users can disable AI anytime in Settings and continue using on-device Vision OCR and local regex bank parsing.</li>
+        <li><strong>Local Diagnostic Log:</strong> OTP / 3D-Secure / M-code messages are never stored verbatim — their text is replaced with <code>[REDACTED_OTP]</code> as an ignored local diagnostic marker, and inline security codes in other messages are redacted before saving. Other ignored messages (promos, declines, non-financial alerts) are excluded from the ledger and kept only locally in the diagnostic log for troubleshooting until cleared.</li>
         <li><strong>No Tracking:</strong> Tally does not track users across apps or websites and uses no third-party advertising SDKs.</li>
-        <li><strong>Account Deletion:</strong> Signed-in users can permanently delete their Firebase Auth account, quota record, and local device data in-app via <strong>Settings → Аккаунт → Удалить аккаунт</strong>.</li>
+        <li><strong>Account &amp; Data Deletion:</strong> Signed-in users can permanently delete their Firebase Auth account, quota record, and local device data in-app via <strong>Settings → Аккаунт → Удалить аккаунт</strong>. Local data can also be wiped without an account via <strong>Settings → О приложении → Очистить все данные</strong>.</li>
         <li><strong>Contact:</strong> <a href="mailto:barys.serzhanovich@gmail.com">barys.serzhanovich@gmail.com</a></li>
       </ul>
     </section>
