@@ -2231,13 +2231,13 @@
 
         <details class="faq-item">
           <summary>
-            <span>Почему фильтр SMS по слову «BYN», а не по имени банка?</span>
+            <span>Зачем указывать отправителя банка в фильтре SMS?</span>
             <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 9l6 6 6-6"/>
             </svg>
           </summary>
           <div class="faq-answer">
-            <p>В Apple Командах поле «Отправитель» принимает только числовые номера из Контактов и не умеет фильтровать буквенные подписи банков (вроде Priorbank, PRIOR, Alfa-Bank или BELARUSBANK). Фильтр «Сообщение содержит: <strong>BYN</strong>» работает безотказно и одной настройкой покрывает все банки Беларуси. Для карт в валюте добавьте такое же событие со словом <strong>USD</strong> или <strong>EUR</strong>.</p>
+            <p>Указание отправителя вашего банка (например, <strong>Priorbank</strong>, <strong>BELARUSBANK</strong> или <strong>Alfa-Bank</strong>) гарантирует, что Команды iOS будут передавать в Tally только реальные банковские сообщения, а не скидки, акции и промо-рассылки магазинов с суммами в BYN. Если банков несколько, добавьте отправителя каждого банка через «+».</p>
           </div>
         </details>
 
@@ -2992,31 +2992,31 @@
                     <p class="guide-label">3 шага настройки</p>
                     <ol class="step-list">
                       <li>Нажмите <strong>«Шаблон»</strong> → <strong>«Команды»</strong> → <strong>«Добавить команду»</strong>.</li>
-                      <li>Внутри команды: <strong>«Поиск»</strong> → <strong>«Автоматизация»</strong> → <strong>«Кошелёк»</strong>.</li>
-                      <li>Оставьте <strong>«Любая карта»</strong> → <strong>«Готово»</strong>.</li>
+                      <li>Внутри команды: <strong>«Изменить»</strong> → <strong>«Поиск»</strong> → <strong>«Автоматизация»</strong> → <strong>«Wallet»</strong>.</li>
+                      <li>Оставьте <strong>«Любая карта»</strong> — автоматизация активна.</li>
                     </ol>
                     <p class="tip-note">
-                      <strong>Подсказка:</strong> при первой оплате нажмите <strong>«Всегда разрешать»</strong>. На ранних версиях iOS событие добавляется через вкладку «Автоматизация» — порядок действий тот же.
+                      <strong>Подсказка:</strong> при первой оплате нажмите <strong>«Всегда разрешать»</strong>. На iOS 18 событие добавляется через вкладку «Автоматизация» — порядок действий тот же.
                     </p>
                   </div>
                   <div class="guide-aside">
                     <p class="guide-label" style="margin-bottom:0;">Важно знать</p>
                     <p class="aside-text">${mixedApNote}</p>
                     <p class="aside-text"><strong>При первой оплате Apple Pay</strong> Tally свяжет карту автоматически по SMS или попросит выбрать её 1 раз в блоке «На проверку» на Обзоре.</p>
-                    <p class="aside-text"><strong>Без дублей:</strong> можно включить сразу Apple Pay + SMS/Push — Tally сам склеит одинаковую оплату в одну запись с точным остатком.</p>
+                    <p class="aside-text"><strong>Без дублей:</strong> можно включить сразу Apple Pay + SMS/уведомления — Tally сам объединит одинаковую оплату в одну запись с точным остатком.</p>
                   </div>
                 </div>
 
                 <div class="guide-clip-wrap">
-                  <button type="button" class="guide-clip-btn" data-lightbox-src="./media/apple-pay-guide.mp4" data-lightbox-title="Tally: Apple Pay (16 сек)">
+                  <button type="button" class="guide-clip-btn" data-lightbox-src="./media/apple-pay-guide.mp4" data-lightbox-title="Tally: Apple Pay (15 сек)">
                     <video autoplay loop muted playsinline preload="metadata">
                       <source src="./media/apple-pay-guide.mp4" type="video/mp4" />
                     </video>
                     <span class="guide-clip-badge">Увеличить</span>
                   </button>
                   <div class="guide-clip-meta">
-                    <span class="guide-clip-title">Видеопример · 16 сек, без звука</span>
-                    <p class="guide-clip-desc">Короткий цикл без личных данных: показывает точный порядок нажатий от кнопки «Добавить команду» до первой записи в Tally. Нажмите на превью, чтобы открыть крупнее.</p>
+                    <span class="guide-clip-title">Видеоинструкция · 15 сек (iOS 26)</span>
+                    <p class="guide-clip-desc">Живой интерфейс Команд iOS 26 с пошаговыми подсказками и озвучкой: от кнопки «Шаблон» до готовой автоматизации. Нажмите на превью, чтобы открыть крупнее со звуком.</p>
                   </div>
                 </div>
               </article>
@@ -3049,12 +3049,12 @@
                   <div>
                     <p class="guide-label">3 шага настройки</p>
                     <ol class="step-list">
-                      <li>Нажмите <strong>«Шаблон»</strong> → <strong>«Команды»</strong> → <strong>«Добавить команду»</strong>.</li>
-                      <li>Внутри команды: <strong>«Поиск»</strong> → <strong>«Автоматизация»</strong> → <strong>«Уведомление»</strong>.</li>
-                      <li>Отметьте приложения банков → <strong>«Готово»</strong>.</li>
+                      <li>Нажмите <strong>«Шаблон»</strong> → <strong>«Команды»</strong> → <strong>«Добавить»</strong>.</li>
+                      <li>Внутри команды: <strong>«Изменить»</strong> → <strong>«Поиск»</strong> → <strong>«Автоматизация»</strong> → <strong>«Уведомление»</strong>.</li>
+                      <li>Выберите приложение вашего банка — готово.</li>
                     </ol>
                     <p class="tip-note">
-                      <strong>Важно:</strong> в <strong>Настройках iOS → Уведомления → приложение банка</strong> включите <strong>«Показ миниатюр: Всегда»</strong>. На ранних версиях iOS событие добавляется через вкладку «Автоматизация».
+                      <strong>Важно:</strong> в <strong>Настройках iOS → Уведомления → приложение банка</strong> включите <strong>«Показ миниатюр: Всегда»</strong>. На iOS 18 событие добавляется через вкладку «Автоматизация».
                     </p>
                   </div>
                   <div class="guide-aside">
@@ -3065,15 +3065,15 @@
                 </div>
 
                 <div class="guide-clip-wrap">
-                  <button type="button" class="guide-clip-btn" data-lightbox-src="./media/bank-push-guide.mp4" data-lightbox-title="Tally: Push банка (17 сек)">
+                  <button type="button" class="guide-clip-btn" data-lightbox-src="./media/bank-push-guide.mp4" data-lightbox-title="Tally: Уведомления банка (22 сек)">
                     <video autoplay loop muted playsinline preload="metadata">
                       <source src="./media/bank-push-guide.mp4" type="video/mp4" />
                     </video>
                     <span class="guide-clip-badge">Увеличить</span>
                   </button>
                   <div class="guide-clip-meta">
-                    <span class="guide-clip-title">Видеопример · 17 сек, без звука</span>
-                    <p class="guide-clip-desc">Показывает, как подключить уведомления Беларусбанка, Prior Online или любого другого банка к готовому шаблону Tally.</p>
+                    <span class="guide-clip-title">Видеоинструкция · 22 сек (iOS 26)</span>
+                    <p class="guide-clip-desc">Показывает на живом интерфейсе Команд iOS 26, как подключить уведомления Беларусбанка, Prior Online или другого банка к шаблону Tally.</p>
                   </div>
                 </div>
               </article>
@@ -3107,12 +3107,12 @@
                   <div>
                     <p class="guide-label">3 шага настройки</p>
                     <ol class="step-list">
-                      <li>Нажмите <strong>«Шаблон»</strong> (<strong>BYN</strong> скопируется сам) → <strong>«Команды»</strong> → <strong>«Добавить команду»</strong>.</li>
-                      <li>Внутри команды: <strong>«Поиск»</strong> → <strong>«Автоматизация»</strong> → <strong>«Сообщение»</strong>.</li>
-                      <li>Поле «Отправитель» оставьте пустым. Добавьте <strong>«Сообщение содержит: BYN»</strong> → <strong>«Готово»</strong>.</li>
+                      <li>Нажмите <strong>«Шаблон»</strong> → <strong>«Команды»</strong> → <strong>«Добавить»</strong>.</li>
+                      <li>Внутри команды: <strong>«Изменить»</strong> → <strong>«Поиск»</strong> → <strong>«Автоматизация»</strong> → <strong>«Сообщение»</strong>.</li>
+                      <li>В поле <strong>«Отправитель»</strong> укажите контакт или имя вашего банка (например, <strong>Priorbank</strong>) — так в Tally попадут только операции банка, без рекламы и скидок.</li>
                     </ol>
                     <p class="tip-note">
-                      <strong>Подсказка:</strong> при первом SMS нажмите <strong>«Всегда разрешать»</strong>. На ранних версиях iOS событие добавляется через вкладку «Автоматизация» — порядок действий тот же.
+                      <strong>Подсказка:</strong> если банков несколько, добавьте отправителя каждого банка через «+». При первом SMS нажмите <strong>«Всегда разрешать»</strong>.
                     </p>
                   </div>
                   <div class="guide-aside">
@@ -3120,9 +3120,7 @@
                       <p class="guide-label" style="margin-bottom:6px;">Слова для поиска (нажмите)</p>
                       <div class="tokens-row" data-token-group="sms"></div>
                       <p class="aside-text" style="margin-top:7px;">
-                        ${hasPrior
-                          ? "Фильтр BYN ловит все операции Приорбанка и других банков (487 — это только номер контакт-центра в тексте SMS). Для валютных карт добавьте отдельное событие с USD или EUR."
-                          : "Фильтр BYN ловит все банки сразу. Для карт в валюте добавьте отдельное событие со словом USD или EUR."}
+                        Указывайте официального отправителя банка (например, Priorbank, BELARUSBANK, Alfa-Bank), чтобы Tally записывал только реальные операции и не ловил промо-рассылки магазинов.
                       </p>
                     </div>
                     <div class="sample-box">
@@ -3136,15 +3134,15 @@
                 </div>
 
                 <div class="guide-clip-wrap">
-                  <button type="button" class="guide-clip-btn" data-lightbox-src="./media/bank-sms-guide.mp4" data-lightbox-title="Tally: SMS банка (18 сек)">
+                  <button type="button" class="guide-clip-btn" data-lightbox-src="./media/bank-sms-guide.mp4" data-lightbox-title="Tally: SMS банка (21 сек)">
                     <video autoplay loop muted playsinline preload="metadata">
                       <source src="./media/bank-sms-guide.mp4" type="video/mp4" />
                     </video>
                     <span class="guide-clip-badge">Увеличить</span>
                   </button>
                   <div class="guide-clip-meta">
-                    <span class="guide-clip-title">Видеопример · 18 сек, без звука</span>
-                    <p class="guide-clip-desc">Наглядно показывает добавление фильтра BYN внутри команды — одна настройка покрывает все банки Беларуси.</p>
+                    <span class="guide-clip-title">Видеоинструкция · 21 сек (iOS 26)</span>
+                    <p class="guide-clip-desc">Наглядно показывает настройку отправителя банка (Priorbank) внутри Команд iOS 26 — записываются только операции, без рекламных рассылок.</p>
                   </div>
                 </div>
               </article>
